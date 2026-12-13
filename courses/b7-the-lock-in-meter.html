@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Builder session 7 of 8. The Lock-in Meter: a bench that computes, in your browser, how portable your stack is, how long it would take to leave every tool, what is lost if one tool disappears, and what happens when one doubles its price. Four stacks of the same seven tools, then your own.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The lock-in meter - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Builder session 7 of 8. A computed bench: portability, exit time, notes lost, price shocks. Same seven tools, four stacks, then yours.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/b7-the-lock-in-meter.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The lock-in meter - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Builder session 7 of 8. Measure your own lock-in, in the browser.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Builder session 7 · The lock-in meter - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Builder session 7 of 8</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Builder track · Session 7 of 8</div>
+    <h1>The lock-in <span class="accent">meter</span></h1>
+    <p class="sub">Every earlier session claimed the design makes leaving cheap. Tonight you measure it. The bench below computes four numbers in your browser: how portable the whole stack is, how many hours it would take to leave every tool, how many items vanish if one tool disappears, and what your bill does when one tool doubles its price. It starts with four stacks of the same seven tools from the running case, then you replace them with your own.</p>
+    <div class="chip-row">
+      <span class="chip level">🔴 Deep end</span>
+      <span class="chip audience">Builders and leaders</span>
+      <span class="chip audience">Runs in the browser, no install</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · How the meter scores</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: meter your stack</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Leader session 1 asked for a memory map on paper: every tool, what it holds, the format it hands back, minutes to leave. The meter is that map with arithmetic. It does not judge tools as good or bad; a paid notes app scores well as a source and badly as a home. What it measures is the shape of your stack: who holds the only copy of what, and what you would have to do on the day a tool goes away.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> Your own stack in the meter, with two numbers written down: stack portability out of 100 and hours to leave every tool. Plus the one tool whose disappearance would cost you the most items, and the move that brings that number to zero.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the portability score</span>
+      <h2>Three questions per tool, one score</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Each tool gets a score out of 100 from three questions. What format comes back when you leave (40 points)? Where do the files actually live (35 points)? What role does the tool play in your stack (25 points)? The stack score is the average over all tools, weighted by how many items each one holds.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How Notion scores when it is the home of a stack, on the balanced weights. Format: a CSV and JSON export earns 0.7 of 40, which is 28 points. Storage: cloud storage with a proprietary structure earns 0.29 of 35, which is 10 points. Role: a home that is not on your own machine earns 0 of 25. Total 38 out of 100.">
+        <defs>
+          <filter id="b7aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .b7aH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b7aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b7aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b7aV { font: 800 16px Inter, sans-serif; fill: #7A0050; }
+          .b7aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+        </style>
+
+        <text class="b7aA" x="30" y="24">NOTION AS HOME · BALANCED WEIGHTS · 10 PX = 1 POINT</text>
+
+        <g filter="url(#b7aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="230" y="44" width="400" height="30" rx="5" transform="rotate(-0.2 430 59)" fill="#FFFFFF"/>
+          <rect x="230" y="44" width="280" height="30" rx="5" transform="rotate(-0.2 370 59)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="230" y="98" width="350" height="30" rx="5" transform="rotate(0.2 405 113)" fill="#FFFFFF"/>
+          <rect x="230" y="98" width="101" height="30" rx="5" transform="rotate(0.2 280 113)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="230" y="152" width="250" height="30" rx="5" transform="rotate(-0.2 355 167)" fill="#FFFFFF"/>
+          <path d="M230 200 L630 200"/>
+        </g>
+
+        <text class="b7aL" x="30" y="56">format comes back as</text>
+        <text class="b7aS" x="30" y="70">CSV and JSON: 0.7 of 40</text>
+        <text class="b7aV" x="650" y="65">28 / 40</text>
+        <text class="b7aL" x="30" y="110">files live in</text>
+        <text class="b7aS" x="30" y="124">cloud, own structure: 0.29 of 35</text>
+        <text class="b7aV" x="650" y="119">10 / 35</text>
+        <text class="b7aL" x="30" y="164">role in the stack</text>
+        <text class="b7aS" x="30" y="178">home, not on your machine: 0</text>
+        <text class="b7aV" x="650" y="173">0 / 25</text>
+        <text class="b7aH" x="30" y="226">portability</text>
+        <text class="b7aV" x="650" y="230">38 / 100</text>
+        <text class="b7aS" x="230" y="226">the same app as a source scores 63, because only its role changes</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the role row is the one you control; the same tool scores 38 as home and 63 as a source</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>The three questions and their scales<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Question</th><th>Answers, best to worst</th><th>Balanced weight</th></tr>
+          <tr><td>Format you get back</td><td>markdown 1.0 · CSV or JSON 0.7 · HTML or PDF 0.3 · none 0</td><td>40</td></tr>
+          <tr><td>Where the files live</td><td>plain files on your own CPU 1.0 · cloud with a plain export 0.63 · cloud with its own structure 0.29 · cloud with no export 0</td><td>35</td></tr>
+          <tr><td>Role in the stack</td><td>pipe, viewer or worker 1.0 · source 1.0, or 0.6 while it holds the only copy · home 1.0 on your own CPU, 0 anywhere else</td><td>25</td></tr>
+        </table>
+        <p>These are teaching weights, not a standard. The bench has two other weight sets, format-heavy and storage-heavy, so you can see which conclusions survive a change of weights and which do not.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why items, not tools, carry the weight<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A stack where six small tools are portable and one tool holds 80 percent of your thinking is not 6 of 7 portable. The meter weights every tool by the items it holds, where an item is a thing that holds your thinking: a note, a chat, a document worth keeping. Not every file on disk. The case's first laptop held about 25,000 document files; the stacks below count 2,000 items for three laptops, because most files are not thinking. Count your own the same way.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A rubric before a tool.</strong> The case scored ten ways to build a second brain on a 100-point rubric before choosing one, with exit and portability as the largest single line at 25 points. The meter borrows the idea, not the numbers: score the shape, then choose. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers exit time and the only copy</span>
+      <h2>The cost of leaving is mostly the only copy</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Leaving a tool costs two things: setting up the exit (finding the export, closing the account, re-pointing what used it) and getting your items back out. The second part only applies while that tool holds the only copy. Once your items also live in your own vault, leaving is just the setup.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exit minutes for a company AI account with no export, holding 600 items. While it holds the only copy: 240 minutes of setup plus 600 items at 30 seconds each, which is 300 minutes, for 540 minutes in total. Once its useful content has been distilled into your own vault, only half the setup remains: 120 minutes.">
+        <defs>
+          <filter id="b7bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="b7bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#CC0085" stroke-width="1" opacity=".5"/></pattern>
+        </defs>
+        <style>
+          .b7bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b7bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b7bV { font: 800 16px Inter, sans-serif; fill: #7A0050; }
+          .b7bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b7bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b7bB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <text class="b7bA" x="30" y="24">COMPANY AI ACCOUNT, NO EXPORT, 600 ITEMS · 1 PX = 1 MINUTE</text>
+
+        <g filter="url(#b7bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="170" y="46" width="240" height="40" rx="5" transform="rotate(-0.2 290 66)" fill="url(#b7bHc)"/>
+          <rect x="410" y="46" width="300" height="40" rx="5" transform="rotate(0.2 560 66)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="170" y="136" width="120" height="40" rx="5" transform="rotate(0.3 230 156)" fill="url(#b7bHc)"/>
+        </g>
+
+        <rect x="180" y="56" width="120" height="20" rx="3" fill="#FFFFFF"/>
+        <rect x="180" y="146" width="100" height="20" rx="3" fill="#FFFFFF"/>
+        <text class="b7bL" x="30" y="62">only copy</text>
+        <text class="b7bS" x="30" y="77">worker in an app</text>
+        <text class="b7bS" x="186" y="70">setup 240</text>
+        <text class="b7bW" x="424" y="71">600 items x 30 s = 300</text>
+        <text class="b7bV" x="726" y="72">540 min</text>
+
+        <text class="b7bL" x="30" y="152">distilled into</text>
+        <text class="b7bS" x="30" y="167">your vault</text>
+        <text class="b7bS" x="186" y="160">half setup 120</text>
+        <text class="b7bV" x="306" y="162">120 min</text>
+
+        <text class="b7bB" x="30" y="214">the items stop being yours to rescue once a copy already sits in your own vault</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - distilling the useful part into your vault removes the whole magenta block; only the setup is left</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The exit formula<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Setup</strong> depends on where the files live: 0 minutes on your own CPU, 20 for a cloud tool with a plain export, 60 for a cloud tool with its own structure, 240 for a cloud tool with no export. <strong>Extraction</strong> applies only while the tool holds the only copy: items times seconds per item by format (markdown 0, CSV or JSON 0.5, HTML or PDF 3, none 30, meaning you copy it out by hand). A tool that no longer holds the only copy costs half its setup. A pipe is priced by how long a swap takes, and a rehearsed exit costs a quarter.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why a company account is the hardest row<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A company AI account often has no personal export at all, and it should not: the threads belong to the employer. The answer is not to export them. It is to distil your own thinking, in general terms, into your own vault as you go, which is exactly the work rule from leader session 2: your frameworks and lessons come across, names, figures and domain data stay where they are. The meter then shows the account dropping from the only holder of 600 items to a worker you can leave in about two hours.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The price question that became a requirement.</strong> The case pays for Obsidian Sync on every device and asked what happens if the price doubles. Its answer is a pipe-swap test: switch off Sync, carry the vault with Syncthing or plain git, every device back in step within one hour. The meter prices an unrehearsed swap at 180 minutes and a rehearsed one at a quarter of that. Both numbers are teaching constructs; the case has not run the swap yet. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the four stacks</span>
+      <h2>Exports barely help; moving home does</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The bench ships four stacks of the same seven places. They differ only in where home is, what has been copied out, and whether the exit was rehearsed. The item counts are constructed; the arithmetic is the bench's own.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four stacks on the balanced weights. Stack 1, everything lives in apps: portability 55, 18.5 hours to leave every tool. Stack 2, apps plus monthly exports: 57, 17.3 hours. Stack 3, plain files on your own CPU with apps as pipes: 75, 6 hours. Stack 4, adding nightly git history and a rehearsed swap: 77, 3.8 hours. The big jump is between stacks 2 and 3.">
+        <defs>
+          <filter id="b7cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="43" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b7cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b7cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b7cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b7cV { font: 800 16px Inter, sans-serif; fill: #7A0050; }
+          .b7cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b7cB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <text class="b7cA" x="30" y="22">STACK PORTABILITY OUT OF 100 · BAR HEIGHT 2 PX PER POINT</text>
+
+        <g filter="url(#b7cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 230 L850 230"/>
+          <rect x="100" y="120" width="120" height="110" rx="4" transform="rotate(-0.3 160 175)" fill="#FDF0F8"/>
+          <rect x="300" y="116" width="120" height="114" rx="4" transform="rotate(0.3 360 173)" fill="#FDF0F8"/>
+          <rect x="500" y="80" width="120" height="150" rx="4" transform="rotate(-0.3 560 155)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="700" y="76" width="120" height="154" rx="4" transform="rotate(0.3 760 153)" fill="#F1F8E6"/>
+          <path d="M430 120 L490 92" marker-end="url(#b7cAr)"/>
+        </g>
+
+        <text class="b7cV" x="160" y="110" text-anchor="middle">55</text>
+        <text class="b7cV" x="360" y="106" text-anchor="middle">57</text>
+        <text class="b7cV" x="560" y="70" text-anchor="middle">75</text>
+        <text class="b7cV" x="760" y="66" text-anchor="middle">77</text>
+        <text class="b7cB" x="456" y="140" text-anchor="middle">home moves</text>
+
+        <text class="b7cL" x="160" y="250" text-anchor="middle">1 · all in apps</text>
+        <text class="b7cS" x="160" y="266" text-anchor="middle">18.5 h to leave all</text>
+        <text class="b7cL" x="360" y="250" text-anchor="middle">2 · + monthly exports</text>
+        <text class="b7cS" x="360" y="266" text-anchor="middle">17.3 h to leave all</text>
+        <text class="b7cL" x="560" y="250" text-anchor="middle">3 · files on your CPU</text>
+        <text class="b7cS" x="560" y="266" text-anchor="middle">6 h to leave all</text>
+        <text class="b7cL" x="760" y="250" text-anchor="middle">4 · + git, rehearsed swap</text>
+        <text class="b7cS" x="760" y="266" text-anchor="middle">3.8 h to leave all</text>
+        <text class="b7cS" x="30" y="292">balanced weights; constructed item counts; your numbers will differ</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - exports add 2 points; moving home onto your own CPU adds 18 and cuts the exit from 17.3 to 6 hours</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why exports alone do not end lock-in<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In stack 2 the monthly exports mean nothing is lost if the notes app vanishes. But the notes app is still home: your daily routine runs through it, and if it doubles its price you either pay or spend the exit time moving out. The bench flags this as a trapped home in both stacks 1 and 2. Stack 3 is the first where the home sits on your own CPU, so a price change becomes a choice instead of a ransom. That is the whole argument of the track, in two bars.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Which conclusions survive a change of weights<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Switch the bench to format-heavy and the four stacks score 53, 53, 69 and 74; on storage-heavy, 60, 60, 75 and 75. The ordering survives, and the jump between stacks 2 and 3 survives every weight set. The size of the step to stack 4 does not: on storage-heavy weights it adds nothing. So "move home onto your own CPU" is a robust conclusion, and "git history is worth N points" is not. Report only what survives the weights.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Notion stays, and changes job.</strong> The case did not leave its paid Notion workspace. Its PRD names "no migration away from Notion on day one" as a non-goal: Notion becomes a source, read in through an export path, and shrinks over time. On the meter that is the same app moving from 38 to 63 without a single page being deleted. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Meter your own stack</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Start from the stack closest to yours, then overwrite it row by row with your own tools from the leader session 1 memory map. Every cell is editable; the numbers recompute as you change them.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five steps. Pick the stack closest to yours. Rename each row to one of your tools and set its role, storage and format. Set the item count and untick only copy wherever a copy already lives in your vault. Choose the tool that would hurt most if it doubled in price, and the one that would hurt most if it disappeared. Write down two numbers: stack portability and hours to leave every tool.">
+        <defs>
+          <filter id="b7dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="59" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b7dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b7dL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b7dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b7dV { font: 800 16px Inter, sans-serif; fill: #7A0050; }
+          .b7dW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+        </style>
+        <g filter="url(#b7dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="30" width="150" height="110" rx="8" transform="rotate(-0.5 95 85)" fill="#FDF0F8"/>
+          <rect x="195" y="30" width="150" height="110" rx="8" transform="rotate(0.5 270 85)" fill="#FDF0F8"/>
+          <rect x="370" y="30" width="150" height="110" rx="8" transform="rotate(-0.4 445 85)" fill="#FDF0F8"/>
+          <rect x="545" y="30" width="150" height="110" rx="8" transform="rotate(0.4 620 85)" fill="#FDF0F8"/>
+          <rect x="720" y="30" width="150" height="110" rx="8" transform="rotate(-0.4 795 85)" fill="#CC0085" stroke="#7A0050"/>
+          <path d="M172 85 L191 85" marker-end="url(#b7dAr)"/>
+          <path d="M347 85 L366 85" marker-end="url(#b7dAr)"/>
+          <path d="M522 85 L541 85" marker-end="url(#b7dAr)"/>
+          <path d="M697 85 L716 85" marker-end="url(#b7dAr)"/>
+        </g>
+        <text class="b7dV" x="32" y="56">1</text>
+        <text class="b7dL" x="32" y="80">closest stack</text>
+        <text class="b7dS" x="32" y="98">one of the four</text>
+        <text class="b7dS" x="32" y="114">rung buttons</text>
+        <text class="b7dV" x="207" y="56">2</text>
+        <text class="b7dL" x="207" y="80">your tools</text>
+        <text class="b7dS" x="207" y="98">rename each row</text>
+        <text class="b7dS" x="207" y="114">role, storage, format</text>
+        <text class="b7dV" x="382" y="56">3</text>
+        <text class="b7dL" x="382" y="80">items, copies</text>
+        <text class="b7dS" x="382" y="98">count thinking only</text>
+        <text class="b7dS" x="382" y="114">untick only copy</text>
+        <text class="b7dV" x="557" y="56">4</text>
+        <text class="b7dL" x="557" y="80">two shocks</text>
+        <text class="b7dS" x="557" y="98">price doubles</text>
+        <text class="b7dS" x="557" y="114">tool disappears</text>
+        <text class="b7dW" x="732" y="56">5</text>
+        <text class="b7dW" x="732" y="80">two numbers</text>
+        <text class="b7dW" x="732" y="98">portability /100</text>
+        <text class="b7dW" x="732" y="114">hours to leave all</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - step 3 is where your own vault earns its points: every unticked "only copy" box is work already done</figcaption>
+    </figure>
+
+    <div class="lockin" id="lockin-bench" aria-label="Lock-in Meter bench"></div>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Pick the closest stack.</strong> Most people today are on stack 1 or 2. Press it and read the verdict line under the table before you change anything.</p>
+      </div>
+      <div class="step">
+        <p><strong>Rename each row to one of your tools,</strong> straight from your leader session 1 memory map, and set role, storage and format. Use "+ add a tool" for anything the case does not have.</p>
+      </div>
+      <div class="step">
+        <p><strong>Set items and the only-copy box honestly.</strong> Items are things that hold your thinking. Tick "only copy" wherever that tool is the only place those items live today.</p>
+        <div class="prompt-box good"><span class="label">★ Ask any AI to sanity-check your rows</span>Here are my tools with role, storage, format, item count and "only copy".
+For each row, tell me if the "only copy" answer looks wrong, and which single
+action would untick it soonest. Do not recommend new tools.</div>
+      </div>
+      <div class="step">
+        <p><strong>Run the two shocks.</strong> Set "price doubles" to the tool you pay most for and "tool disappears" to the one you would miss most. Read the tiles and the verdict.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write down two numbers and one move.</strong> Stack portability and hours to leave every tool, then the one change that drops "lost if it disappears" to zero. Session 8 makes that move a habit instead of a project.</p>
+        <div class="prompt-box good"><span class="label">★ The line to keep</span>Today: portability __ / 100, __ hours to leave every tool.
+Riskiest tool: ______ holds the only copy of __ items.
+One move this month: ______________________________</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The reading that misleads</span>"My stack scores 70, so I am fine."
+(one tool still holds the only copy of half my items)</div>
+
+    <div class="callout tip">
+      <p><strong>Read the tiles before the score.</strong> A good average can hide one trapped home. The "lost if it disappears" tile and the verdict line are the numbers to act on; the score is for comparing your stack with itself next quarter.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 8</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Make the one move</strong> you wrote down: export, distil or re-point the riskiest tool, then re-run the meter and record the new numbers.</li>
+      <li><strong>Switch the weights</strong> to format-heavy and storage-heavy. Write down which of your conclusions survived both.</li>
+      <li><strong>Price the pipe swap</strong> for your own sync tool: what would replace it, and how long a rehearsal would take.</li>
+      <li><strong>Diary the date</strong> to re-run the meter next quarter, in your vault's context/now.md, not in a calendar app you might leave.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and builder session 7 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · On the bench, stack 2 adds monthly exports to stack 1. Why does portability only move from 55 to 57?</p>
+      <button class="qopt" type="button">A · Exports are not counted by the bench</button>
+      <button class="qopt" type="button">B · The exports are in the wrong format</button>
+      <button class="qopt" type="button">C · The notes app is still home, in someone else's cloud; exports protect the items but not the role</button>
+      <button class="qopt" type="button">D · The weights punish exports</button>
+      <p class="qwhy">Exports untick "only copy", which helps, but the home role still scores 0 anywhere but your own CPU. Stack 3 moves home and jumps to 75.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · A company AI account with no export holds 600 items. What brings its exit from 540 minutes to 120?</p>
+      <button class="qopt" type="button">A · Distilling your own thinking from it, in general terms, into your vault, so it no longer holds the only copy</button>
+      <button class="qopt" type="button">B · Exporting every company thread to your personal laptop</button>
+      <button class="qopt" type="button">C · Paying for a higher plan</button>
+      <button class="qopt" type="button">D · Deleting the account</button>
+      <p class="qwhy">The 300-minute extraction block only exists while the account holds the only copy. Company threads stay with the company; your own lessons come across as you go.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Which conclusion from the bench survives every weight set?</p>
+      <button class="qopt" type="button">A · Git history is worth exactly 2 points</button>
+      <button class="qopt" type="button">B · Stack 4 always beats stack 3 by a wide margin</button>
+      <button class="qopt" type="button">C · Notion scores 38 on every weight set</button>
+      <button class="qopt" type="button">D · Moving home onto your own CPU (stack 2 to stack 3) is the largest jump</button>
+      <p class="qwhy">The jump from stack 2 to 3 appears on balanced, format-heavy and storage-heavy weights. The step to stack 4 shrinks to nothing on storage-heavy, so it is not a robust finding.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Scores 55, 57, 75, 77; exit 18.5, 17.3, 6, 3.8 hours; Notion 38 as home, 63 as a source; 540 to 120 minutes</span><span class="note">Computed by the Lock-in Meter on this page, balanced weights</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Pipe-swap requirement; Notion as a source, not a home, on day one</span><span class="note">The case PRD v0.2, requirements J4 and non-goals; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Scoring before choosing, exit worth 25 of 100</span><span class="note">The case PRD v0.2, section 7 rubric</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Weights, seconds per item, setup minutes, item counts, the four stacks</span><span class="note">Constructed for teaching; a model, not a standard</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Builder session 7 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Three questions</b><span>Format back (40), where files live (35), role in the stack (25).</span></div>
+      <div class="cheat-item"><b>Home scores 0</b><span>Unless it is plain files on your own CPU. Role is the lever you control.</span></div>
+      <div class="cheat-item"><b>Exit = setup + rescue</b><span>Rescue only applies while a tool holds the only copy.</span></div>
+      <div class="cheat-item"><b>Exports are not enough</b><span>55 to 57. Moving home: 57 to 75.</span></div>
+      <div class="cheat-item"><b>Read the tiles first</b><span>"Lost if it disappears" beats the average.</span></div>
+      <div class="cheat-item"><b>Robust only</b><span>Report what survives a change of weights.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>A stack that scores well tonight drifts by spring unless it tends itself. Session 8 sets the nightly, weekly and monthly rhythm, a morning report written by a script, one tap a day, and a ten-minute weekly review, so the whole thing runs at under fifteen minutes a week.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Builder session 7 of 8 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="b6-ingest-through-a-screen.html">← Prev: Ingest through a screen</a> &nbsp;·&nbsp; <a href="b8-run-it-quietly.html">Next: Run it quietly →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/lockin-bench.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

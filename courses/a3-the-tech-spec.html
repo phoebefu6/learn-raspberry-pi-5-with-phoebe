@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Leader session 3 of 6. The PRD says what and why; the TRD says how. Eight design principles that each carry a test, three architecture zones where every part is replaceable except the vault, and the data contracts and harness that let a model propose while a script decides.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The tech spec - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Leader session 3 of 6. How a leader reads and owns a technical design without writing code: principles with tests, zones and roles, contracts and the harness.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/a3-the-tech-spec.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The tech spec - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Leader session 3 of 6. Principles with tests, zones and roles, and the harness that is the real product.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Leader session 3 · The tech spec - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Leader session 3 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Leader track · Session 3 of 6</div>
+    <h1>The <span class="accent">tech</span> spec</h1>
+    <p class="sub">The PRD says what and why; the TRD says how. You do not need to write a line of code to own a technical design. You need to know which principles it rests on, how each one is tested, which parts can be swapped out, and who is allowed to write which file. Tonight we read the case TRD the way a leader should: as a set of promises, each one checkable on a quiet Sunday afternoon.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Building</span>
+      <span class="chip audience">Leaders who own a design they do not code</span>
+      <span class="chip audience">No code</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Principles, zones, contracts</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: principles and tests</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Session 2 ended with a one-page PRD: goals, non-goals, a data boundary and acceptance tests. A PRD is a promise about outcomes. A TRD, the technical requirements document, is a promise about mechanism: where the files sit, which process touches them, what happens when a tool vanishes or a model misbehaves. The case wrote TRD v0.1 on day 7 and revised it to v0.2 the same day after a review. Nothing was built before the owner said yes. That order matters: a design you can read and argue with costs an evening; a build you have to undo costs a month.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A principles-and-tests sheet for your own second brain: five principles, each with a one-line test that can pass or fail; a roles table saying who may read and who may write what; and three "replaceable by" lines that prove no single tool is load-bearing. It is the core of a TRD, written in plain words, and session 4 puts it in front of a review panel.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers design principles with tests</span>
+      <h2>A principle is a test you have not run yet</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Most design documents open with principles nobody could ever break: "simple", "secure", "user-centred". The case TRD does something more useful. Every principle carries a test, and a test is something that can fail. If you cannot describe the failure, you do not have a principle, you have a mood.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 408" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eight design principles, each joined by an arrow to its test. Files are the API: any agent can work from the folder alone. Sources are immutable: raw folder fingerprints identical before and after every run. Your words are yours: zero owner sentences changed. Deterministic first, model second: lint runs with the internet unplugged, highlighted. One contract per job: swap the skill, the contract file stays unchanged. Everything derived is disposable: delete the search index and rebuild it from the files. Least privilege by role: the curator holds no write tool, the librarian is read only. Measured, then upgraded: no upgrade without a before and after number.">
+        <defs>
+          <filter id="a3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a3aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a3aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a3aN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="a3aA" x="40" y="24">PRINCIPLE</text>
+        <text class="a3aA" x="390" y="24">ITS TEST · passes or fails, no opinion</text>
+
+        <g filter="url(#a3aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="36" width="310" height="36" rx="6" transform="rotate(-0.3 185 54)" fill="#FDF0F8"/>
+          <rect x="30" y="78" width="310" height="36" rx="6" transform="rotate(0.3 185 96)" fill="#FDF0F8"/>
+          <rect x="30" y="120" width="310" height="36" rx="6" transform="rotate(-0.3 185 138)" fill="#FDF0F8"/>
+          <rect x="30" y="162" width="310" height="36" rx="6" transform="rotate(0.3 185 180)" fill="#FDF0F8"/>
+          <rect x="30" y="204" width="310" height="36" rx="6" transform="rotate(-0.3 185 222)" fill="#FDF0F8"/>
+          <rect x="30" y="246" width="310" height="36" rx="6" transform="rotate(0.3 185 264)" fill="#FDF0F8"/>
+          <rect x="30" y="288" width="310" height="36" rx="6" transform="rotate(-0.3 185 306)" fill="#FDF0F8"/>
+          <rect x="30" y="330" width="310" height="36" rx="6" transform="rotate(0.3 185 348)" fill="#FDF0F8"/>
+          <path d="M344 54 L376 54" marker-end="url(#a3aAr)"/>
+          <path d="M344 96 L376 96" marker-end="url(#a3aAr)"/>
+          <path d="M344 138 L376 138" marker-end="url(#a3aAr)"/>
+          <path d="M344 180 L376 180" marker-end="url(#a3aAr)"/>
+          <path d="M344 222 L376 222" marker-end="url(#a3aAr)"/>
+          <path d="M344 264 L376 264" marker-end="url(#a3aAr)"/>
+          <path d="M344 306 L376 306" marker-end="url(#a3aAr)"/>
+          <path d="M344 348 L376 348" marker-end="url(#a3aAr)"/>
+          <rect x="380" y="36" width="470" height="36" rx="6" transform="rotate(0.2 615 54)" fill="#FFFFFF"/>
+          <rect x="380" y="78" width="470" height="36" rx="6" transform="rotate(-0.2 615 96)" fill="#FFFFFF"/>
+          <rect x="380" y="120" width="470" height="36" rx="6" transform="rotate(0.2 615 138)" fill="#FFFFFF"/>
+          <rect x="380" y="162" width="470" height="36" rx="6" transform="rotate(-0.2 615 180)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="380" y="204" width="470" height="36" rx="6" transform="rotate(0.2 615 222)" fill="#FFFFFF"/>
+          <rect x="380" y="246" width="470" height="36" rx="6" transform="rotate(-0.2 615 264)" fill="#FFFFFF"/>
+          <rect x="380" y="288" width="470" height="36" rx="6" transform="rotate(0.2 615 306)" fill="#FFFFFF"/>
+          <rect x="380" y="330" width="470" height="36" rx="6" transform="rotate(-0.2 615 348)" fill="#FFFFFF"/>
+        </g>
+
+        <text class="a3aL" x="44" y="58">1 · Files are the API</text>
+        <text class="a3aL" x="44" y="100">2 · Sources are immutable</text>
+        <text class="a3aL" x="44" y="142">3 · Your words are yours</text>
+        <text class="a3aL" x="44" y="184">4 · Deterministic first, model second</text>
+        <text class="a3aL" x="44" y="226">5 · One contract per job, swappable skills</text>
+        <text class="a3aL" x="44" y="268">6 · Everything derived is disposable</text>
+        <text class="a3aL" x="44" y="310">7 · Least privilege by role</text>
+        <text class="a3aL" x="44" y="352">8 · Measured, then upgraded</text>
+
+        <text class="a3aL" x="394" y="58">any agent can work from the folder alone, no app API</text>
+        <text class="a3aL" x="394" y="100">raw/ fingerprints identical before and after every run</text>
+        <text class="a3aL" x="394" y="142">zero owner sentences changed; agent text only where marked</text>
+        <text class="a3aW" x="394" y="184">lint runs with the internet unplugged</text>
+        <text class="a3aL" x="394" y="226">swap the skill behind a job; its contract file stays unchanged</text>
+        <text class="a3aL" x="394" y="268">delete the search index and rebuild it from the files</text>
+        <text class="a3aL" x="394" y="310">the curator holds no write tool; the librarian is read only</text>
+        <text class="a3aL" x="394" y="352">no upgrade lands without a before and after number</text>
+
+        <text class="a3aN" x="40" y="392">a principle without a test is a wish: if no run can make it fail, rewrite it or cut it</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - eight principles, eight tests; each test can fail, which is what makes the principle real</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>The four principles that protect your files<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Files are the API.</strong> Every agent, script and viewer talks to the brain by reading and writing plain markdown files in a known layout. No app's private API sits in between. Test: hand a new agent the folder and nothing else; it can do its job.</p>
+        <p><strong>Sources are immutable.</strong> Whatever is copied in lands in <code>raw/</code> and is never edited again. Summaries, links and merges are written elsewhere. Test: a fingerprint of every file in <code>raw/</code> is identical before and after each run.</p>
+        <p><strong>Your words are yours.</strong> The agent never edits a sentence you wrote. It writes its own files, stamped as agent-written, and one marked block in your notes. Test: compare your notes before and after a night; outside the marked block, nothing moved.</p>
+        <p><strong>Deterministic first, model second.</strong> Anything a plain script can check (broken links, missing front matter, a file in the wrong folder) is checked by a script, not by asking a model. Test: unplug the internet and run the lint. If it still works, the cheap, reliable part of the system does not depend on a vendor.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The four principles that keep it cheap to change<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>One contract per job, swappable skills.</strong> Each of the five tending jobs (compile, link, merge, structure, viewpoints) has a written contract: its inputs, its outputs, what it may touch. The skill doing the job can be swapped without rewriting the contract.</p>
+        <p><strong>Everything derived is disposable.</strong> A search index, a hub page, a summary: if it was computed from the files, it can be deleted and computed again. The case sets a target of rebuilding the whole Pi from git in under 2 hours. That is a target, not a result; nothing has been rebuilt yet.</p>
+        <p><strong>Least privilege by role.</strong> Each role gets the smallest set of permissions its job needs. Part 2 names the roles.</p>
+        <p><strong>Measured, then upgraded.</strong> No new model, skill or search method goes in because it is fashionable. It goes in when a number says the old one falls short and the new one does better on the same test.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>How to read a principle you did not write<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>When a vendor, a contractor or an enthusiastic colleague hands you a design, ask three questions of each principle. What run would show it broken? Who would notice, and how fast? What does it cost if nobody notices for a month? A principle that survives those three questions belongs in the TRD. One that does not belongs in a slide deck.</p>
+        <p>The quality targets in the case TRD are written the same way: a nightly run under 60 minutes at 25 items, a recovery point of 24 hours of agent work, owner time under 15 minutes a week, and system code under about 2,000 lines of Python. All are targets, not measurements. Their value is that each one can be checked and missed.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The principle that came from a scan.</strong> The case's first laptop held about 25,000 document files in 140 folders. Looking at that pile, the owner's first instinct was fear of a tidy-up agent loose in it. "Sources are immutable" is that fear turned into a rule with a test: originals are copied in and never touched, so the worst any run can do is write a bad summary, which is disposable. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers architecture zones and roles</span>
+      <h2>Three zones, and one box you cannot remove</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The case TRD draws the system as three zones: where material comes from, the Pi that tends the brain, and the devices and services that read it. Every component inside a zone carries a "replaceable by" line. If a component has no such line, it has quietly become the home, and session 1 told you what that costs.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three zones. Zone 1 sources: Notion export, Google shared drive, three laptops and chat exports, copied in and never written back. Zone 2, the Pi that tends the brain: the vault of plain markdown plus git history, highlighted as the only box that cannot be removed; below it the runtime, Hermes agent, replaceable by a plain Python job runner; search, SQLite FTS5 first, vectors only on a measured gap; an optional local model that nothing depends on. Zone 3 devices and services: Obsidian Sync replaceable by Syncthing or git; Tailscale with no port forwarding; workers such as Claude, ChatGPT and Codex; viewers such as the Obsidian app or any text editor.">
+        <defs>
+          <filter id="a3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="61" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a3bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a3bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a3bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a3bB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <text class="a3bA" x="30" y="30">ZONE 1 · SOURCES</text>
+        <text class="a3bA" x="300" y="30">ZONE 2 · THE PI TENDS THE BRAIN</text>
+        <text class="a3bA" x="610" y="30">ZONE 3 · DEVICES AND SERVICES</text>
+
+        <g filter="url(#a3bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="40" width="250" height="262" rx="10" transform="rotate(-0.3 145 171)" fill="#FDF0F8"/>
+          <rect x="296" y="40" width="288" height="262" rx="10" transform="rotate(0.2 440 171)" fill="#F1F8E6"/>
+          <rect x="610" y="40" width="250" height="262" rx="10" transform="rotate(-0.2 735 171)" fill="#FDF0F8"/>
+
+          <rect x="34" y="72" width="222" height="40" rx="6" transform="rotate(0.4 145 92)" fill="#FFFFFF"/>
+          <rect x="34" y="124" width="222" height="40" rx="6" transform="rotate(-0.4 145 144)" fill="#FFFFFF"/>
+          <rect x="34" y="176" width="222" height="40" rx="6" transform="rotate(0.4 145 196)" fill="#FFFFFF"/>
+          <rect x="34" y="228" width="222" height="40" rx="6" transform="rotate(-0.4 145 248)" fill="#FFFFFF"/>
+
+          <rect x="316" y="62" width="248" height="58" rx="8" transform="rotate(-0.3 440 91)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="316" y="140" width="248" height="42" rx="6" transform="rotate(0.3 440 161)" fill="#FFFFFF"/>
+          <rect x="316" y="192" width="248" height="42" rx="6" transform="rotate(-0.3 440 213)" fill="#FFFFFF"/>
+          <rect x="316" y="244" width="248" height="42" rx="6" transform="rotate(0.3 440 265)" fill="#FFFFFF" stroke-dasharray="7 6"/>
+
+          <rect x="624" y="72" width="222" height="40" rx="6" transform="rotate(-0.4 735 92)" fill="#FFFFFF" stroke-dasharray="7 6"/>
+          <rect x="624" y="124" width="222" height="40" rx="6" transform="rotate(0.4 735 144)" fill="#FFFFFF"/>
+          <rect x="624" y="176" width="222" height="40" rx="6" transform="rotate(-0.4 735 196)" fill="#FFFFFF"/>
+          <rect x="624" y="228" width="222" height="40" rx="6" transform="rotate(0.4 735 248)" fill="#FFFFFF"/>
+
+          <path d="M260 92 L312 92" marker-end="url(#a3bAr)"/>
+          <path d="M620 92 L568 92" marker-end="url(#a3bAr)"/>
+          <path d="M440 124 L440 136"/>
+        </g>
+
+        <text class="a3bL" x="46" y="89">Notion export</text>
+        <text class="a3bS" x="46" y="104">Markdown and CSV</text>
+        <text class="a3bL" x="46" y="141">Google shared drive</text>
+        <text class="a3bS" x="46" y="156">read-only copy</text>
+        <text class="a3bL" x="46" y="193">3 laptops</text>
+        <text class="a3bS" x="46" y="208">moved, never deleted</text>
+        <text class="a3bL" x="46" y="245">Chat exports</text>
+        <text class="a3bS" x="46" y="260">from account settings</text>
+        <text class="a3bB" x="34" y="290">copied in, never written back</text>
+
+        <text class="a3bW" x="440" y="87" text-anchor="middle">the vault</text>
+        <text class="a3bW" x="440" y="105" text-anchor="middle">plain markdown + git history</text>
+        <text class="a3bL" x="328" y="157">runtime: Hermes agent</text>
+        <text class="a3bS" x="328" y="173">or a plain Python job runner</text>
+        <text class="a3bL" x="328" y="209">search: SQLite FTS5 first</text>
+        <text class="a3bS" x="328" y="225">vectors only on a measured gap</text>
+        <text class="a3bL" x="328" y="261">local model: optional</text>
+        <text class="a3bS" x="328" y="277">nothing depends on it</text>
+
+        <text class="a3bL" x="636" y="89">sync: Obsidian Sync</text>
+        <text class="a3bS" x="636" y="104">or Syncthing, or git</text>
+        <text class="a3bL" x="636" y="141">network: Tailscale</text>
+        <text class="a3bS" x="636" y="156">no port forwarding</text>
+        <text class="a3bL" x="636" y="193">workers: Claude, ChatGPT</text>
+        <text class="a3bS" x="636" y="208">any agent that reads files</text>
+        <text class="a3bL" x="636" y="245">viewers: Obsidian app</text>
+        <text class="a3bS" x="636" y="260">or any text editor</text>
+        <text class="a3bB" x="624" y="290">every box here has a stand-in</text>
+
+        <text class="a3bS" x="30" y="328">swap any white box and you change a part; remove the pink box and there is no brain left</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - every component carries a "replaceable by" line, except the vault, which is the thing being protected</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Five components, five stand-ins<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <ul>
+          <li><strong>Sync pipe.</strong> Obsidian Sync today, replaceable by Syncthing or plain git. The case PRD turned this into a requirement: switch Sync off and have every device back in step within one hour, no note lost. It is written down, not yet run.</li>
+          <li><strong>Runtime.</strong> The Hermes agent schedules and runs the tending jobs, replaceable by a plain Python job runner. Whether Hermes runs well on the Pi is still unverified, which is exactly why the stand-in is written down now.</li>
+          <li><strong>Local model.</strong> Optional, for offline lookups only. Nothing in the design depends on it, and builder session 8 is the only place it appears.</li>
+          <li><strong>Search.</strong> SQLite full-text search (FTS5) first. Vector search is added only if a measured gap appears on the golden questions, not because it sounds more advanced.</li>
+          <li><strong>Network.</strong> Tailscale, a private network between your own devices, with no port forwarding. The Pi is never opened to the internet.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Who may read and write what<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table>
+          <thead><tr><th>Role</th><th>Who or what</th><th>Reads</th><th>Writes</th></tr></thead>
+          <tbody>
+            <tr><td>Owner</td><td>you</td><td>everything</td><td>everything; your edits always win</td></tr>
+            <tr><td>Curator</td><td>a cloud model on a nightly job</td><td>the batch it is given</td><td>nothing directly: it returns a changeset</td></tr>
+            <tr><td>Librarian</td><td>a local process answering lookups</td><td>the vault</td><td>nothing: read only</td></tr>
+            <tr><td>Builder</td><td>Claude Code or Codex on the Mac</td><td>the system code</td><td>the system code, with your review</td></tr>
+            <tr><td>Adapters</td><td>importers for each source</td><td>their one source</td><td>only <code>raw/inbox</code>, after your review</td></tr>
+          </tbody>
+        </table>
+        <p>Notice that the most capable role, the curator, has the fewest write rights. Agent design in general, including how to size an agent's tools, is covered in <a href="https://phoebefu6.github.io/learn-ai-agents-with-phoebe/">learn AI agents with Phoebe</a>; here we only need the roles of this one system.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Spotting a hidden home in someone else's diagram<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Run a finger over every box in an architecture diagram and say its "replaceable by" line out loud. The box where you hesitate is the one the design depends on. Sometimes that is correct: the vault should be irreplaceable, because it is the product. Anywhere else, the hesitation is a finding. Common culprits: a sync service that also holds the only version history, a note app whose database is the only copy of your tags, an agent framework that stores memory in its own format.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A paid pipe, kept a pipe.</strong> The case already paid for Obsidian Sync (an estimated 4 to 10 dollars a month, to be checked at purchase) and chose to keep it. The TRD still lists it in zone 3 with a stand-in, and only the Pi commits to git nightly, so the history never lives inside the sync service. Paying for a tool and depending on it are two separate decisions. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers data contracts and the harness</span>
+      <h2>The model proposes, a script decides</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Principles and zones are promises. Contracts are how the promises are kept every night without you watching. The case TRD has three: the front matter every note carries, the one marked block where the agent may write in your notes, and the run ledger that records each step. Around them sits the harness, and the case's sharpest line is about it: the harness is what you are building, the model is the least important part.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The plan-apply mechanism. A curator model with no write tool returns a changeset of proposed edits. A script, the harness, checks four things: schema, paths, data class and fingerprints. If all pass, the changes are applied to agent files and the Related block, and a line is written to the run ledger. If a fingerprint changed because the owner edited the file since the plan was made, the owner's edits win, the change is skipped and the ledger records it.">
+        <defs>
+          <filter id="a3cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="71" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a3cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a3cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a3cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a3cB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a3cN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#a3cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="70" width="160" height="60" rx="6" transform="rotate(-0.6 110 100)" fill="#FFFFFF"/>
+          <path d="M194 100 L226 100" marker-end="url(#a3cAr)"/>
+          <rect x="230" y="70" width="150" height="60" rx="6" transform="rotate(0.5 305 100)" fill="#FDF0F8"/>
+          <path d="M384 100 L416 100" marker-end="url(#a3cAr)"/>
+          <rect x="420" y="40" width="200" height="150" rx="8" transform="rotate(-0.3 520 115)" fill="#CC0085" stroke="#7A0050"/>
+          <path d="M624 100 L656 100" marker-end="url(#a3cAr)"/>
+          <rect x="660" y="70" width="190" height="60" rx="6" transform="rotate(0.5 755 100)" fill="#F1F8E6"/>
+          <path d="M755 134 L755 176" marker-end="url(#a3cAr)"/>
+          <rect x="660" y="180" width="190" height="60" rx="6" transform="rotate(-0.5 755 210)" fill="#FFFFFF"/>
+          <path d="M520 194 L520 236" marker-end="url(#a3cAr)"/>
+          <rect x="420" y="240" width="200" height="60" rx="6" transform="rotate(0.4 520 270)" fill="#FDF0F8"/>
+          <path d="M624 262 L656 226" marker-end="url(#a3cAr)"/>
+        </g>
+
+        <text class="a3cA" x="30" y="56">PLAN</text>
+        <text class="a3cA" x="420" y="28">CHECK</text>
+        <text class="a3cA" x="660" y="56">APPLY</text>
+
+        <text class="a3cL" x="44" y="96">curator model</text>
+        <text class="a3cS" x="44" y="113">cloud, no write tool</text>
+        <text class="a3cL" x="244" y="96">changeset</text>
+        <text class="a3cS" x="244" y="113">proposed edits only</text>
+
+        <text class="a3cW" x="434" y="64">the harness: a script</text>
+        <text class="a3cW" x="434" y="94">1 · schema valid?</text>
+        <text class="a3cW" x="434" y="116">2 · paths allowed?</text>
+        <text class="a3cW" x="434" y="138">3 · class allowed?</text>
+        <text class="a3cW" x="434" y="160">4 · fingerprints match?</text>
+
+        <text class="a3cA" x="640" y="88" text-anchor="middle">pass</text>
+        <text class="a3cA" x="530" y="220">fail</text>
+
+        <text class="a3cL" x="674" y="96">apply</text>
+        <text class="a3cS" x="674" y="113">agent files, Related block</text>
+        <text class="a3cL" x="674" y="206">run ledger</text>
+        <text class="a3cS" x="674" y="223">one JSON line per step</text>
+
+        <text class="a3cL" x="434" y="266">fingerprint changed</text>
+        <text class="a3cB" x="434" y="283">your edits win; skip it</text>
+
+        <text class="a3cN" x="30" y="332">the model never touches a file; a script it cannot change decides what lands</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - plan, check, apply: the pink box is the part you are really building</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Front matter: the label on every note<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Every note opens with a short block of fields that scripts can read without asking a model:</p>
+        <ul>
+          <li><strong>id</strong> and <strong>type</strong>: what this note is.</li>
+          <li><strong>domain</strong>: which area of your life or work it belongs to.</li>
+          <li><strong>class</strong>: <code>private</code>, <code>personal</code> or <code>public</code>. Private never leaves the Pi; personal may be read by the AI tools you choose; public is only what you mark for publishing.</li>
+          <li><strong>author</strong>: <code>owner</code> or <code>agent</code>. This one field is how "your words are yours" is enforced.</li>
+          <li><strong>source</strong>, <strong>created</strong> and <strong>reviewed</strong>: where it came from, when, and when you last looked. A note not reviewed for 180 days is flagged stale.</li>
+          <li><strong>publish</strong>: an explicit yes, never a default.</li>
+        </ul>
+        <p>Builder session 2 writes the first note with every field filled in.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The marked block and the run ledger<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>The marked "Related" block</strong> is the only place the agent may write inside a note you authored. It sits at the bottom between two markers, holds links the agent suggests, and can be deleted in one move. Everything above the markers is yours.</p>
+        <p><strong>The run ledger</strong> is an append-only file with one JSON line for every step of every run: which job, which file, what was proposed, what the check said, what was applied or skipped. It is how you answer "what happened last night?" in under a minute, and it is the raw material for the keep-rate number in session 6.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why the harness matters more than the model<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>TRD v0.1 gave the curator a write tool. The review that produced v0.2 took it away: the model now returns a changeset, and code checks and applies it. The reasoning is simple. A model can be swapped every quarter for a better one; the checks around it are what make any model safe to use. Schema, allowed paths, data class and fingerprints are four questions a short script answers the same way every night, with or without the internet.</p>
+        <p>The fingerprint check is the courtesy rule. The script records a fingerprint of each file when the plan is made. If you edited the file between the plan and the apply, the fingerprints no longer match and your edit wins: the change is skipped and logged. The same journaled, fingerprint-checked write is reported in the open-source claude-obsidian project, which the case borrows as a pattern.</p>
+        <p>The same review also gave the curator a narrow way out: its only network path is to the model API, and the morning report is written by a script, not by the model. Session 4 explains why that combination matters.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>v0.1 to v0.2 in one afternoon.</strong> The case's first technical design let the model write directly, and it had two data classes. A review panel read it the same day and asked for "model proposes, code applies", a third class called private that never leaves the Pi, and a prototype on the Mac before anything touched the Pi. None of those changes needed new hardware. All of them changed the harness. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Write your principles and their tests</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">No code, no Pi. Your PRD from session 2 and a blank page. You will write the three parts of a TRD that a leader must own personally: the principles, who may write what, and what each tool can be replaced by. Builders can implement it later; nobody else can decide it for you.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 462" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A worksheet in three parts. Part A, five principles each with a test: a table with columns principle, one-line test, and failure it catches; one example row reads sources are immutable, raw folder fingerprints identical after every run, catches an agent rewriting an original; four rows are empty. Part B, roles: a table with columns role, reads, writes; example row owner, everything, everything; two rows empty. Part C, three replaceable-by lines; example sync, Obsidian Sync, replaceable by Syncthing or git; two blank lines.">
+        <defs>
+          <filter id="a3dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="83" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a3dH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a3dL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a3dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a3dA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a3dB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a3dN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="a3dA" x="30" y="24">A · FIVE PRINCIPLES, EACH WITH A TEST</text>
+
+        <g filter="url(#a3dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="34" width="820" height="34" rx="6" transform="rotate(-0.2 440 51)" fill="#FDF0F8"/>
+          <rect x="30" y="72" width="820" height="32" rx="6" transform="rotate(0.2 440 88)" fill="#F1F8E6"/>
+          <rect x="30" y="108" width="820" height="32" rx="6" transform="rotate(-0.2 440 124)" fill="#FFFFFF"/>
+          <rect x="30" y="144" width="820" height="32" rx="6" transform="rotate(0.2 440 160)" fill="#FFFFFF"/>
+          <rect x="30" y="180" width="820" height="32" rx="6" transform="rotate(-0.2 440 196)" fill="#FFFFFF"/>
+          <rect x="30" y="216" width="820" height="32" rx="6" transform="rotate(0.1 440 232)" fill="#FFFFFF"/>
+          <path d="M260 38 L260 244"/>
+          <path d="M630 38 L630 244"/>
+
+          <rect x="30" y="290" width="400" height="30" rx="6" transform="rotate(0.3 230 305)" fill="#FDF0F8"/>
+          <rect x="30" y="324" width="400" height="28" rx="6" transform="rotate(-0.3 230 338)" fill="#F1F8E6"/>
+          <rect x="30" y="356" width="400" height="28" rx="6" transform="rotate(0.3 230 370)" fill="#FFFFFF"/>
+          <rect x="30" y="388" width="400" height="28" rx="6" transform="rotate(-0.2 230 402)" fill="#FFFFFF"/>
+          <path d="M140 294 L140 412"/>
+          <path d="M290 294 L290 412"/>
+
+          <path d="M470 362 L850 362"/>
+          <path d="M470 400 L850 400"/>
+        </g>
+
+        <text class="a3dH" x="42" y="56">principle</text>
+        <text class="a3dH" x="272" y="56">one-line test</text>
+        <text class="a3dH" x="642" y="56">failure it catches</text>
+
+        <text class="a3dL" x="42" y="93">sources are immutable</text>
+        <text class="a3dS" x="272" y="93">raw/ fingerprints identical after every run</text>
+        <text class="a3dB" x="642" y="93">an agent rewrote an original</text>
+
+        <text class="a3dA" x="30" y="280">B · ROLES: WHO MAY READ AND WRITE WHAT</text>
+        <text class="a3dH" x="42" y="310">role</text>
+        <text class="a3dH" x="152" y="310">reads</text>
+        <text class="a3dH" x="302" y="310">writes</text>
+        <text class="a3dL" x="42" y="343">owner</text>
+        <text class="a3dS" x="152" y="343">everything</text>
+        <text class="a3dB" x="302" y="343">everything</text>
+
+        <text class="a3dA" x="470" y="280">C · THREE REPLACEABLE-BY LINES</text>
+        <text class="a3dL" x="470" y="316">sync: Obsidian Sync</text>
+        <text class="a3dB" x="470" y="333">replaceable by Syncthing or git</text>
+        <text class="a3dS" x="470" y="356">___ replaceable by ___</text>
+        <text class="a3dS" x="470" y="394">___ replaceable by ___</text>
+
+        <text class="a3dN" x="30" y="446">a test you cannot run on a Sunday afternoon is not a test yet</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the column that matters is "failure it catches": if you cannot fill it, the principle is decoration</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Pick five principles.</strong> Start from the eight in Part 1 and keep the five that matter most for your own setup. Rewrite each in your own words, in under ten words. Add one of your own if your PRD needs it, for example "work material enters only as my own thinking".</p>
+      </div>
+      <div class="step">
+        <p><strong>Give each principle a one-line test, and the failure it catches.</strong> A test names a run and a result: "after X, Y is still true". A failure names the bad day it protects you from.</p>
+        <div class="prompt-box good"><span class="label">★ Two rows, fully written (constructed)</span>your words are yours | outside the Related block, no owner note changed overnight | the agent "tidied" a sentence
+deterministic first | link check runs with Wi-Fi off | a model outage stops the nightly lint</div>
+      </div>
+      <div class="step">
+        <p><strong>Ask an AI to find the principles that cannot be tested.</strong> Paste your five rows. You want critique, not new principles.</p>
+        <div class="prompt-box good"><span class="label">★ Review prompt for any AI</span>Here are five design principles for my personal second brain, each with a test and the failure it catches.
+For each row, tell me:
+1. can the test actually fail? If not, say why it is untestable.
+2. is there a cheaper test that a plain script could run without a model?
+3. does any principle contradict another?
+Do not add new principles. Do not suggest tools. Only critique the rows.</div>
+      </div>
+      <div class="step">
+        <p><strong>Fill the roles table.</strong> At least three roles: you, the tool that proposes changes, and the tool that only answers questions. For each, write what it reads and what it writes. If a model ends up with a write right, write down which script checks it first.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write three "replaceable by" lines</strong> for the three tools you depend on most. If one has no stand-in, that is your finding: write "no stand-in yet" and bring it to session 4.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ Principles nobody can break</span>1. Keep it simple
+2. Be secure
+3. AI-first
+4. User-centred
+(no test, no failure, nothing a run could ever prove wrong)</div>
+
+    <div class="callout tip">
+      <p><strong>Short beats complete.</strong> Five principles you can test on one quiet afternoon protect you better than twenty you will never check. The same goes for running costs: the case design aims for under 15 minutes a week and one tap a day, and a principle whose test needs an evening every week will quietly stop being run.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 4</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Finish the worksheet:</strong> five principles with tests and failures, the roles table, three "replaceable by" lines.</li>
+      <li><strong>Run the AI review prompt</strong> and rewrite every principle it calls untestable, or cut it.</li>
+      <li><strong>Draw your own three zones</strong> on one page: where material comes from, where the plain files live, who reads them. Mark the one box you cannot remove.</li>
+      <li><strong>Write your front matter:</strong> pick the six fields you would put on every note, including a class field and an author field, and one sentence on why each earns its place.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and leader session 3 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Overnight, an agent rewrote two sentences in a reading note you wrote, to make them "clearer". Which principle did it break?</p>
+      <button class="qopt" type="button">A · Everything derived is disposable</button>
+      <button class="qopt" type="button">B · Your words are yours</button>
+      <button class="qopt" type="button">C · Measured, then upgraded</button>
+      <button class="qopt" type="button">D · Files are the API</button>
+      <p class="qwhy">The agent may write its own files, stamped as agent-written, and the one marked Related block. Your sentences are off limits, however good the edit looks.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · Why does the curator, the most capable model in the design, have no write tool?</p>
+      <button class="qopt" type="button">A · Cloud models cannot write markdown</button>
+      <button class="qopt" type="button">B · To save on the monthly model bill</button>
+      <button class="qopt" type="button">C · Because the Pi has too little memory to write files</button>
+      <button class="qopt" type="button">D · It returns a changeset, and a script checks schema, paths, class and fingerprints before anything lands</button>
+      <p class="qwhy">Model proposes, code applies. The checks are short, deterministic and the same every night, so any model, today's or next quarter's, can be used safely behind them.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · "Everything derived is disposable." What does that mean for the search index?</p>
+      <button class="qopt" type="button">A · You can delete it and rebuild it from the files, so it never needs its own backup</button>
+      <button class="qopt" type="button">B · It must be backed up nightly like the notes</button>
+      <button class="qopt" type="button">C · It should be replaced by vector search as soon as possible</button>
+      <button class="qopt" type="button">D · It is the home of the brain</button>
+      <p class="qwhy">The index is computed from the plain files. Lose it and you lose nothing but the minutes to rebuild it. Only the files and their git history are the product.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Design principles, zones, components with stand-ins, roles, front matter, marked block, run ledger</span><span class="note">The case TRD v0.2, sections 0-5; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">v0.1 to v0.2: model proposes, code applies; a private class; curator egress to the model API only</span><span class="note">The case TRD v0.2 change list after a review panel</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Quality targets: Pi rebuilt from git in under 2 hours, nightly run under 60 minutes at 25 items, under 15 minutes a week</span><span class="note">The case TRD v0.2; targets, not results; nothing has been built or measured</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Raw sources kept apart from a compiled markdown wiki that an agent maintains</span><span class="note">Karpathy, "LLM Wiki" gist (github.com/karpathy, gist 442a6bf5...), read at source</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Fingerprint-checked journaled writes (claude-obsidian); Hermes agent as runtime</span><span class="note">Reported: GitHub API, 2026-12-13; NousResearch/hermes-agent, GitHub; Hermes on a Pi still unverified</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The worksheet example rows and the "failure it catches" column</span><span class="note">Constructed for teaching from the case TRD</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Leader session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>PRD vs TRD</b><span>The PRD says what and why. The TRD says how, and how you will know.</span></div>
+      <div class="cheat-item"><b>Principle = test</b><span>If no run can make it fail, it is a wish. Rewrite it or cut it.</span></div>
+      <div class="cheat-item"><b>Replaceable by</b><span>Every component has a stand-in, except the vault of plain files.</span></div>
+      <div class="cheat-item"><b>Least privilege</b><span>The curator proposes, the librarian reads, only you write freely.</span></div>
+      <div class="cheat-item"><b>Plan, check, apply</b><span>Model returns a changeset; a script checks schema, paths, class, fingerprints.</span></div>
+      <div class="cheat-item"><b>The harness is the build</b><span>The model is the least important part, and the easiest to swap.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>A design you wrote alone has blind spots you cannot see. Session 4 puts your principles in front of a review panel, scores open-source skills on adopt, borrow, build or skip, and walks through the change table that turned the case TRD v0.1 into v0.2.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Leader session 3 of 6 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a2-the-prd.html">← Prev: From itch to PRD</a> &nbsp;·&nbsp; <a href="a4-improve-it-with-skills.html">Next: Improve the design with top skills →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

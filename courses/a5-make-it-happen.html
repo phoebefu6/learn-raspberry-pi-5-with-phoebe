@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Leader session 5 of 6. A design on paper is not a system. Prove the idea in one evening with a nano-brain, spike the two riskiest unknowns on the Pi, climb stage gates that each end with something that works alone, and run every proof against one sample, one test and a 90-minute time box.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Make it happen - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Leader session 5 of 6. Nano-brain first, spikes before the design locks, stage gates with done-when lines a stranger could check, and time-boxed proofs.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/a5-make-it-happen.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Make it happen - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Leader session 5 of 6. Prove it small, spike the risks, climb one gate at a time.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Leader session 5 · Make it happen - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Leader session 5 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Leader track · Session 5 of 6</div>
+    <h1>Make it <span class="accent">happen</span></h1>
+    <p class="sub">You have a PRD, a tech spec and a design that survived a review panel. It is the most dangerous moment of the whole project, because a good design makes you want to build all of it at once. Tonight we do the opposite: prove the idea on a laptop in one evening, spike the two unknowns that could sink the plan, climb stage gates that each end with something working, and give every proof one sample, one test and a hard time box.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Stretch</span>
+      <span class="chip audience">Leaders who turn a design into a delivery plan</span>
+      <span class="chip audience">No code</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Nano first, gates, proof</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: your stage plan</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">The case reached a reviewed technical design (TRD v0.2) on day 7, and the owner had not installed a single thing. That was deliberate: no build before the owner's yes. Tonight is about what comes after the yes. The plan the case wrote is risk-first: test the idea where it is cheapest to test, test the riskiest parts of the machine before relying on them, and switch things on one at a time so that when something breaks you know what broke. Nothing below has been run yet. Every number is a target or a pass line, and that is exactly what a plan should contain.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A one-page stage plan for your own build: stage 0 that fits in one evening, three stages that each end with a done-when line a stranger could check, two spikes aimed at your two riskiest unknowns, and an honest weekly time budget. Plus an AI prompt that hunts for the done-when line nobody could ever check.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the nano-version first</span>
+      <h2>Prove the idea before you build the machine</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The full design has five tending jobs, three data classes, an autonomy ladder and a harness. None of that matters if the notes the agent compiles are not worth reading. So before any full build, the case plans one evening on the laptop with a single small script and ten real files, plus a short spike on the Pi aimed only at the two things nobody has verified yet.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Risk-first funnel in four columns. Column 1, the full design: case TRD v0.2 with five tending jobs, three data classes, autonomy L0 to L2, quality targets and the harness, all still on paper. Column 2, a 2-hour Pi spike on two unknowns: does headless sync run on the Pi's arm64, and does the agent runtime's scheduler run on the Pi. Column 3, highlighted, the nano-brain: one evening on a laptop, 10 real files, convert to markdown, compile which returns a changeset, check the changeset, apply into a scratch vault, then read the notes. Column 4, the build, stages A to F, with the Pi needed from stage C. A note says if the compiled notes are boring, no amount of harness saves it.">
+        <defs>
+          <filter id="a5aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a5aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a5aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a5aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a5aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a5aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a5aB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a5aN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="a5aA" x="30" y="26">1 · THE DESIGN</text>
+        <text class="a5aA" x="250" y="26">2 · SPIKE THE UNKNOWNS</text>
+        <text class="a5aA" x="460" y="26">3 · PROVE THE IDEA</text>
+        <text class="a5aA" x="740" y="26">4 · BUILD</text>
+
+        <g filter="url(#a5aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="40" width="180" height="220" rx="6" transform="rotate(-0.4 120 150)" fill="#FFFFFF"/>
+          <rect x="250" y="40" width="180" height="100" rx="6" transform="rotate(0.5 340 90)" fill="#FDF0F8"/>
+          <rect x="250" y="160" width="180" height="100" rx="6" transform="rotate(-0.5 340 210)" fill="#FDF0F8"/>
+          <rect x="460" y="60" width="250" height="180" rx="8" transform="rotate(0.3 585 150)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="740" y="90" width="110" height="120" rx="6" transform="rotate(-0.6 795 150)" fill="#F1F8E6"/>
+          <path d="M214 90 L244 90" marker-end="url(#a5aAr)"/>
+          <path d="M214 210 L244 210" marker-end="url(#a5aAr)"/>
+          <path d="M434 90 L454 110" marker-end="url(#a5aAr)"/>
+          <path d="M434 210 L454 190" marker-end="url(#a5aAr)"/>
+          <path d="M714 150 L734 150" marker-end="url(#a5aAr)"/>
+        </g>
+
+        <text class="a5aL" x="44" y="64">the full design</text>
+        <text class="a5aS" x="44" y="82">case TRD v0.2</text>
+        <text class="a5aS" x="44" y="110">5 tending jobs</text>
+        <text class="a5aS" x="44" y="128">3 data classes</text>
+        <text class="a5aS" x="44" y="146">autonomy L0 to L2</text>
+        <text class="a5aS" x="44" y="164">quality targets</text>
+        <text class="a5aS" x="44" y="182">harness and ledgers</text>
+        <text class="a5aA" x="44" y="242">ALL STILL ON PAPER</text>
+
+        <text class="a5aA" x="264" y="62">UNKNOWN 1</text>
+        <text class="a5aL" x="264" y="82">headless sync</text>
+        <text class="a5aL" x="264" y="100">on the Pi's arm64?</text>
+        <text class="a5aS" x="264" y="122">open beta, unverified</text>
+        <text class="a5aA" x="264" y="182">UNKNOWN 2</text>
+        <text class="a5aL" x="264" y="202">agent scheduler</text>
+        <text class="a5aL" x="264" y="220">runs on the Pi?</text>
+        <text class="a5aS" x="264" y="242">do the night jobs fire?</text>
+
+        <text class="a5aW" x="474" y="86">nano-brain · one evening, laptop</text>
+        <text class="a5aW" x="474" y="112">10 real files, one small script</text>
+        <text class="a5aW" x="474" y="138">1 convert to markdown</text>
+        <text class="a5aW" x="474" y="158">2 compile: returns a changeset</text>
+        <text class="a5aW" x="474" y="178">3 check the changeset</text>
+        <text class="a5aW" x="474" y="198">4 apply into a scratch vault</text>
+        <text class="a5aW" x="474" y="224">then read the notes</text>
+
+        <text class="a5aL" x="752" y="116">the build</text>
+        <text class="a5aS" x="752" y="136">stages A to F</text>
+        <text class="a5aS" x="752" y="154">one gate each</text>
+        <text class="a5aS" x="752" y="172">see Part 2</text>
+
+        <text class="a5aS" x="250" y="282">a 2-hour spike on the Pi</text>
+        <text class="a5aS" x="460" y="282">no Pi, no harness, no schedule</text>
+        <text class="a5aB" x="740" y="282">Pi from stage C</text>
+
+        <text class="a5aN" x="440" y="306" text-anchor="middle">if the compiled notes are boring, no amount of harness saves it</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - spend the first evening on the one question the whole design rests on: are the compiled notes worth reading?</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>The nano-brain: one evening, ten files<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Stage 0 in the case plan is deliberately small. On the laptop, one short script takes 10 real files (not samples you wrote for the test) through the same four steps the full system will use: <strong>convert</strong> each to markdown, <strong>compile</strong> where the model returns a changeset rather than writing anything, <strong>check</strong> the changeset, and <strong>apply</strong> it into a scratch vault that is thrown away afterwards.</p>
+        <p>Then the owner reads the result. That reading is the test. The case puts it bluntly: if the compiled notes are boring, no amount of harness saves it. Every later stage adds safety, scheduling and scale to this loop. None of them can add value the loop does not already produce.</p>
+        <p>Notice what stage 0 leaves out: no Pi, no sync, no nightly schedule, no autonomy ladder. Each of those is a place where a week can disappear, and none of them answers the only question that matters on day one.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The spike: two unknowns, two hours<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A spike is a short, throwaway experiment aimed at one question whose answer could change the design. It is not the build, and nothing from it is kept except the answer. The case names two, both on the Pi and both still unverified at the time of writing:</p>
+        <ul>
+          <li><strong>Does headless sync run on the Pi's arm64?</strong> Obsidian's headless sync is an open beta. The whole "sync is a pipe, the Pi keeps the always-on copy" design leans on it running continuously on that chip.</li>
+          <li><strong>Does the agent runtime's scheduler run on the Pi?</strong> The tending jobs are nightly and weekly. If the scheduler will not fire there, the jobs need a different trigger.</li>
+        </ul>
+        <p>The case caps the spike at about two hours. If either answer is "no", the design changes before anything is built on top of it, which is cheap. Discovering the same "no" at stage C, with a vault and a nightly history already depending on it, is not.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>How to find your two riskiest unknowns<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Go through your design and mark every statement you believe but have not seen with your own eyes. Then ask two questions of each: if this is false, how much of the design changes, and how long would it take to find out? Your spikes are the items where the first answer is "a lot" and the second is "an afternoon or less".</p>
+        <p>Common candidates in builds like this one: a beta tool on an unusual chip, a vendor export that may drop attachments, a scheduler that behaves differently on a machine nobody is logged into, a sync tool and a git job writing the same folder at once. Leave out anything you can already answer by reading documentation; a spike is for what only running it can tell you.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The review that asked for less.</strong> The mentor-panel review that turned TRD v0.1 into v0.2 did not add features. One of its changes was to put a nano-brain prototype and a Pi spike in front of the build, so the two riskiest unknowns and the value of the notes would be known before anything was wired together. The case's "not yet true" list still names headless continuous sync on arm64 and the agent on the Pi as unverified. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers stage gates</span>
+      <h2>Climb one step, then stand on it</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">After stage 0, the case builds in six more stages, A to F. Each stage ends with something that works on its own, so stopping at any step still leaves you with a working system rather than half of seven things. And each ends with a done-when line, written before the stage starts.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 386" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A staircase of seven stages rising from bottom left to top right, each with its done-when line. Stage 0 nano-brain: 10 real files compiled into a scratch vault and read. Stage A skeleton: folders, schema, index and log exist and any agent can read the entry file. Stage B first notes: a 50-item sample compiled with every job at propose-only. Stage C home node, where the Pi joins: it holds a full copy, commits nightly and can be rebuilt from git in under 2 hours. Stage D sources: each source copied in read-only with one record. Stage E enrich: link and viewpoint jobs run, and nothing is promoted without an 80 percent keep rate. Stage F upgrade loop: one candidate a quarter, trialled, pinned in a ledger. A rule at the top: one job is switched on only after the one before has run clean for a week.">
+        <defs>
+          <filter id="a5bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="61" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a5bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a5bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a5bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a5bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a5bB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a5bN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="a5bA" x="30" y="24">ONE GATE PER STEP · a job is switched on only after the one before has run clean for a week</text>
+        <text class="a5bA" x="420" y="48">DONE WHEN</text>
+
+        <g filter="url(#a5bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="318" width="130" height="36" rx="5" transform="rotate(-0.6 95 336)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="70" y="274" width="130" height="36" rx="5" transform="rotate(0.5 135 292)" fill="#FFFFFF"/>
+          <rect x="110" y="230" width="130" height="36" rx="5" transform="rotate(-0.5 175 248)" fill="#FFFFFF"/>
+          <rect x="150" y="186" width="130" height="36" rx="5" transform="rotate(0.6 215 204)" fill="#F1F8E6"/>
+          <rect x="190" y="142" width="130" height="36" rx="5" transform="rotate(-0.4 255 160)" fill="#FFFFFF"/>
+          <rect x="230" y="98" width="130" height="36" rx="5" transform="rotate(0.5 295 116)" fill="#FFFFFF"/>
+          <rect x="270" y="54" width="130" height="36" rx="5" transform="rotate(-0.5 335 72)" fill="#FFFFFF"/>
+          <path d="M164 336 L410 336" stroke="#D9C9D3" stroke-dasharray="3 5"/>
+          <path d="M204 292 L410 292" stroke="#D9C9D3" stroke-dasharray="3 5"/>
+          <path d="M244 248 L410 248" stroke="#D9C9D3" stroke-dasharray="3 5"/>
+          <path d="M284 204 L410 204" stroke="#D9C9D3" stroke-dasharray="3 5"/>
+          <path d="M324 160 L410 160" stroke="#D9C9D3" stroke-dasharray="3 5"/>
+          <path d="M364 116 L410 116" stroke="#D9C9D3" stroke-dasharray="3 5"/>
+          <path d="M404 72 L410 72" stroke="#D9C9D3" stroke-dasharray="3 5"/>
+        </g>
+
+        <text class="a5bW" x="42" y="340">0 · nano-brain</text>
+        <text class="a5bL" x="82" y="296">A · skeleton</text>
+        <text class="a5bL" x="122" y="252">B · first notes</text>
+        <text class="a5bL" x="162" y="208">C · home node</text>
+        <text class="a5bL" x="202" y="164">D · sources</text>
+        <text class="a5bL" x="242" y="120">E · enrich</text>
+        <text class="a5bL" x="282" y="76">F · upgrade loop</text>
+
+        <text class="a5bS" x="420" y="340">10 real files compiled into a scratch vault, and you read them</text>
+        <text class="a5bS" x="420" y="296">folders, schema, index, log exist; any agent reads the entry file</text>
+        <text class="a5bS" x="420" y="252">a 50-item sample compiled, every job at propose-only</text>
+        <text class="a5bB" x="420" y="208">the Pi joins: full copy, nightly commit, rebuilt under 2 hours</text>
+        <text class="a5bS" x="420" y="164">each source copied in read-only, one record per source</text>
+        <text class="a5bS" x="420" y="120">link and viewpoint jobs run; no promotion below 80 percent kept</text>
+        <text class="a5bS" x="420" y="76">one candidate a quarter, trialled, pinned in a ledger</text>
+
+        <text class="a5bN" x="30" y="376">Done-when lines paraphrased from the case plan and its targets; the wording is constructed.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - every step ends with something that works alone, and the Pi is not needed until stage C</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What a stage gate actually is<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A gate is a line you write before the stage starts that says what will be true when it ends, in terms anyone could check without asking you. "The vault is set up" is not a gate. "A second agent, given only the entry file, can name the five folders and what goes in each" is a gate.</p>
+        <p>Two rules make the staircase work. First, <strong>each stage ends with something that works alone</strong>: if life intervenes after stage B, you still have a skeleton and a set of compiled notes you can read. Second, <strong>one job is switched on only after the one before has run clean for a week</strong>. Five tending jobs switched on in one night produce one tangle of failures; switched on a week apart, each failure has exactly one suspect.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why the Pi waits until stage C<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>It feels backwards in a project with the Pi in its name. But stages 0, A and B all answer questions about the notes, the folders and the agents, and a laptop answers those as well as a Pi does. The Pi becomes the home node at stage C, when there is already a vault worth keeping an always-on copy of. Until then, the only Pi work is the two-hour spike.</p>
+        <p>The case's quality target for stage C is a good example of a checkable gate: the Pi can be rebuilt from git in under 2 hours. That is a target, not a result. Nobody has timed it yet, and the plan says so.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Stage B and the propose-only rule<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Stage B runs every tending job on a 50-item sample with all jobs at L0, propose-only: the model returns a changeset, code applies nothing until the owner says yes. This is where the owner's own ratings start to accumulate, and those ratings are what later earn autonomy. The case's promotion rule to L1 is an 80 percent keep rate over two weeks and 30 or more rated items; L2 needs four weeks clean. Leader session 6 builds that loop in full.</p>
+        <p>The point for planning: promotion is a gate too. It is written down before the stage, measured from the owner's own labels, and never granted because the stage "felt fine".</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The Pi that waited.</strong> The Raspberry Pi joined the case PRD on day 4 as the "home node", and the board was already on the desk. The build order still places it at stage C, after the nano-brain, the skeleton and a first set of notes on the laptop. The owner's reasoning: a home node is only useful once there is a home worth keeping. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers proving it</span>
+      <h2>One sample, one test, ninety minutes</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A proof of concept (PoC) is a comparison, and comparisons are only fair when the conditions match. The case gives every PoC the same 30-item sample, the same test, and a 90-minute time box. Not answering by then scores zero on effort. Then it writes success measures as targets, before anything has run, so the build cannot quietly redefine success afterwards.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A PoC scorecard. Every PoC uses the same 30-item sample, the same test and a 90-minute time box. Row P5, exit test: pass line is a clean clone on a second laptop, used by a different agent, with no repair. Row P7, pipe swap: switch off Obsidian Sync, all devices back in step within one hour, no note lost. Both results read not yet run. A highlighted row says no answer at 90 minutes scores zero on effort. Lower left, success measures as targets not results: owner time under 15 minutes a week, nights tended, devices in step within two minutes. Lower right, a red wrong-way panel with two pre-mortem lines: the Pi became a hobby, and nine products started in one week.">
+        <defs>
+          <filter id="a5cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="71" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a5cH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a5cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a5cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a5cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a5cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a5cB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a5cR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a5cN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="a5cA" x="30" y="22">EVERY POC · the same 30-item sample · the same test · a 90-minute time box</text>
+
+        <g filter="url(#a5cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="32" width="820" height="36" rx="6" transform="rotate(-0.2 440 50)" fill="#FDF0F8"/>
+          <rect x="30" y="74" width="820" height="48" rx="6" transform="rotate(0.2 440 98)" fill="#FFFFFF"/>
+          <rect x="30" y="128" width="820" height="48" rx="6" transform="rotate(-0.2 440 152)" fill="#FFFFFF"/>
+          <rect x="30" y="182" width="820" height="36" rx="6" transform="rotate(0.2 440 200)" fill="#CC0085" stroke="#7A0050"/>
+          <path d="M200 36 L200 172"/>
+          <path d="M570 36 L570 172"/>
+          <path d="M700 36 L700 172"/>
+          <rect x="30" y="236" width="400" height="98" rx="6" transform="rotate(-0.4 230 285)" fill="#F1F8E6"/>
+          <rect x="450" y="236" width="400" height="98" rx="6" transform="rotate(0.4 650 285)" fill="#FEF2F2" stroke="#991B1B"/>
+        </g>
+
+        <text class="a5cH" x="42" y="55">PoC</text>
+        <text class="a5cH" x="212" y="55">pass line</text>
+        <text class="a5cH" x="582" y="55">time box</text>
+        <text class="a5cH" x="712" y="55">result</text>
+
+        <text class="a5cL" x="42" y="96">P5 · exit test</text>
+        <text class="a5cL" x="212" y="94">clean clone, second laptop,</text>
+        <text class="a5cS" x="212" y="111">different agent, no repair</text>
+        <text class="a5cS" x="582" y="102">90 minutes</text>
+        <text class="a5cA" x="712" y="102">not yet run</text>
+
+        <text class="a5cL" x="42" y="150">P7 · pipe swap</text>
+        <text class="a5cL" x="212" y="148">switch off Obsidian Sync;</text>
+        <text class="a5cS" x="212" y="165">all devices in step within an hour</text>
+        <text class="a5cS" x="582" y="156">90 minutes</text>
+        <text class="a5cA" x="712" y="156">not yet run</text>
+
+        <text class="a5cW" x="42" y="205">past the time box: no answer at 90 minutes scores zero on effort</text>
+
+        <text class="a5cB" x="44" y="258">SUCCESS MEASURES · targets, not results</text>
+        <text class="a5cL" x="44" y="282">owner time under 15 minutes a week</text>
+        <text class="a5cL" x="44" y="302">nights tended, counted every morning</text>
+        <text class="a5cL" x="44" y="322">devices in step within two minutes</text>
+
+        <text class="a5cR" x="464" y="258">THE WRONG WAY · from the case pre-mortem</text>
+        <text class="a5cL" x="464" y="282">"The Pi became a hobby"</text>
+        <text class="a5cL" x="464" y="302">"Nine products were started in one week"</text>
+        <text class="a5cS" x="464" y="322">guard: a stage ends only on its done-when</text>
+
+        <text class="a5cN" x="30" y="356">Pass lines and measures are the case's targets; no PoC has been run yet.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the same sample, the same test and the same clock make two PoCs comparable; the time box makes them finish</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Pass lines written before the run<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A pass line is a sentence that a PoC either meets or does not. Two from the case show the shape:</p>
+        <ul>
+          <li><strong>P5, the exit test.</strong> Clone the vault cleanly onto a second laptop, hand it to a different agent, and it works with no repair. This is the whole "files are the product" promise turned into one afternoon's check.</li>
+          <li><strong>P7, the pipe swap.</strong> Switch off Obsidian Sync, carry the vault with another pipe such as Syncthing or plain git, and every device is back in step within an hour with no note lost. It answers the price-doubling worry from leader session 1.</li>
+        </ul>
+        <p>Both are requirements, not results. Neither has been run. Writing them first is what stops a PoC from being graded on how it felt.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the time box protects<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Without a clock, the candidate you like most gets the extra evening, the one you doubt gets abandoned at the first error, and the comparison measures your enthusiasm. The 90-minute box makes every candidate face the same budget, and "not answering by then scores zero on effort" turns a slow setup into a finding instead of a reason to keep going.</p>
+        <p>It also protects the second promise of the whole design: minimal interruption. A system meant to need under 15 minutes a week and one tap a day should not take a week of evenings to prove. If a PoC cannot show its value in 90 minutes, its daily cost is unlikely to be small either.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Success measures, and the two guards<span class="mini">5 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The case writes success as targets you can count: <strong>owner time under 15 minutes a week</strong>; <strong>nights tended</strong>, meaning how many nightly runs completed, read from the morning report; and <strong>devices in step within two minutes</strong>, so a note typed on the phone reaches the Pi quickly. Its wider quality targets include a nightly run under 60 minutes at 25 items and system code under about 2,000 lines of Python. Every one of them is a target, and the honest status today is "not measured".</p>
+        <p>Two pre-mortem lines guard the plan. <strong>"The Pi became a hobby"</strong>: tinkering with the board, the case, the cooler and the dashboard while no note gets better. The guard is the staircase itself: the Pi only arrives at stage C, and a stage ends on its done-when, not on how interesting it was. <strong>"Nine products were started in one week and none finished"</strong>: ten candidates scored in leader session 2 can easily become nine half-installed tools. The guard is the shared sample and the time box: a PoC either answers in 90 minutes or scores zero, and only the stack the scores support moves forward.</p>
+        <p>For the general craft of writing measurable requirements, see <a href="https://phoebefu6.github.io/learn-requirements-specs-with-phoebe/">learn requirements and specs with Phoebe</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A pre-mortem written by the person most at risk.</strong> The case went from idea to PRD to a reviewed TRD in seven days. Its own pre-mortem names the trap that speed invites: nine products started in one week and none finished. The response was not a warning to try harder. It was structure: one shared 30-item sample, one test, a 90-minute box, and stages that switch on one at a time. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Write your own stage plan</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">No code and no Pi. One page, your own design from sessions 2 to 4, and a simple test for every line: could a stranger check it without asking you? The worksheet below has one example row filled in. Everything in it is constructed; your rows will differ.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A stage-plan worksheet with four columns: step, what works alone at the end, done when a stranger checks it, and time. One constructed example row: stage 0 in one evening, 10 files compiled into a scratch vault, done when 10 notes exist and each is rated keep or drop, time one evening. Five empty rows follow for stage 1, stage 2, stage 3, spike 1 and spike 2. A tally line asks for the weekly build budget in hours and repeats the running target of under 15 minutes a week.">
+        <defs>
+          <filter id="a5dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="83" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a5dH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a5dL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a5dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a5dB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <g filter="url(#a5dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="30" width="820" height="36" rx="6" transform="rotate(-0.2 440 48)" fill="#FDF0F8"/>
+          <rect x="30" y="72" width="820" height="36" rx="6" transform="rotate(0.2 440 90)" fill="#F1F8E6"/>
+          <rect x="30" y="114" width="820" height="30" rx="6" transform="rotate(-0.2 440 129)" fill="#FFFFFF"/>
+          <rect x="30" y="150" width="820" height="30" rx="6" transform="rotate(0.2 440 165)" fill="#FFFFFF"/>
+          <rect x="30" y="186" width="820" height="30" rx="6" transform="rotate(-0.2 440 201)" fill="#FFFFFF"/>
+          <rect x="30" y="222" width="820" height="30" rx="6" transform="rotate(0.2 440 237)" fill="#FFFFFF"/>
+          <rect x="30" y="258" width="820" height="30" rx="6" transform="rotate(-0.1 440 273)" fill="#FFFFFF"/>
+          <path d="M210 34 L210 284"/>
+          <path d="M520 34 L520 284"/>
+          <path d="M760 34 L760 284"/>
+        </g>
+
+        <text class="a5dH" x="42" y="53">step</text>
+        <text class="a5dH" x="222" y="53">what works alone at the end</text>
+        <text class="a5dH" x="532" y="53">done when (a stranger checks)</text>
+        <text class="a5dH" x="772" y="53">time</text>
+
+        <text class="a5dL" x="42" y="95">stage 0 · one evening</text>
+        <text class="a5dS" x="222" y="95">10 files compiled into a scratch vault</text>
+        <text class="a5dS" x="532" y="95">10 notes, each rated keep/drop</text>
+        <text class="a5dS" x="772" y="95">1 evening</text>
+
+        <text class="a5dL" x="42" y="134">stage 1</text>
+        <text class="a5dL" x="42" y="170">stage 2</text>
+        <text class="a5dL" x="42" y="206">stage 3</text>
+        <text class="a5dL" x="42" y="242">spike 1 · unknown ___</text>
+        <text class="a5dL" x="42" y="278">spike 2 · unknown ___</text>
+
+        <text class="a5dB" x="30" y="312">weekly build budget ___ hours · running cost once built: under 15 minutes a week</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the column that decides everything is "done when": if a stranger cannot check it, it is a hope, not a gate</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Write stage 0 so it fits in one evening.</strong> Take the smallest loop that tests whether your system produces something worth having. Real inputs, a throwaway destination, and a moment where you judge the output. If it needs a purchase, an account or a schedule, it is not stage 0 yet.</p>
+        <div class="prompt-box good"><span class="label">★ Stage 0, one row (constructed)</span>stage 0 | one evening, laptop only
+works alone: 10 of my own files compiled into a scratch folder
+done when: 10 notes exist and I have marked each keep or drop
+not in stage 0: the Pi, sync, schedules, autonomy</div>
+      </div>
+      <div class="step">
+        <p><strong>Name your two riskiest unknowns and turn each into a spike.</strong> Use the two questions from Part 1: if this is false, how much changes, and how fast can I find out? Give each spike one question, one yes-or-no answer, and a cap of a couple of hours.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write three stages, each ending with something that works alone.</strong> For each, ask: if I stopped here for a month, would I still have something useful? If the answer is "half a pipeline", merge it with the next stage or cut it smaller.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write a done-when line a stranger could check.</strong> Replace every "set up", "working" or "good enough" with something countable or observable: a file exists, a second agent answers a named question, a clock reads under a number.</p>
+        <div class="prompt-box good"><span class="label">★ Ask any AI to find the gate nobody can check</span>Here is my stage plan as a table: step, what works alone, done when, time.
+For each "done when" line:
+1. Could a stranger with no access to me check it? Answer yes or no.
+2. If no, quote the vague word and rewrite the line so it is countable or observable.
+3. Flag any stage where "what works alone" depends on a later stage.
+Do not add stages, tools or features. Only critique the gates.</div>
+      </div>
+      <div class="step">
+        <p><strong>Set a weekly time budget, then the running target.</strong> Two numbers: the hours a week you will spend building, and the minutes a week the finished system may ask of you. The case uses under 15 minutes a week as its running target. Bring the plan to session 6.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The plan that never ends</span>Week 1: set up Pi, sync, agent, all five jobs
+Week 2: make it work properly
+Week 3: polish
+(no stage 0, no spikes, no done-when, everything switched on at once)</div>
+
+    <div class="callout tip">
+      <p><strong>Write the gate before the stage, never after.</strong> A done-when line written at the end of a stage describes whatever happened. Written at the start, it is the only honest answer to "are we there yet?", and the only thing that lets you stop climbing when the step you are standing on is already enough.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 6</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Finish the stage plan</strong>: stage 0, three stages, two spikes, every done-when line, and the weekly budget.</li>
+      <li><strong>Run the gate-checking prompt</strong> on your plan and rewrite every line it flags as uncheckable.</li>
+      <li><strong>Write two pass lines</strong> for the two PoCs that matter most to you, in the style of P5 and P7, plus the shared sample size and the time box.</li>
+      <li><strong>Write your own "became a hobby" line</strong>: the one way you are most likely to spend evenings on this without the notes getting better, and the guard that stops it.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and leader session 5 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Why spike the two riskiest unknowns before the design locks?</p>
+      <button class="qopt" type="button">A · Because spikes produce the first parts of the build</button>
+      <button class="qopt" type="button">B · Because if an answer is "no", changing the design now is cheap, and finding out at stage C means unpicking what depends on it</button>
+      <button class="qopt" type="button">C · Because the Pi must be set up before any notes are compiled</button>
+      <button class="qopt" type="button">D · Because a spike proves the compiled notes are worth reading</button>
+      <p class="qwhy">A spike is a throwaway experiment for one question that could change the design. The answer is what you keep. Whether the notes are worth reading is the nano-brain's job, not the spike's.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · What makes a done-when line checkable?</p>
+      <button class="qopt" type="button">A · It is written after the stage, so it matches what happened</button>
+      <button class="qopt" type="button">B · It uses words like "working" and "set up" that everyone understands</button>
+      <button class="qopt" type="button">C · The owner signs it off when it feels finished</button>
+      <button class="qopt" type="button">D · A stranger with no access to you could verify it: something exists, a named question gets answered, a clock reads under a number</button>
+      <p class="qwhy">A gate is countable or observable and written before the stage starts. "Working" invites argument; "a second agent names the five folders from the entry file alone" does not.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · What does the 90-minute time box protect?</p>
+      <button class="qopt" type="button">A · A fair comparison: every candidate faces the same budget, and a slow setup becomes a finding instead of a reason to keep going</button>
+      <button class="qopt" type="button">B · The Pi from overheating during long tests</button>
+      <button class="qopt" type="button">C · The cloud model budget for the month</button>
+      <button class="qopt" type="button">D · The favourite candidate, which gets extra time to succeed</button>
+      <p class="qwhy">Without a clock, the comparison measures your enthusiasm. Not answering by 90 minutes scores zero on effort, which also guards against nine products started in one week.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Build order: stage 0 nano-brain plus Pi spike, then stages A to F</span><span class="note">The case TRD v0.2, section 14; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Quality targets: rebuild under 2 hours, nightly run under 60 minutes at 25 items, owner time under 15 minutes a week</span><span class="note">The case TRD v0.2, section 13; targets, not results</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">PoCs with one shared sample, one test, a 90-minute time box; pass lines P5 and P7; success measures; pre-mortem lines</span><span class="note">The case PRD v0.2, sections 8, 9, 10 and 11; no PoC has been run</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Nano-brain and Pi spike placed before the build; promotion by keep rate</span><span class="note">The mentor-review change table, case TRD v0.1 to v0.2</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Headless sync on arm64 and the agent scheduler on the Pi</span><span class="note">Unverified in the case; Obsidian Help, "Headless Sync" (obsidian.md/help/sync/headless), read 2026-12-10, open beta</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Done-when wording on the staircase, the stage-plan worksheet and its example row</span><span class="note">Constructed for teaching from the case plan</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Leader session 5 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Nano first</b><span>One evening, 10 real files: convert, compile to a changeset, check, apply to a scratch vault. Then read.</span></div>
+      <div class="cheat-item"><b>Spike the unknowns</b><span>Two hours, two questions that could change the design. Keep the answer, not the code.</span></div>
+      <div class="cheat-item"><b>Stage gates</b><span>Each stage ends with something that works alone and a done-when line written first.</span></div>
+      <div class="cheat-item"><b>One job at a time</b><span>Switch on the next job only after the last one has run clean for a week.</span></div>
+      <div class="cheat-item"><b>Fair proofs</b><span>Same 30-item sample, same test, 90 minutes. No answer scores zero on effort.</span></div>
+      <div class="cheat-item"><b>Guards</b><span>"The Pi became a hobby." "Nine products started in one week." Running cost under 15 minutes a week.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>A plan gets you a working system; it does not keep it getting better. Session 6 builds the loop that does: error analysis on 50 notes, keep rate as the one number that matters, autonomy earned step by step, golden questions, one candidate skill a month on a shadow trial, and a ledger of pinned versions.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Leader session 5 of 6 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a4-improve-it-with-skills.html">← Prev: Improve the design with top skills</a> &nbsp;·&nbsp; <a href="a6-improve-the-skills.html">Next: Skills that improve themselves →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

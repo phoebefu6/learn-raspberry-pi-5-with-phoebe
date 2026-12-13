@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Builder session 4 of 8. Obsidian Sync is a pipe, not the home: headless sync on the Pi, a nightly git commit that only the Pi makes, and a recovery table for every conflict. Cut the pipe and every device still holds every file.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Sync is a pipe, git is the exit - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Builder session 4 of 8. Headless sync on the Pi, a two-way test, a nightly git commit at 02:00, and a recovery table so you know who acts when two edits collide.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/b4-sync-and-the-git-exit.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sync is a pipe, git is the exit - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Builder session 4 of 8. Sync carries now, git keeps every night, and neither writes into the other.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Builder session 4 · Sync is a pipe, git is the exit - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Builder session 4 of 8</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Builder track · Session 4 of 8</div>
+    <h1>Sync is a pipe, <span class="accent">git is the exit</span></h1>
+    <p class="sub">Your vault now has a shape and a first batch of material. Tonight it starts moving. Obsidian Sync carries the same plain files to your laptops, your phone and the Pi, and the Pi alone writes one git commit every night to a private remote. Sync is the live truth; git is history. You will set up headless sync on the Pi, prove it both ways, schedule the nightly commit, and restore a note from yesterday, so that leaving any one tool becomes an afternoon, not a crisis.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Building</span>
+      <span class="chip audience">Builders, comfortable in a terminal</span>
+      <span class="chip audience">Pi from session 1, or a laptop</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Pipe, history, conflicts</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: sync + nightly git</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">After session 3 you have a vault folder with its schema, its entry files and a first triaged batch, sitting on a laptop and, if it has arrived, mirrored by hand onto the Pi. That is one copy pretending to be a system. Tonight adds the two things that make it a system: a pipe that keeps every device in step without you thinking about it, and a history that lets you walk back to any earlier night. Both run while you sleep. Your part is one glance at a morning report, which keeps the promise of under fifteen minutes a week.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A Pi running headless Obsidian Sync as a service, a two-way test you watched pass with your own eyes, a nightly git commit job scheduled for 02:00 that pushes to a private remote, and one note restored from an earlier commit. On the laptop-only path, the same exit rehearsed between two folders with plain git, ready to point at the Pi when it arrives.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers sync as a pipe</span>
+      <h2>A pipe carries files, it does not keep them</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Obsidian Sync carries the same plain markdown files to every device you own. It is a pipe, not the home. The test of a pipe is simple: take it away, and ask what is lost. Here the answer is nothing, because every laptop, the phone and the Pi each hold the full set of files on their own disk.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four devices in a row: laptop one, laptop two, the phone and the Raspberry Pi 5. Each holds the full vault as plain files. All four connect down to one thick pipe labelled Obsidian Sync, end-to-end encrypted, with a password you keep. The Pi runs the headless client with ob sync continuous. Below, cutting the pipe loses nothing because each device still holds every plain file. The wrong way is putting the vault inside iCloud or Google Drive as well, so two pipes fight over one folder. Desktop Sync and headless Sync never run for the same vault on one device.">
+        <defs>
+          <filter id="b4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .b4aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b4aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b4aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b4aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b4aB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b4aR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .b4aN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="b4aA" x="30" y="24">FOUR DEVICES, ONE VAULT, EACH A FULL COPY</text>
+
+        <g filter="url(#b4aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="38" width="190" height="82" rx="8" transform="rotate(-0.5 125 79)" fill="#FFFFFF"/>
+          <rect x="240" y="38" width="190" height="82" rx="8" transform="rotate(0.4 335 79)" fill="#FFFFFF"/>
+          <rect x="450" y="38" width="190" height="82" rx="8" transform="rotate(-0.4 545 79)" fill="#FFFFFF"/>
+          <rect x="660" y="38" width="190" height="82" rx="8" transform="rotate(0.5 755 79)" fill="#FDF0F8"/>
+          <path d="M125 123 L125 148" stroke-width="3"/>
+          <path d="M335 123 L335 148" stroke-width="3"/>
+          <path d="M545 123 L545 148" stroke-width="3"/>
+          <path d="M755 123 L755 148" stroke-width="3"/>
+          <rect x="30" y="150" width="820" height="40" rx="18" transform="rotate(-0.2 440 170)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="30" y="216" width="400" height="56" rx="6" transform="rotate(0.4 230 244)" fill="#F1F8E6"/>
+          <rect x="450" y="216" width="400" height="56" rx="6" transform="rotate(-0.4 650 244)" fill="#FEF2F2" stroke="#991B1B"/>
+        </g>
+
+        <text class="b4aL" x="44" y="62">Laptop 1</text>
+        <text class="b4aS" x="44" y="82">vault: every file</text>
+        <text class="b4aS" x="44" y="100">desktop app Sync</text>
+        <text class="b4aL" x="254" y="62">Laptop 2</text>
+        <text class="b4aS" x="254" y="82">vault: every file</text>
+        <text class="b4aS" x="254" y="100">desktop app Sync</text>
+        <text class="b4aL" x="464" y="62">Phone</text>
+        <text class="b4aS" x="464" y="82">vault: every file</text>
+        <text class="b4aS" x="464" y="100">mobile app Sync</text>
+        <text class="b4aL" x="674" y="62">Raspberry Pi 5</text>
+        <text class="b4aS" x="674" y="82">vault: every file</text>
+        <text class="b4aS" x="674" y="100">ob sync --continuous</text>
+
+        <text class="b4aW" x="440" y="175" text-anchor="middle">Obsidian Sync: the pipe, end-to-end encrypted, with a password you keep</text>
+
+        <text class="b4aB" x="44" y="239">Cut the pipe and nothing is lost</text>
+        <text class="b4aS" x="44" y="257">each device still holds every plain file</text>
+        <text class="b4aR" x="464" y="239">Wrong way: vault inside iCloud or Drive too</text>
+        <text class="b4aS" x="464" y="257">two pipes fight over one folder</text>
+
+        <text class="b4aN" x="30" y="294">One vault, one folder per device. Desktop and headless Sync never run for the same vault on one device.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the pipe is the only thing you rent; the files sit on four disks you own</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Headless Sync: the Pi as one more device<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The Pi has no screen, so it cannot run the Obsidian desktop app. Obsidian publishes an official headless client, the <code>obsidian-headless</code> package, whose command is <code>ob</code>. It is in open beta and needs Node 22 or newer. The flow has four commands:</p>
+        <table class="clean">
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td><code>ob login</code></td><td>Signs the Pi into your Obsidian account. You type this yourself, never an agent.</td></tr>
+          <tr><td><code>ob sync-list-remote</code></td><td>Lists the remote vaults your account can see, so you pick the exact name.</td></tr>
+          <tr><td><code>ob sync-setup --vault NAME --path ~/brain</code></td><td>Binds that remote vault to a folder on the Pi.</td></tr>
+          <tr><td><code>ob sync --continuous</code></td><td>Keeps syncing for as long as it runs; you wrap it in a systemd service so it survives reboots.</td></tr>
+        </table>
+        <p>Because it is a beta, flag names can move. Re-read the Obsidian Help page on Headless Sync on the day you install, and trust it over this page if they differ. For the app itself, its links, plugins and settings, see <a href="https://phoebefu6.github.io/learn-obsidian-with-phoebe/">learn Obsidian with Phoebe</a>.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Three rules that stop a pipe from becoming a home<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <ul>
+          <li><strong>One sync engine per vault per device.</strong> Never run desktop Sync and headless Sync for the same vault on the same machine. Two clients writing one folder produce conflicts you did not cause.</li>
+          <li><strong>One pipe per folder.</strong> Keep the vault outside iCloud, Google Drive and Dropbox. Each of those is a second pipe with its own idea of which copy is newest.</li>
+          <li><strong>The encryption password is yours.</strong> Choose end-to-end encryption for the remote vault and keep that password in your password manager. If the provider never holds the key, the provider never reads the notes.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why pay for a pipe at all<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>You could carry the vault with free tools from day one. The case chose a paid Obsidian Sync plan because the phone matters most: a thought captured on the bus must reach the Pi without a cable or a command, and the official mobile app does that with no setup. The case budgets Obsidian Sync at roughly USD 4 to 10 a month, an estimate to check at purchase. The price is fine. What is not fine is a pipe you cannot replace, which is why Part 2 writes the exit before you need it.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>"Obsidian Sync became the thing you could not leave."</strong> That is one line from the case's pre-mortem, written before anything was built. The guard is the shape you see in the figure: the vault is a folder of plain files on four disks the owner controls, the app is only a viewer, and Sync is only the pipe. The case then wrote a test to prove the guard holds, which is the pipe swap in Part 2. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers git as history and exit</span>
+      <h2>Only the Pi commits, once a night</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Sync keeps every device current. It does not let you ask what a note said last Tuesday, and it does not help you leave. Git does both. One machine, the Pi, commits the whole vault once a night to a private remote. Any note can then be restored to any earlier night, and the history travels with you to whatever pipe comes next.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The vault on the Pi, kept live by Sync, sends a one-way arrow to a private git remote. The remote is a timeline of five nights with one commit each; the latest is highlighted. A restore arrow curves from the latest night back to night two. From night two, a person restores one note by hand: git log on the note, then git show, and pastes what they need into the live note, which Sync carries. A 02:00 timer on the Pi runs git add, commit and push; laptops and the phone never commit. A wrong-way panel says never git pull into the vault, because git would fight Sync.">
+        <defs>
+          <filter id="b4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b4bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b4bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b4bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b4bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b4bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b4bB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b4bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .b4bN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="b4bA" x="300" y="24">PRIVATE GIT REMOTE: ONE COMMIT A NIGHT</text>
+        <text class="b4bA" x="240" y="88">ONE WAY</text>
+
+        <g filter="url(#b4bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="60" width="200" height="80" rx="8" transform="rotate(-0.5 130 100)" fill="#FDF0F8"/>
+          <path d="M234 100 L294 100" stroke-width="2.6" marker-end="url(#b4bAr)"/>
+          <path d="M300 100 L850 100"/>
+          <circle cx="340" cy="100" r="13" fill="#FFFFFF"/>
+          <circle cx="460" cy="100" r="13" fill="#FFFFFF"/>
+          <circle cx="580" cy="100" r="13" fill="#FFFFFF"/>
+          <circle cx="700" cy="100" r="13" fill="#FFFFFF"/>
+          <circle cx="820" cy="100" r="13" fill="#CC0085" stroke="#7A0050"/>
+          <path d="M812 84 C 760 50, 520 50, 468 84" stroke="#75A928" stroke-width="2.6" marker-end="url(#b4bAr)"/>
+          <path d="M460 160 L460 186" stroke="#75A928" stroke-width="2.6" marker-end="url(#b4bAr)"/>
+          <rect x="30" y="190" width="240" height="70" rx="6" transform="rotate(0.4 150 225)" fill="#FFFFFF"/>
+          <rect x="300" y="190" width="330" height="70" rx="6" transform="rotate(-0.3 465 225)" fill="#F1F8E6"/>
+          <rect x="660" y="190" width="190" height="70" rx="6" transform="rotate(0.5 755 225)" fill="#FEF2F2" stroke="#991B1B"/>
+        </g>
+
+        <text class="b4bS" x="560" y="46">restore: pick any earlier night</text>
+
+        <text class="b4bL" x="44" y="86">Vault on the Pi</text>
+        <text class="b4bS" x="44" y="104">Sync is the live truth</text>
+        <text class="b4bS" x="44" y="120">only the Pi commits</text>
+
+        <text class="b4bL" x="340" y="136" text-anchor="middle">night 1</text>
+        <text class="b4bS" x="340" y="152" text-anchor="middle">commit</text>
+        <text class="b4bL" x="460" y="136" text-anchor="middle">night 2</text>
+        <text class="b4bS" x="460" y="152" text-anchor="middle">commit</text>
+        <text class="b4bL" x="580" y="136" text-anchor="middle">night 3</text>
+        <text class="b4bS" x="580" y="152" text-anchor="middle">commit</text>
+        <text class="b4bL" x="700" y="136" text-anchor="middle">night 4</text>
+        <text class="b4bS" x="700" y="152" text-anchor="middle">commit</text>
+        <text class="b4bL" x="820" y="136" text-anchor="middle">last night</text>
+        <text class="b4bS" x="820" y="152" text-anchor="middle">commit</text>
+
+        <text class="b4bL" x="44" y="214">02:00 timer on the Pi</text>
+        <text class="b4bS" x="44" y="232">git add -A, commit, push</text>
+        <text class="b4bS" x="44" y="248">laptops and phone never commit</text>
+
+        <text class="b4bB" x="314" y="214">Restore one note, by hand</text>
+        <text class="b4bS" x="314" y="232">git log on the note, then git show</text>
+        <text class="b4bS" x="314" y="248">you paste it back; Sync carries the edit</text>
+
+        <text class="b4bR" x="674" y="214">Never</text>
+        <text class="b4bS" x="674" y="232">git pull into the vault</text>
+        <text class="b4bS" x="674" y="248">git would fight Sync</text>
+
+        <text class="b4bN" x="30" y="286">Sync carries now; git keeps every night. Neither one ever writes into the other.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the arrow into git is one way; the only path back is you, reading an old version and choosing what to keep</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why only the Pi commits<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Three laptops each committing the same synced folder would race: one pushes, another has a slightly different copy because Sync has not caught up, and git asks someone to merge notes at midnight. One writer ends that. The Pi is always on, so it is the natural single committer. The laptops and the phone never run git against the vault; they only edit, and Sync carries their edits to the Pi before 02:00.</p>
+        <p>The direction is just as strict. Git never pushes back into the vault. If you need an old version, you read it out of git and paste what you want into the live note yourself. The case states the rule in five words: <strong>Sync is the live truth; git is history.</strong></p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The pipe swap: an exit written as a requirement<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>An exit you have never rehearsed is a hope. The case writes the exit as a requirement with a pass line: <strong>switch off Obsidian Sync, carry the vault with Syncthing or plain git, and have all devices back in step within one hour, with no note lost.</strong></p>
+        <p>Be clear about its status. It is a requirement in the case PRD, not a test that has run. Nothing in the case is installed yet, so no swap has been timed. What the nightly git history gives you is the safety net that makes the swap low risk: if anything goes missing during the swap, last night's commit holds it. The laptop-only path in the build-along is a small rehearsal of exactly this.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>One decision record, two tools that never fight.</strong> The case TRD carries this as a recorded decision, ADR 002: Obsidian Sync carries the live vault, the Pi alone commits nightly to a private remote, and git never writes into the vault. The reasoning in the record is short: a second writer adds conflicts, and a second direction adds a loop. Writing it as a decision means the next agent, or the owner a year later, does not reopen it on a tired evening. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers conflicts and recovery</span>
+      <h2>Know who acts before two edits collide</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A system that syncs across five writers (three laptops, a phone and an agent on the Pi) will meet a collision. The goal is not zero conflicts. The goal is that every collision has a known outcome, decided in advance, and that almost none of them need you.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 374" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A recovery table with three columns: situation, what happens, who acts. Phone edit while the Pi is off: Sync catches the Pi up when it returns; nobody acts. You and the agent touch one note: the agent writes only after 10 minutes of Sync idle, and if the note's fingerprint changed its write is dropped; your edit wins. Sync makes a conflict copy: both versions are kept and listed in the morning report; you act with one tap. A bad night of agent writes: restore last night's snapshot from git; you act. The Pi dies: every device still has the vault, rebuild target under 2 hours; you act later. Sync price doubles: run the pipe swap to Syncthing or plain git, all devices in step within an hour, a requirement; you act once. Settings: conflict strategy conflict, and a scratch folder excluded from Sync.">
+        <defs>
+          <filter id="b4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="43" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .b4cH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b4cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b4cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b4cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b4cN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#b4cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="20" width="820" height="32" rx="6" transform="rotate(-0.2 440 36)" fill="#FDF0F8"/>
+          <rect x="30" y="58" width="820" height="42" rx="6" transform="rotate(0.2 440 79)" fill="#FFFFFF"/>
+          <rect x="30" y="106" width="820" height="42" rx="6" transform="rotate(-0.2 440 127)" fill="#FDF0F8"/>
+          <rect x="30" y="154" width="820" height="42" rx="6" transform="rotate(0.2 440 175)" fill="#FFFFFF"/>
+          <rect x="30" y="202" width="820" height="42" rx="6" transform="rotate(-0.2 440 223)" fill="#FFFFFF"/>
+          <rect x="30" y="250" width="820" height="42" rx="6" transform="rotate(0.2 440 271)" fill="#FFFFFF"/>
+          <rect x="30" y="298" width="820" height="42" rx="6" transform="rotate(-0.2 440 319)" fill="#FFFFFF"/>
+          <path d="M320 24 L320 336"/>
+          <path d="M700 24 L700 336"/>
+          <rect x="708" y="112" width="134" height="30" rx="6" transform="rotate(-0.6 775 127)" fill="#CC0085" stroke="#7A0050"/>
+        </g>
+
+        <text class="b4cH" x="44" y="41">situation</text>
+        <text class="b4cH" x="334" y="41">what happens</text>
+        <text class="b4cH" x="714" y="41">who acts</text>
+
+        <text class="b4cL" x="44" y="84">Phone edit while the Pi is off</text>
+        <text class="b4cS" x="334" y="84">Sync catches the Pi up when it comes back</text>
+        <text class="b4cL" x="714" y="84">nobody</text>
+
+        <text class="b4cL" x="44" y="132">You and the agent touch one note</text>
+        <text class="b4cS" x="334" y="124">agent writes only after 10 min of Sync idle;</text>
+        <text class="b4cS" x="334" y="140">fingerprint changed: its write is dropped</text>
+        <text class="b4cW" x="720" y="132">your edit wins</text>
+
+        <text class="b4cL" x="44" y="180">Sync makes a conflict copy</text>
+        <text class="b4cS" x="334" y="172">both versions kept side by side,</text>
+        <text class="b4cS" x="334" y="188">listed in the morning report</text>
+        <text class="b4cL" x="714" y="180">you, one tap</text>
+
+        <text class="b4cL" x="44" y="228">A bad night of agent writes</text>
+        <text class="b4cS" x="334" y="228">restore last night's snapshot from git</text>
+        <text class="b4cL" x="714" y="228">you</text>
+
+        <text class="b4cL" x="44" y="276">The Pi dies</text>
+        <text class="b4cS" x="334" y="268">every device still has the vault;</text>
+        <text class="b4cS" x="334" y="284">rebuild target under 2 hours</text>
+        <text class="b4cL" x="714" y="276">you, later</text>
+
+        <text class="b4cL" x="44" y="324">Sync price doubles</text>
+        <text class="b4cS" x="334" y="316">pipe swap: Syncthing or plain git,</text>
+        <text class="b4cS" x="334" y="332">all devices in step within 1 hour</text>
+        <text class="b4cL" x="714" y="324">you, once</text>
+
+        <text class="b4cN" x="30" y="362">Settings that make this work: --conflict-strategy conflict, and a scratch folder excluded from Sync.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - six collisions, six outcomes decided in advance, and in none of them does the agent's write beat yours</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The quiet window and the fingerprint check<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The dangerous collision is you and the agent editing the same note. The case design closes it with three layers:</p>
+        <ol>
+          <li><strong>Where it may write.</strong> The agent writes only in its own files, stamped <code>author: agent</code>, and in one marked "Related" block in your notes. It never edits your sentences.</li>
+          <li><strong>When it may write.</strong> Only in a quiet window: after 10 minutes with no Sync activity. If you are typing on the phone, the window never opens.</li>
+          <li><strong>Whether the note moved.</strong> Before writing, the agent records a fingerprint of the file. Just before the write, it checks again. If the fingerprint changed, someone edited it in between, so the agent drops its write and tries on a later run. Your edit wins, every time.</li>
+        </ol>
+        <p>The fingerprint-checked write is a pattern borrowed from an open-source Obsidian agent project (reported, MIT licence). The design costs you nothing: you never wait for the agent, and you never merge its work by hand.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Two settings, and the morning report<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Conflict strategy.</strong> Set the headless client's conflict strategy to <code>conflict</code> (<code>--conflict-strategy conflict</code> in the case notes; re-verify the exact flag on the Headless Sync help page). When two edits genuinely collide, Sync keeps both as separate files instead of silently picking one. A kept copy is a nuisance; a silently overwritten paragraph is a loss you never notice.</p>
+        <p><strong>Excluded scratch folder.</strong> Give temporary work, from you or the agent, one folder that Sync ignores and git ignores. Half-finished files then never reach the phone, and never become nightly history.</p>
+        <p><strong>The morning report.</strong> Any conflict copy from the night is listed in the morning report, written by a script on the Pi (builder session 8). Your whole job is one tap to keep one version. That is the one-tap-a-day promise in practice.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A recovery table written before anything broke.</strong> The case TRD section 9 holds the table in the figure, and it sets a recovery point of 24 hours of agent work: at worst you lose one night of the agent's writing, never your own words, because your edits are on every device before the agent touches anything. Every row is a design target. None has been exercised yet, because nothing is installed; the case plans to break each one on purpose once the build runs. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Sync both ways, commit every night, restore one note</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Pi path: install the headless client, bind the vault, run it as a service, prove it both ways, then schedule the nightly commit and restore a note. Laptop-only path: step 6 rehearses the same exit with plain git between two folders. Every command below is a template; your names, paths and outputs will differ.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left, a five-item checklist for the two-way test: create test-sync.md on the laptop and see it on the Pi; append a line on the Pi and see it on the laptop; delete the note on the laptop and see it gone on the Pi; check for conflict copies, none expected; record what you saw in your rebuild notes. Right, the nightly job on the Pi as four steps: a 02:00 systemd timer or cron fires; git add -A with scratch ignored; git commit with the message nightly and the date, or true when nothing changed; git push to the private remote. Below, the laptop-only path runs the same test between two folders with plain git as the pipe.">
+        <defs>
+          <filter id="b4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="59" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b4dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b4dL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b4dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b4dW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b4dA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b4dN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="b4dA" x="30" y="28">TWO-WAY TEST</text>
+        <text class="b4dA" x="460" y="28">NIGHTLY JOB ON THE PI</text>
+
+        <g filter="url(#b4dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="40" width="400" height="236" rx="8" transform="rotate(-0.3 230 158)" fill="#FFFFFF"/>
+          <rect x="46" y="58" width="14" height="14" rx="2"/>
+          <rect x="46" y="102" width="14" height="14" rx="2"/>
+          <rect x="46" y="146" width="14" height="14" rx="2"/>
+          <rect x="46" y="190" width="14" height="14" rx="2"/>
+          <rect x="46" y="234" width="14" height="14" rx="2"/>
+          <rect x="460" y="40" width="390" height="236" rx="8" transform="rotate(0.3 655 158)" fill="#FDF0F8"/>
+          <rect x="480" y="56" width="350" height="34" rx="6" transform="rotate(-0.4 655 73)" fill="#FFFFFF"/>
+          <rect x="480" y="106" width="350" height="34" rx="6" transform="rotate(0.4 655 123)" fill="#FFFFFF"/>
+          <rect x="480" y="156" width="350" height="34" rx="6" transform="rotate(-0.3 655 173)" fill="#FFFFFF"/>
+          <rect x="480" y="206" width="350" height="34" rx="6" transform="rotate(0.4 655 223)" fill="#CC0085" stroke="#7A0050"/>
+          <path d="M655 92 L655 103" marker-end="url(#b4dAr)"/>
+          <path d="M655 142 L655 153" marker-end="url(#b4dAr)"/>
+          <path d="M655 192 L655 203" marker-end="url(#b4dAr)"/>
+        </g>
+
+        <text class="b4dL" x="72" y="70">Laptop: create test-sync.md</text>
+        <text class="b4dS" x="72" y="86">Pi: ls ~/brain shows it</text>
+        <text class="b4dL" x="72" y="114">Pi: append one line to it</text>
+        <text class="b4dS" x="72" y="130">laptop: the line appears</text>
+        <text class="b4dL" x="72" y="158">Laptop: delete the note</text>
+        <text class="b4dS" x="72" y="174">Pi: the file is gone</text>
+        <text class="b4dL" x="72" y="202">Look for conflict copies</text>
+        <text class="b4dS" x="72" y="218">none expected after a clean test</text>
+        <text class="b4dL" x="72" y="246">Record what you saw</text>
+        <text class="b4dS" x="72" y="262">in your rebuild notes from session 1</text>
+
+        <text class="b4dL" x="494" y="78">02:00: systemd timer (or cron) fires</text>
+        <text class="b4dL" x="494" y="128">git add -A   (scratch/ is in .gitignore)</text>
+        <text class="b4dL" x="494" y="178">git commit -m "nightly $(date +%F)" || true</text>
+        <text class="b4dW" x="494" y="228">git push to the private remote</text>
+        <text class="b4dS" x="480" y="262">nothing changed? || true keeps the job green</text>
+
+        <text class="b4dN" x="30" y="300">Laptop-only path: the same test between two folders, with plain git as the pipe.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - tick all five boxes before you trust the pipe; then the night job runs without you</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Install the headless client on the Pi.</strong> Check Node first; the client needs Node 22 or newer. Then install the package as the Obsidian Help page shows on the day (it is a beta, so re-read it).</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi</span>node -v                        # must be v22 or newer
+npm install -g obsidian-headless   # confirm the name on the help page
+ob --help</div>
+      </div>
+      <div class="step">
+        <p><strong>Sign in and bind the vault.</strong> You type the login and the encryption password yourself. Use the exact vault name the list prints, and a folder outside any cloud drive.</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi, typed by you</span>ob login
+ob sync-list-remote
+ob sync-setup --vault YOUR_VAULT_NAME --path ~/brain
+# set the conflict strategy to "conflict" and exclude scratch/ (re-verify flag names)</div>
+      </div>
+      <div class="step">
+        <p><strong>Run it as a service, so it survives reboots.</strong> Find the full path of <code>ob</code> with <code>which ob</code> and put it in the unit.</p>
+        <div class="prompt-box good"><span class="label">★ /etc/systemd/system/obsidian-sync.service</span>[Unit]
+Description=Obsidian headless sync for ~/brain
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=YOUR_PI_USER
+WorkingDirectory=/home/YOUR_PI_USER/brain
+ExecStart=/usr/local/bin/ob sync --continuous   # path from: which ob
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target</div>
+        <div class="prompt-box good"><span class="label">★ On the Pi</span>sudo systemctl daemon-reload
+sudo systemctl enable --now obsidian-sync
+systemctl status obsidian-sync</div>
+      </div>
+      <div class="step">
+        <p><strong>Run the two-way test.</strong> Work through the left side of the figure. Make <code>test-sync.md</code> on the laptop, see it on the Pi, append a line on the Pi, see it on the laptop, delete it, see it gone. How long each hop takes depends on your network; note what you see, not what you expect.</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi, between hops</span>ls -la ~/brain | grep test-sync
+echo "edited on the Pi" &gt;&gt; ~/brain/test-sync.md</div>
+      </div>
+      <div class="step">
+        <p><strong>Start the history and schedule the nightly commit.</strong> Git lives on the Pi only. Create a private repository on any git host, give the Pi its own deploy key with write access, and keep that key outside the vault.</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi, once</span>cd ~/brain
+git init
+printf "scratch/\n.trash/\n" &gt; .gitignore
+git add -A
+git commit -m "first snapshot"
+git remote add origin git@YOUR_GIT_HOST:YOU/brain-history.git
+git push -u origin HEAD</div>
+        <div class="prompt-box good"><span class="label">★ ~/bin/nightly-commit.sh (chmod +x)</span>#!/bin/sh
+set -e
+cd "$HOME/brain"
+git add -A
+git commit -m "nightly $(date +%F)" || true
+git push</div>
+        <div class="prompt-box good"><span class="label">★ Schedule it: a systemd timer, or one cron line</span># /etc/systemd/system/nightly-commit.service
+[Service]
+Type=oneshot
+User=YOUR_PI_USER
+ExecStart=/home/YOUR_PI_USER/bin/nightly-commit.sh
+
+# /etc/systemd/system/nightly-commit.timer
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+
+# then: sudo systemctl enable --now nightly-commit.timer
+# or, instead, in crontab -e:   0 2 * * * $HOME/bin/nightly-commit.sh</div>
+      </div>
+      <div class="step">
+        <p><strong>Restore one note from an earlier commit.</strong> Tomorrow, after the first night has run, pick any note. Read the old version into a file outside the vault, then paste what you need into the live note. Git never writes into the vault for you.</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi</span>cd ~/brain
+git log --oneline -5 -- notes/YOUR_NOTE.md
+git show COMMIT_ID:notes/YOUR_NOTE.md &gt; ~/restored-YOUR_NOTE.md
+diff ~/restored-YOUR_NOTE.md notes/YOUR_NOTE.md</div>
+        <p><strong>Laptop-only path.</strong> Rehearse the exit on copies, never on your live vault: one bare repository plays the pipe, two folders play two devices.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>mkdir -p ~/Rehearsal
+cp -R ~/Vaults/brain ~/Rehearsal/device-a
+git init --bare ~/Rehearsal/pipe.git
+cd ~/Rehearsal/device-a
+git init
+git add -A
+git commit -m "first snapshot"
+git remote add pipe ~/Rehearsal/pipe.git
+git push pipe HEAD:main
+git clone -b main ~/Rehearsal/pipe.git ~/Rehearsal/device-b
+# edit in device-b, commit, push; then in device-a: git pull pipe main</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The shortcut that costs you later</span>Every laptop runs git on the synced vault
+A cron job on the Pi runs git pull into ~/brain
+The vault also sits inside iCloud Drive "just in case"</div>
+
+    <div class="callout tip">
+      <p><strong>Never paste a login into an agent.</strong> If a coding agent drives these steps over SSH, it stops at <code>ob login</code>, the encryption password and the deploy key, and you type them. The rule from session 1 holds: secrets are typed by you and stored outside the vault.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">20 min</span>
+    </div>
+    <ol>
+      <li><strong>Let two nights run</strong>, then check <code>git log --oneline</code> on the Pi shows one commit per night, and the remote shows the same.</li>
+      <li><strong>Reboot the Pi</strong> and confirm the sync service and the timer both come back without you: <code>systemctl status obsidian-sync</code> and <code>systemctl list-timers</code>.</li>
+      <li><strong>Make one deliberate conflict:</strong> with the Pi's network off, edit the same line on the laptop and on the Pi, reconnect, and find the conflict copy. Keep one version and delete the copy.</li>
+      <li><strong>Write your own pipe-swap plan</strong> in five lines: which pipe replaces Sync, which device goes first, how you check every device is in step, and your one-hour pass line. Do not run it yet.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and builder session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Why does only the Pi commit the vault to git?</p>
+      <button class="qopt" type="button">A · Git does not run on laptops</button>
+      <button class="qopt" type="button">B · The Pi has more storage than the laptops</button>
+      <button class="qopt" type="button">C · One always-on writer means git and Sync never race; several committers on a synced folder would create merges nobody asked for</button>
+      <button class="qopt" type="button">D · So the laptops can pull history back into the vault</button>
+      <p class="qwhy">A single committer on an always-on machine keeps history clean. Laptops only edit; Sync carries their edits to the Pi before 02:00. And git never writes back into the vault.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · You and the agent edit the same note in the same hour. What happens?</p>
+      <button class="qopt" type="button">A · The agent waits for 10 minutes of Sync idle, rechecks the note's fingerprint, sees it changed, and drops its own write; your edit wins</button>
+      <button class="qopt" type="button">B · The agent's version wins because it ran last</button>
+      <button class="qopt" type="button">C · Git merges the two versions at 02:00</button>
+      <button class="qopt" type="button">D · Sync deletes both and you start again</button>
+      <p class="qwhy">The quiet window keeps the agent away while you work, and the fingerprint check catches anything that slips through. If Sync itself ever keeps two versions, the conflict copy shows up in the morning report for one tap.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · What would a passed pipe-swap test prove?</p>
+      <button class="qopt" type="button">A · That Obsidian Sync is faster than Syncthing</button>
+      <button class="qopt" type="button">B · That the Pi can run without power</button>
+      <button class="qopt" type="button">C · That git can replace the Obsidian app</button>
+      <button class="qopt" type="button">D · That Sync is only a pipe: with it switched off and the vault carried by Syncthing or plain git, every device is back in step within an hour with no note lost</button>
+      <p class="qwhy">The swap is the proof behind "Sync is a pipe, not the home". In the case it is still a requirement, not a test that has run, so treat it as your homework plan, not a result.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Headless Sync: obsidian-headless, command ob, open beta, Node 22+, ob login, ob sync-setup, ob sync --continuous; never desktop and headless Sync for one vault on one device</span><span class="note">Obsidian Help, "Headless Sync" (obsidian.md/help/sync/headless), read 2026-12-10, open beta; re-verify on the day</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Sync is the live truth, git is history; only the Pi commits nightly; git never writes into the vault</span><span class="note">The case TRD v0.2, section 2 and ADR 002; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Recovery table, quiet window, conflict copies in the morning report, recovery point of 24 hours of agent work</span><span class="note">The case TRD v0.2, section 9; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Phone capture reaches the Pi, any device can leave, the pipe can be swapped</span><span class="note">The case PRD v0.2, J2 to J4; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Pipe swap within one hour, no note lost; rebuild under two hours</span><span class="note">Requirements and targets in the case PRD and TRD, not yet run</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Fingerprint-checked writes</span><span class="note">Pattern from claude-obsidian (MIT), reported, GitHub API 2026-12-13</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Service unit, commit script, timer, two-way checklist and laptop rehearsal</span><span class="note">Constructed for teaching from the case SOP; your paths and outputs will differ</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Builder session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Pipe, not home</b><span>Every device holds every file. Cut Sync and nothing is lost.</span></div>
+      <div class="cheat-item"><b>Headless Sync</b><span>ob login (you type it), ob sync-setup, ob sync --continuous as a service. Beta: re-verify.</span></div>
+      <div class="cheat-item"><b>One engine, one pipe</b><span>Never desktop and headless Sync on one device; vault outside iCloud, Drive, Dropbox.</span></div>
+      <div class="cheat-item"><b>Only the Pi commits</b><span>02:00 nightly to a private remote. Git never writes back into the vault.</span></div>
+      <div class="cheat-item"><b>Your edit wins</b><span>Quiet window of 10 min Sync idle, fingerprint check, conflict copies in the morning report.</span></div>
+      <div class="cheat-item"><b>The exit</b><span>Pipe swap: Syncthing or plain git, all devices in step within an hour. A requirement, not yet run.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The files now move and remember. Session 5 makes them readable by any AI you use: one AGENTS.md as the entry contract, a small context folder every agent loads first, and a session-start ritual, so switching from one assistant to another takes five minutes instead of an afternoon of re-explaining.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Builder session 4 of 8 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="b3-scan-and-triage.html">← Prev: Scan before you touch</a> &nbsp;·&nbsp; <a href="b5-the-agent-handoff.html">Next: Any agent, five minutes →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

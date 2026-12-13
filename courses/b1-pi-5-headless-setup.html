@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Builder session 1 of 8. A Raspberry Pi 5 that never needs a screen: what to buy and why, a headless install from your laptop, five checks over SSH, and a private network with no port open to the internet. The Pi is a disposable copy, never the only holder.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="A Pi 5 with no screen - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Builder session 1 of 8. Shopping list, headless install, five SSH checks, a private network. The always-on home for your files, set up from a laptop in an evening.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/b1-pi-5-headless-setup.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Pi 5 with no screen - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Builder session 1 of 8. The always-on home for your files, set up from a laptop in an evening.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Builder session 1 · A Pi 5 with no screen - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Builder session 1 of 8</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Builder track · Session 1 of 8</div>
+    <h1>A Pi 5 with <span class="accent">no screen</span></h1>
+    <p class="sub">The Pi in this build never gets a monitor or a keyboard. It sits on a shelf, draws a few watts, and keeps the always-on copy of your files and their nightly history. Tonight you buy the right parts, install the system from your laptop, prove five things over SSH, and put the Pi on a private network that nothing on the internet can reach. If your Pi has not arrived, every step has a laptop-only path, and nothing you build tonight is wasted.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Start here</span>
+      <span class="chip audience">Builders, comfortable in a terminal</span>
+      <span class="chip audience">Mac or Linux laptop</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Parts, install, network</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: first boot</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">The leader track argued one design line: plain files on a machine you own are the product, and every tool is a pipe, a viewer, a worker or a source. The builder track makes it real in eight evenings. Tonight is the machine. Session 2 builds the vault, 3 scans what you already have, 4 wires sync and the git exit, 5 hands the vault to any AI, 6 brings sources in through a screen, 7 measures your lock-in, and 8 sets the whole thing to run quietly at under fifteen minutes a week.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A Raspberry Pi 5 that answers <code>ssh</code> from your laptop by name, has passed five checks, runs fully updated, and is reachable from your phone and laptop anywhere through a private network, with no port open on your home router. Or, on the laptop-only path, the vault folder in place on your laptop, ready for the Pi to join later.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the parts and why each one</span>
+      <h2>Buy for always-on, not for speed</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A Pi that hosts a folder of text files needs very little power. What it needs is to stay up for months without a random drop. Every item on the list exists to prevent one specific failure.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five parts, each joined to the failure it prevents. Raspberry Pi 5 with 8 GB of memory: room for the sync client, an agent runtime and an optional small model. Official 27 watt USB-C supply: weaker supplies throttle USB power and cause random drops with a disk attached. Active cooler: sustained work pins all four cores and the board throttles without it. NVMe SSD on an M.2 HAT, or a 64 GB A2 microSD card: an SSD survives constant small writes and holds the archive. A case that fits the cooler and HAT: it sits on a shelf every day of the year. No monitor and no keyboard are needed.">
+        <defs>
+          <filter id="b1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b1aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b1aH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b1aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b1aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b1aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b1aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b1aB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <text class="b1aA" x="30" y="24">THE PART</text>
+        <text class="b1aA" x="470" y="24">THE FAILURE IT PREVENTS</text>
+
+        <g filter="url(#b1aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="36" width="330" height="40" rx="6" transform="rotate(-0.4 195 56)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="30" y="86" width="330" height="40" rx="6" transform="rotate(0.4 195 106)" fill="#FFFFFF"/>
+          <rect x="30" y="136" width="330" height="40" rx="6" transform="rotate(-0.3 195 156)" fill="#FFFFFF"/>
+          <rect x="30" y="186" width="330" height="40" rx="6" transform="rotate(0.3 195 206)" fill="#FFFFFF"/>
+          <rect x="30" y="236" width="330" height="40" rx="6" transform="rotate(-0.4 195 256)" fill="#FFFFFF"/>
+          <path d="M366 56 L460 56" marker-end="url(#b1aAr)"/>
+          <path d="M366 106 L460 106" marker-end="url(#b1aAr)"/>
+          <path d="M366 156 L460 156" marker-end="url(#b1aAr)"/>
+          <path d="M366 206 L460 206" marker-end="url(#b1aAr)"/>
+          <path d="M366 256 L460 256" marker-end="url(#b1aAr)"/>
+          <rect x="470" y="36" width="380" height="40" rx="6" transform="rotate(0.3 660 56)" fill="#FDF0F8"/>
+          <rect x="470" y="86" width="380" height="40" rx="6" transform="rotate(-0.3 660 106)" fill="#FDF0F8"/>
+          <rect x="470" y="136" width="380" height="40" rx="6" transform="rotate(0.4 660 156)" fill="#FDF0F8"/>
+          <rect x="470" y="186" width="380" height="40" rx="6" transform="rotate(-0.4 660 206)" fill="#FDF0F8"/>
+          <rect x="470" y="236" width="380" height="40" rx="6" transform="rotate(0.3 660 256)" fill="#FDF0F8"/>
+        </g>
+
+        <text class="b1aW" x="44" y="61">Raspberry Pi 5, 8 GB</text>
+        <text class="b1aL" x="44" y="111">Official 27W USB-C supply</text>
+        <text class="b1aL" x="44" y="161">Active cooler (fan + heatsink)</text>
+        <text class="b1aL" x="44" y="211">NVMe SSD on an M.2 HAT</text>
+        <text class="b1aL" x="44" y="261">A case that fits cooler and HAT</text>
+
+        <text class="b1aS" x="484" y="61">room for sync, an agent runtime, an optional model</text>
+        <text class="b1aS" x="484" y="111">weak supplies drop USB power when a disk is attached</text>
+        <text class="b1aS" x="484" y="161">sustained work pins 4 cores; the board throttles</text>
+        <text class="b1aS" x="484" y="211">SD cards wear out under constant small writes</text>
+        <text class="b1aS" x="484" y="261">it sits on a shelf every day of the year</text>
+
+        <text class="b1aB" x="30" y="294">Not needed: monitor, keyboard, mouse. Everything happens over SSH from the laptop.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - every part on the list is there to stop one specific way an always-on box dies</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>The shopping list, in priority order<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Item</th><th>Need</th><th>Why</th></tr>
+          <tr><td>Raspberry Pi 5, 8 GB</td><td>Must</td><td>Headroom for the sync client, an agent runtime and, optionally, a small model in builder session 8</td></tr>
+          <tr><td>Official 27W USB-C power supply</td><td>Must</td><td>Stable USB power when a disk is attached</td></tr>
+          <tr><td>Active cooler</td><td>Must</td><td>No throttling under sustained load</td></tr>
+          <tr><td>NVMe SSD (256 GB or more) on an M.2 HAT, or a 64 GB A2 microSD</td><td>SSD recommended</td><td>Survives constant writes; also holds the archive of heavy originals</td></tr>
+          <tr><td>Case that fits the cooler and HAT</td><td>Must</td><td>It lives on a shelf</td></tr>
+          <tr><td>USB SSD enclosure or SD reader</td><td>Must</td><td>To write the system image from your laptop</td></tr>
+        </table>
+        <p>Prices move; check on the day you buy. The vault itself is small text, so you are not buying for capacity. You are buying for a year without a reboot you did not plan.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why 8 GB, when the vault is tiny<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The files need almost nothing. The headroom is for what runs around them: a sync client that holds the vault in memory, an agent runtime for the nightly tending jobs, a small search index, and, only if you choose it in session 8, a small local model for offline lookups. The case bought the 8 GB board because the video runbook it started from lists 8 GB as its minimum. A 4 GB board can host the files and sync alone; you would give up the optional model.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The Pi that became a hobby.</strong> The case wrote a pre-mortem before the parts arrived. One line reads: the Pi became a hobby, weeks spent tuning hardware, no notes inside. The guard was to build the vault, its schema and a first sample on the laptop before the Pi arrived, so the Pi only has to host what already works. That is why every builder session has a laptop-only path. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the headless install</span>
+      <h2>Install from the laptop, never from a screen</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Raspberry Pi Imager writes the operating system and, in its customisation screen, the five things a headless Pi needs to find you on first boot: a name, a user, the Wi-Fi, a timezone and your SSH public key. After that, the laptop does everything over SSH.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five steps left to right. One: on the laptop, Raspberry Pi Imager, device Pi 5, Raspberry Pi OS Lite 64-bit. Two: the customisation screen sets hostname, user, Wi-Fi, timezone and the SSH public key. Three: the SSD is written and moved into the Pi; cooler on, storage in, power last. Four: first boot, wait two minutes. Five: from the laptop, ssh to the Pi by name. A bracket under steps three to five says no screen is ever plugged in.">
+        <defs>
+          <filter id="b1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="29" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b1bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b1bH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b1bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b1bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b1bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b1bV { font: 800 16px Inter, sans-serif; fill: #7A0050; }
+          .b1bB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <g filter="url(#b1bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="40" width="150" height="120" rx="8" transform="rotate(-0.6 95 100)" fill="#FDF0F8"/>
+          <rect x="195" y="40" width="150" height="120" rx="8" transform="rotate(0.5 270 100)" fill="#FDF0F8"/>
+          <rect x="370" y="40" width="150" height="120" rx="8" transform="rotate(-0.4 445 100)" fill="#FFFFFF"/>
+          <rect x="545" y="40" width="150" height="120" rx="8" transform="rotate(0.5 620 100)" fill="#FFFFFF"/>
+          <rect x="720" y="40" width="150" height="120" rx="8" transform="rotate(-0.5 795 100)" fill="#CC0085" stroke="#7A0050"/>
+          <path d="M172 100 L191 100" marker-end="url(#b1bAr)"/>
+          <path d="M347 100 L366 100" marker-end="url(#b1bAr)"/>
+          <path d="M522 100 L541 100" marker-end="url(#b1bAr)"/>
+          <path d="M697 100 L716 100" marker-end="url(#b1bAr)"/>
+          <path d="M372 186 L372 196 L868 196 L868 186"/>
+        </g>
+
+        <text class="b1bV" x="32" y="66">1</text>
+        <text class="b1bL" x="32" y="90">Imager</text>
+        <text class="b1bS" x="32" y="108">device: Pi 5</text>
+        <text class="b1bS" x="32" y="124">OS Lite, 64-bit</text>
+        <text class="b1bS" x="32" y="140">target: your SSD</text>
+
+        <text class="b1bV" x="207" y="66">2</text>
+        <text class="b1bL" x="207" y="90">Customise</text>
+        <text class="b1bS" x="207" y="108">hostname, user</text>
+        <text class="b1bS" x="207" y="124">Wi-Fi, timezone</text>
+        <text class="b1bS" x="207" y="140">SSH public key</text>
+
+        <text class="b1bV" x="382" y="66">3</text>
+        <text class="b1bL" x="382" y="90">Assemble</text>
+        <text class="b1bS" x="382" y="108">cooler on</text>
+        <text class="b1bS" x="382" y="124">storage in</text>
+        <text class="b1bS" x="382" y="140">power last</text>
+
+        <text class="b1bV" x="557" y="66">4</text>
+        <text class="b1bL" x="557" y="90">First boot</text>
+        <text class="b1bS" x="557" y="108">wait two minutes</text>
+        <text class="b1bS" x="557" y="124">it joins Wi-Fi</text>
+        <text class="b1bS" x="557" y="140">and waits for you</text>
+
+        <text class="b1bW" x="732" y="66">5</text>
+        <text class="b1bW" x="732" y="90">ssh in by name</text>
+        <text class="b1bW" x="732" y="112">from the laptop</text>
+
+        <text class="b1bB" x="620" y="222" text-anchor="middle">no screen, no keyboard: the Pi only ever talks over SSH</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - step 2 is the one that matters: it writes your key onto the disk so the Pi trusts the laptop on first boot</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Lite, 64-bit, and a key instead of a password<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Raspberry Pi OS Lite (64-bit)</strong> has no desktop. Nothing in this build needs one, and a desktop wastes memory on a machine nobody looks at. <strong>64-bit</strong> matters because the sync client and the tools in later sessions ship for arm64; your check in the build-along is that <code>uname -m</code> prints <code>aarch64</code>.</p>
+        <p>Give Imager your <strong>SSH public key</strong> and keep password logins off. A key means the laptop proves who it is without anything typeable travelling over the network, and later sessions switch password logins off entirely.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Let a coding agent drive, but keep the keys<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The video runbook the case started from does the first phase by hand and then hands a written runbook to a coding agent on the laptop, which runs the rest over SSH while the person approves each checkpoint. That pattern is sound, with one rule the case kept: every login, password and secret is typed by you, never pasted into the agent's prompt. The prompt in the build-along says so in plain words.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Three choices before buying.</strong> The case's setup guide lists exactly three decisions only the owner can make: what work material may enter, which cloud model drives the nightly agent, and which sync plan carries the vault. None of them is a hardware decision. The hardware is the easy part; the guide puts those three questions on page one so nobody discovers them at midnight with the Pi half built. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the private network and the baseline</span>
+      <h2>Reachable from anywhere, open to no one</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">You want to reach the Pi from a café, and nothing on the internet should be able to reach it at all. A private network does both: your laptop, phone and Pi join one encrypted network, and the home router keeps every port closed.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Pi sits behind the home router with no port forwarded. The open internet arrives at the router and is stopped. The laptop and the phone, wherever they are, reach the Pi through a private encrypted network such as Tailscale. Below, four baseline settings: SSH keys only, automatic security updates, disk encryption on the SSD, and the Pi treated as disposable, rebuilt from git in under two hours as a target.">
+        <defs>
+          <filter id="b1cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="47" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b1cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b1cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b1cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b1cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b1cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b1cB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b1cR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+
+        <g filter="url(#b1cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="300" y="30" width="420" height="130" rx="10" transform="rotate(-0.3 510 95)" fill="#FDF0F8"/>
+          <rect x="560" y="70" width="140" height="50" rx="6" transform="rotate(0.5 630 95)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="330" y="70" width="120" height="50" rx="6" transform="rotate(-0.5 390 95)" fill="#FFFFFF"/>
+          <path d="M454 95 L556 95"/>
+          <rect x="30" y="40" width="170" height="44" rx="6" transform="rotate(0.6 115 62)" fill="#FEF2F2" stroke="#991B1B"/>
+          <path d="M204 62 L320 82" stroke="#991B1B" marker-end="url(#b1cAr)"/>
+          <rect x="30" y="112" width="170" height="40" rx="6" transform="rotate(-0.5 115 132)" fill="#FFFFFF"/>
+          <rect x="740" y="112" width="120" height="40" rx="6" transform="rotate(0.5 800 132)" fill="#FFFFFF"/>
+          <path d="M204 140 C 360 190, 560 190, 620 126" stroke="#75A928" stroke-width="3" marker-end="url(#b1cAr)"/>
+          <path d="M798 108 C 790 80, 740 70, 706 84" stroke="#75A928" stroke-width="3" marker-end="url(#b1cAr)"/>
+          <rect x="30" y="214" width="190" height="52" rx="6" transform="rotate(-0.4 125 240)" fill="#F1F8E6"/>
+          <rect x="240" y="214" width="190" height="52" rx="6" transform="rotate(0.4 335 240)" fill="#F1F8E6"/>
+          <rect x="450" y="214" width="190" height="52" rx="6" transform="rotate(-0.3 545 240)" fill="#F1F8E6"/>
+          <rect x="660" y="214" width="190" height="52" rx="6" transform="rotate(0.4 755 240)" fill="#F1F8E6"/>
+        </g>
+
+        <text class="b1cA" x="314" y="52">HOME NETWORK</text>
+        <text class="b1cL" x="342" y="92">home router</text>
+        <text class="b1cS" x="342" y="108">no port forwarded</text>
+        <text class="b1cW" x="574" y="92">Raspberry Pi 5</text>
+        <text class="b1cW" x="574" y="110">vault + history</text>
+
+        <text class="b1cR" x="44" y="60">open internet</text>
+        <text class="b1cR" x="44" y="75">stopped at the router</text>
+        <text class="b1cL" x="44" y="128">laptop, anywhere</text>
+        <text class="b1cS" x="44" y="143">private network</text>
+        <text class="b1cL" x="754" y="128">phone</text>
+        <text class="b1cS" x="754" y="143">same network</text>
+        <text class="b1cB" x="360" y="198">encrypted private network (for example Tailscale)</text>
+
+        <text class="b1cL" x="44" y="236">SSH keys only</text>
+        <text class="b1cS" x="44" y="253">password logins off</text>
+        <text class="b1cL" x="254" y="236">security updates</text>
+        <text class="b1cS" x="254" y="253">automatic, nightly</text>
+        <text class="b1cL" x="464" y="236">disk encryption</text>
+        <text class="b1cS" x="464" y="253">a stolen Pi reads as noise</text>
+        <text class="b1cL" x="674" y="236">disposable</text>
+        <text class="b1cS" x="674" y="253">rebuild target: under 2 hours</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the green path is the only way in, and it never touches a port on your router</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why not just forward a port<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A forwarded SSH port is found by automated scanners within hours and probed for the rest of its life. A private network such as Tailscale (or plain WireGuard) builds an encrypted network between your own devices, so the Pi gets an address only your laptop and phone can reach, wherever they are. The router stays shut. If a work laptop blocks the private network client, use the home network only; the design does not depend on remote access.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The Pi is disposable, on purpose<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The case writes it as a principle: everything derived is disposable, including the Pi. Every laptop and the phone hold the full vault through sync, and the nightly history sits in a private git remote. So a dead or stolen Pi loses nothing: you revoke its network access and keys from your phone, flash a new disk, and follow your own setup notes. The case sets a target of under two hours for that rebuild and plans to time it monthly. Disk encryption covers the theft case: the SSD of a stolen Pi reads as noise. Encrypting a Pi's data partition takes care; do it after session 4, when you can restore everything if a step goes wrong.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A small box with every key on it.</strong> In the case's design review, the security lens pointed out that the Pi would end up holding the sync login, the git deploy key and an AI provider key. The design answer was three lines: secrets in a root-only file outside the vault, the disk encrypted, and every key revocable from the phone. None of it costs money; all of it is easier on night one than on night ninety. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>First boot, five checks, one private network</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Pi path: image, boot, connect, check, update, join the private network. Laptop-only path: skip to step 6 and create the vault folder that the Pi will mirror when it arrives. Your output will differ in names and numbers; what matters is that each check prints what the table says it should.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five checks to run over SSH, each with the command and what a pass looks like. uname -m must print aarch64. free -h shows about 8 gigabytes total. df -h shows free space on the SSD. apt full-upgrade finishes with no errors. tailscale status lists the laptop, the phone and the Pi. A sixth row is the laptop-only path: a vault folder created outside any cloud-synced folder.">
+        <defs>
+          <filter id="b1dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .b1dH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b1dL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b1dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b1dB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <g filter="url(#b1dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="20" width="820" height="32" rx="6" transform="rotate(-0.2 440 36)" fill="#FDF0F8"/>
+          <rect x="30" y="58" width="820" height="30" rx="6" transform="rotate(0.2 440 73)" fill="#FFFFFF"/>
+          <rect x="30" y="94" width="820" height="30" rx="6" transform="rotate(-0.2 440 109)" fill="#FFFFFF"/>
+          <rect x="30" y="130" width="820" height="30" rx="6" transform="rotate(0.2 440 145)" fill="#FFFFFF"/>
+          <rect x="30" y="166" width="820" height="30" rx="6" transform="rotate(-0.2 440 181)" fill="#FFFFFF"/>
+          <rect x="30" y="202" width="820" height="30" rx="6" transform="rotate(0.2 440 217)" fill="#FFFFFF"/>
+          <path d="M300 24 L300 196"/>
+        </g>
+        <text class="b1dH" x="44" y="41">check over SSH</text>
+        <text class="b1dH" x="314" y="41">a pass looks like</text>
+        <text class="b1dL" x="44" y="78">uname -m</text>
+        <text class="b1dS" x="314" y="78">aarch64 (the 64-bit system)</text>
+        <text class="b1dL" x="44" y="114">free -h</text>
+        <text class="b1dS" x="314" y="114">about 8 GB total memory on the 8 GB board</text>
+        <text class="b1dL" x="44" y="150">df -h ~</text>
+        <text class="b1dS" x="314" y="150">plenty free on the SSD; the vault is small text</text>
+        <text class="b1dL" x="44" y="186">sudo apt full-upgrade -y</text>
+        <text class="b1dS" x="314" y="186">finishes with no errors</text>
+        <text class="b1dB" x="44" y="222">laptop-only path: a vault folder outside iCloud, Google Drive and Dropbox</text>
+        <text class="b1dS" x="44" y="250">fifth check after step 5: tailscale status lists the laptop, the phone and the Pi</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - five checks, each with a single right answer; anything else is a reason to stop and fix before session 2</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Write the image.</strong> In Raspberry Pi Imager choose device Raspberry Pi 5, OS Raspberry Pi OS Lite (64-bit), and your SSD or card. In the customisation screen set a hostname (the examples use <code>memory-pi</code>), a username, your Wi-Fi, your timezone, and enable SSH with your public key. No key yet? Make one first:</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop, only if you have no SSH key</span>ssh-keygen -t ed25519 -C "laptop to memory-pi"
+cat ~/.ssh/id_ed25519.pub     # paste this into Imager</div>
+      </div>
+      <div class="step">
+        <p><strong>Assemble and boot.</strong> Cooler on, storage in, power last. Wait two minutes, then connect by name:</p>
+        <div class="prompt-box good"><span class="label">★ From the laptop</span>ssh YOUR_PI_USER@memory-pi.local</div>
+      </div>
+      <div class="step">
+        <p><strong>Run the checks and update.</strong> Compare each line with the table in the figure.</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi</span>uname -m        # must say aarch64
+free -h         # about 8 GB on the 8 GB board
+df -h ~         # free space on the SSD
+sudo apt update &amp;&amp; sudo apt full-upgrade -y</div>
+      </div>
+      <div class="step">
+        <p><strong>Switch on automatic security updates and key-only SSH.</strong> Keep a second SSH session open while you change SSH settings, so a typo cannot lock you out.</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi</span>sudo apt install -y unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades
+# then in /etc/ssh/sshd_config set:  PasswordAuthentication no
+sudo systemctl restart ssh</div>
+      </div>
+      <div class="step">
+        <p><strong>Join the private network.</strong> Install Tailscale on the Pi, the laptop and the phone, sign in yourself on each, then confirm all three are listed. You type every login; nothing goes into a prompt or a file you share.</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi</span>curl -fsSL https://tailscale.com/install.sh -o /tmp/ts-install.sh
+less /tmp/ts-install.sh        # read before you run
+sh /tmp/ts-install.sh
+sudo tailscale up              # opens a sign-in link you approve yourself
+tailscale status</div>
+      </div>
+      <div class="step">
+        <p><strong>Laptop-only path, and everyone's last step: make the vault folder.</strong> Put it outside iCloud, Google Drive and Dropbox, so only one pipe ever carries it. Session 2 fills it.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>mkdir -p ~/Vaults/brain
+ls -la ~/Vaults/brain</div>
+        <div class="prompt-box good"><span class="label">★ If a coding agent drives the install</span>Read my setup notes. Run the steps over SSH on memory-pi one at a time.
+Stop after each step and show me the output.
+I will type every login, password and secret myself. Never ask me to paste one.</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The shortcut that costs you later</span>Router: forward port 22 to the Pi
+Pi: password login on, default username
+Vault: inside the cloud-synced Documents folder</div>
+
+    <div class="callout tip">
+      <p><strong>Stop at the first failed check.</strong> A Pi that boots but prints <code>armv7l</code>, or a sync folder already inside another cloud drive, will cost an evening in session 4. Every check tonight has one right answer, so a wrong one is a cheap fix now.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 2</h2>
+      <span class="tag exercise">20 min</span>
+    </div>
+    <ol>
+      <li><strong>Reboot the Pi twice</strong> and confirm it comes back by name each time, without you touching it.</li>
+      <li><strong>Reach it from outside:</strong> from your phone on mobile data, confirm the Pi shows in the private network app.</li>
+      <li><strong>Write your own rebuild notes</strong> in a plain text file: every choice you made tonight, in order. That file is the start of the two-hour rebuild drill.</li>
+      <li><strong>List the secrets the Pi will hold</strong> by the end of the track (sync login, git key, AI provider key) and where you will revoke each one from your phone.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and builder session 1 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Why does the shopping list insist on the official 27W supply?</p>
+      <button class="qopt" type="button">A · The Pi will not boot on anything else</button>
+      <button class="qopt" type="button">B · Weaker supplies cut USB power when a disk is attached, which causes random drops on an always-on box</button>
+      <button class="qopt" type="button">C · It makes a local model run faster</button>
+      <button class="qopt" type="button">D · It is required for Wi-Fi</button>
+      <p class="qwhy">The Pi may boot on a weaker supply and then fail quietly weeks later under disk load. The list is built around staying up, not around speed.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · What is the safest way to reach the Pi from outside your home?</p>
+      <button class="qopt" type="button">A · Forward port 22 on the router</button>
+      <button class="qopt" type="button">B · Turn on password login so it works from any device</button>
+      <button class="qopt" type="button">C · Rent a public server and copy the vault to it</button>
+      <button class="qopt" type="button">D · Join the Pi, laptop and phone to a private encrypted network and keep every router port closed</button>
+      <p class="qwhy">A private network gives your own devices a path in while the internet sees nothing to probe. A forwarded port is scanned within hours.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · The Pi is stolen. In this design, what have you lost?</p>
+      <button class="qopt" type="button">A · Nothing of your notes: every laptop and the phone hold the full vault, history is in a private git remote, and the encrypted disk reads as noise</button>
+      <button class="qopt" type="button">B · Everything, because the Pi is the only copy</button>
+      <button class="qopt" type="button">C · Only last month's notes</button>
+      <button class="qopt" type="button">D · Your AI accounts</button>
+      <p class="qwhy">The Pi is a copy and a worker, never the only holder. You revoke its keys from the phone and rebuild; the case sets under two hours as the target for that drill.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Pi 5 8 GB, 27W supply, active cooler, OS Lite 64-bit, Imager customisation</span><span class="note">Raspberry Pi documentation, "Getting started" and "Raspberry Pi 5"; the case setup guide</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">First phase by hand, then a coding agent runs the runbook over SSH</span><span class="note">Tina Huang, "Local AI In 19 Minutes", YouTube, 2026-12-07, and the Lonely Octopus Pi Brain runbook</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">No forwarded ports, private network only, keys only, disk encryption, the Pi as disposable</span><span class="note">The case TRD v0.2, sections 1, 2 and 12; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Rebuild in under two hours</span><span class="note">A target in the case TRD, not a measured result</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The five-check table and example hostname</span><span class="note">Constructed for teaching from the case setup guide</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Builder session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Buy for uptime</b><span>Official 27W supply, active cooler, SSD on a HAT, a case that fits.</span></div>
+      <div class="cheat-item"><b>Headless</b><span>Imager customisation writes name, user, Wi-Fi, timezone and your SSH key.</span></div>
+      <div class="cheat-item"><b>Five checks</b><span>aarch64, about 8 GB, free disk, clean upgrade, all three devices on the private network.</span></div>
+      <div class="cheat-item"><b>Closed router</b><span>Private network in, no forwarded port, keys only.</span></div>
+      <div class="cheat-item"><b>Secrets you type</b><span>Every login by hand; never in a prompt; root-only file on the Pi.</span></div>
+      <div class="cheat-item"><b>Disposable</b><span>The Pi is a copy and a worker. Every device keeps the full vault.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>An empty machine and an empty folder. Session 2 fills the folder with the shape every later step depends on: who writes in which folder, the front matter every note carries, the three data classes, and the entry files any AI reads first.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Builder session 1 of 8 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="b2-the-plain-markdown-vault.html">Next: The plain-markdown vault →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

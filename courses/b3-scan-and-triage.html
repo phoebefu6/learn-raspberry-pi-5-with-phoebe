@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Builder session 3 of 8. Scan before you touch: six rules for moving years of files into a vault you own, a read-only scan that fingerprints every document, and triage by folder so you decide dozens of rows, not thousands of files.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Scan before you touch - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Builder session 3 of 8. Six rules, a read-only scan into manifest.csv, and a triage sheet with one row per folder. Nothing moves tonight, and nothing is ever deleted by an agent.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/b3-scan-and-triage.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scan before you touch - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Builder session 3 of 8. A read-only scan, fingerprints for duplicates, and triage by folder, not by file.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Builder session 3 · Scan before you touch - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Builder session 3 of 8</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Builder track · Session 3 of 8</div>
+    <h1>Scan before you <span class="accent">touch</span></h1>
+    <p class="sub">You already own years of notes, decks, drafts and downloads, spread across laptops and drives. The tempting move is to drag it all into the new vault tonight. The safe move is slower by one evening: look at everything without changing anything, write down what is there, and decide by folder what deserves a place. Tonight nothing moves. You leave with a fingerprinted inventory of one folder and a triage sheet with ten decisions in it.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Building</span>
+      <span class="chip audience">Builders, comfortable in a terminal</span>
+      <span class="chip audience">Python 3 on the laptop</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Rules, inventory, triage</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: scan and triage</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Session 2 gave you an empty vault with a shape: raw/ for what comes in, notes/ for what you write, agent/ for what a machine writes. Before anything lands in raw/, you need to know what you have, where it sits, how much of it is a copy of something else, and which parts are not yours to bring. That is tonight. The rules come first, because the moment files start moving is the moment mistakes become expensive.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A <code>manifest.csv</code> with one row per document file in a folder you chose, each carrying a sha256 fingerprint; a count of files per folder and of duplicate fingerprints; and a <code>triage.csv</code> with one row per folder and ten of them marked. Not one file in the scanned folder changed. Everything runs on the laptop, so the Pi is optional tonight.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the six rules of the SOP</span>
+      <h2>Six rules before a single file moves</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Moving a decade of files is the riskiest evening in the whole build. A wrong move can lose a draft you needed, leak a work document to a cloud model, or bury a folder you cannot find again. The rules below make each of those mistakes either impossible or reversible, and every file has to pass all six.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six gates a source passes in order. One, look before you touch: every source scanned read-only, nothing moves in steps one and two. Two, move, never delete: tidy-up moves files to a holding folder that you empty yourself after two to four weeks. A path from gate two to delete is drawn and blocked: no agent has a path to delete. Three, your yes per batch: a dry-run list comes first. Four, work stays out: work folders judged by name, never read by a cloud model. Five, leave a MOVED.md note at the old place. Six, one record per source: the manifest plus the triage sheet, nothing decided anywhere else.">
+        <defs>
+          <filter id="b3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b3aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b3aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b3aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b3aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b3aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b3aB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b3aR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+
+        <text class="b3aA" x="40" y="24">A SOURCE PASSES EVERY GATE, IN ORDER</text>
+
+        <g filter="url(#b3aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="320" y="34" width="230" height="34" rx="6" transform="rotate(0.4 435 51)" fill="#FEF2F2" stroke="#991B1B"/>
+          <path d="M435 98 L435 78" stroke="#991B1B"/>
+          <path d="M423 76 L447 76" stroke="#991B1B" stroke-width="3"/>
+
+          <rect x="40" y="100" width="230" height="72" rx="8" transform="rotate(-0.5 155 136)" fill="#FFFFFF"/>
+          <rect x="320" y="100" width="230" height="72" rx="8" transform="rotate(0.4 435 136)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="600" y="100" width="230" height="72" rx="8" transform="rotate(-0.4 715 136)" fill="#FFFFFF"/>
+          <rect x="600" y="212" width="230" height="72" rx="8" transform="rotate(0.5 715 248)" fill="#FDF0F8"/>
+          <rect x="320" y="212" width="230" height="72" rx="8" transform="rotate(-0.4 435 248)" fill="#FFFFFF"/>
+          <rect x="40" y="212" width="230" height="72" rx="8" transform="rotate(0.4 155 248)" fill="#FFFFFF"/>
+
+          <path d="M274 136 L314 136" marker-end="url(#b3aAr)"/>
+          <path d="M554 136 L594 136" marker-end="url(#b3aAr)"/>
+          <path d="M715 176 L715 206" marker-end="url(#b3aAr)"/>
+          <path d="M596 248 L556 248" marker-end="url(#b3aAr)"/>
+          <path d="M316 248 L276 248" marker-end="url(#b3aAr)"/>
+        </g>
+
+        <text class="b3aR" x="334" y="56">delete: no path for any agent</text>
+
+        <text class="b3aL" x="54" y="124">1 · Look before you touch</text>
+        <text class="b3aS" x="54" y="142">every source scanned read-only</text>
+        <text class="b3aS" x="54" y="158">nothing moves in steps 1 and 2</text>
+
+        <text class="b3aW" x="334" y="124">2 · Move, never delete</text>
+        <text class="b3aW" x="334" y="142">moves to a holding folder</text>
+        <text class="b3aW" x="334" y="160">you empty it in 2-4 weeks</text>
+
+        <text class="b3aL" x="614" y="124">3 · Your yes, per batch</text>
+        <text class="b3aS" x="614" y="142">a dry-run list comes first</text>
+        <text class="b3aS" x="614" y="158">nothing moves without your yes</text>
+
+        <text class="b3aL" x="614" y="236">4 · Work stays out</text>
+        <text class="b3aS" x="614" y="254">work folders judged by name</text>
+        <text class="b3aS" x="614" y="270">never read by a cloud model</text>
+
+        <text class="b3aL" x="334" y="236">5 · Leave a MOVED.md note</text>
+        <text class="b3aS" x="334" y="254">at the old place: what went</text>
+        <text class="b3aS" x="334" y="270">where, when, and why</text>
+
+        <text class="b3aL" x="54" y="236">6 · One record per source</text>
+        <text class="b3aS" x="54" y="254">manifest plus triage sheet</text>
+        <text class="b3aS" x="54" y="270">nothing decided anywhere else</text>
+
+        <text class="b3aB" x="40" y="314">Passed all six: the source moves forward one stage, and its record says so.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the only red box is the one path that does not exist: no agent deletes your files, ever</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>The six rules, one reason each<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Rule</th><th>What it means in practice</th><th>The mistake it prevents</th></tr>
+          <tr><td>1 · Look before you touch</td><td>Every source is scanned read-only first. Nothing moves in steps 1 and 2 (scan and triage).</td><td>Deciding about files you have not seen</td></tr>
+          <tr><td>2 · Move, never delete</td><td>Tidy-up moves files to a holding folder. You empty it yourself after 2 to 4 weeks.</td><td>A loss you notice a month too late</td></tr>
+          <tr><td>3 · Your yes, per batch</td><td>A dry-run list of what would move comes first; the batch runs only after you approve it.</td><td>A script doing more than you thought you asked</td></tr>
+          <tr><td>4 · Work stays out</td><td>Only your own thinking, planning, strategy and learning. Work folders are judged by name only.</td><td>Business material reaching a cloud model</td></tr>
+          <tr><td>5 · Leave a MOVED.md note</td><td>The old place gets a short note: what went, where, when, why.</td><td>"Where did that folder go?" six months later</td></tr>
+          <tr><td>6 · One record per source</td><td>The manifest and the triage sheet are the record. Nothing is decided anywhere else.</td><td>Two lists that quietly disagree</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why "work stays out" is judged by name only<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>To decide whether a folder's content is business material, something has to read the content. If that something is a cloud model, the leak has already happened at the moment of deciding. So the rule runs the other way: a work-looking folder is judged by its name, by you, and marked <strong>work-out</strong> without opening it. If a name is ambiguous, the folder goes to <strong>review</strong>, and you open it yourself on your own screen.</p>
+        <p>The case drew the boundary in plain words: all personal material, plus the thinking, planning, strategy and learning part of work; never business secrets or domain-specific data. A folder of your own notes from a leadership course is in. A folder of a team's budget is out, whatever useful ideas it may hold. When in doubt, out: a missed note costs a little, a leaked file cannot be recalled.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The holding folder and the MOVED.md note<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Migration happens in a later stage, not tonight, but it helps to see what it leaves behind. Each tidied place gets a note like the one below, and the holding folder is dated so you know when it is safe to empty. You empty it; no script and no agent does.</p>
+        <div class="prompt-box good"><span class="label">★ MOVED.md, constructed example</span># MOVED.md
+Moved on: 2026-12-20
+What: the files in this folder triaged as wiki or archive
+Where: wiki files to ~/Vaults/brain/raw/inbox/, archive files to ~/Archive/laptop-1/
+Why: one home for my own thinking; see this folder's row in the triage sheet
+Holding folder: ~/_holding/2026-12-20/ (I empty it myself after 2-4 weeks)</div>
+        <p>How you organise notes once they are in the vault is note-taking method, and that lives in <a href="https://phoebefu6.github.io/learn-pkm-with-phoebe/">the PKM sessions ↗</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The rules came before the scan.</strong> The case wrote its SOP after the PRD and the technical design, and before the first laptop was touched. The reason was its own pre-mortem: one line warns the vault "became a landfill". Six rules, each with the mistake it prevents, made the first move boring on purpose. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the read-only inventory</span>
+      <h2>An inventory that touches nothing</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The scan walks a folder tree and writes one row per document file into <code>manifest.csv</code>: source, path, type, size, date and a sha256 fingerprint. It opens each file only to hash its bytes, and it never writes inside the folder it scans. The fingerprint is the clever part: two files with the same fingerprint have the same bytes, so you find duplicates without reading a word.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A source folder tree on the left with three subfolders, Planning, Reading and Courses, and four document files, two of which are the same roadmap saved twice under different names. An arrow leads to the scanner in the middle, which is read-only and only hashes bytes. A second arrow leads to the manifest on the right with one row per file: path, size and sha256. The two roadmap rows share the same fingerprint, 9f3a1c, and are marked as a duplicate found without reading a word. Example names are constructed.">
+        <defs>
+          <filter id="b3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="43" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b3bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b3bH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b3bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b3bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b3bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b3bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b3bB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b3bN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="b3bA" x="30" y="28">SOURCE (UNCHANGED)</text>
+        <text class="b3bA" x="300" y="98">READ-ONLY</text>
+        <text class="b3bA" x="520" y="28">MANIFEST.CSV, ONE ROW PER FILE</text>
+
+        <g filter="url(#b3bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="40" width="220" height="200" rx="8" transform="rotate(-0.5 140 140)" fill="#FDF0F8"/>
+          <rect x="300" y="110" width="170" height="76" rx="8" transform="rotate(0.5 385 148)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="520" y="40" width="330" height="200" rx="8" transform="rotate(0.3 685 140)" fill="#FFFFFF"/>
+          <rect x="528" y="78" width="314" height="46" rx="4" transform="rotate(-0.3 685 101)" fill="#F1F8E6" stroke="#75A928"/>
+          <path d="M254 148 L294 148" marker-end="url(#b3bAr)"/>
+          <path d="M474 148 L514 148" marker-end="url(#b3bAr)"/>
+          <path d="M530 74 L842 74" stroke-width="1.4"/>
+        </g>
+
+        <text class="b3bL" x="44" y="66">Planning/</text>
+        <text class="b3bS" x="60" y="86">roadmap-v2.docx</text>
+        <text class="b3bS" x="60" y="104">roadmap-v2 (1).docx</text>
+        <text class="b3bL" x="44" y="132">Reading/</text>
+        <text class="b3bS" x="60" y="152">notes-on-a-book.md</text>
+        <text class="b3bL" x="44" y="180">Courses/</text>
+        <text class="b3bS" x="60" y="200">week-3-slides.pdf</text>
+        <text class="b3bS" x="44" y="226">nothing here is opened for reading</text>
+
+        <text class="b3bW" x="314" y="136">scan.py</text>
+        <text class="b3bW" x="314" y="154">hashes bytes only</text>
+        <text class="b3bW" x="314" y="172">writes outside</text>
+
+        <text class="b3bH" x="534" y="64">path</text>
+        <text class="b3bH" x="730" y="64">size</text>
+        <text class="b3bH" x="790" y="64">sha256</text>
+        <text class="b3bS" x="534" y="96">Planning/roadmap-v2.docx</text>
+        <text class="b3bS" x="730" y="96">41 KB</text>
+        <text class="b3bB" x="790" y="96">9f3a1c</text>
+        <text class="b3bS" x="534" y="116">Planning/roadmap-v2 (1).docx</text>
+        <text class="b3bS" x="730" y="116">41 KB</text>
+        <text class="b3bB" x="790" y="116">9f3a1c</text>
+        <text class="b3bS" x="534" y="146">Reading/notes-on-a-book.md</text>
+        <text class="b3bS" x="730" y="146">6 KB</text>
+        <text class="b3bS" x="790" y="146">2b77e0</text>
+        <text class="b3bS" x="534" y="168">Courses/week-3-slides.pdf</text>
+        <text class="b3bS" x="730" y="168">2 MB</text>
+        <text class="b3bS" x="790" y="168">c41d08</text>
+        <text class="b3bB" x="534" y="202">same fingerprint twice: a duplicate</text>
+        <text class="b3bS" x="534" y="220">found without reading a word</text>
+
+        <text class="b3bN" x="30" y="272">Constructed names and values. Columns trimmed to fit; the real manifest also carries source, ext and mtime.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the fingerprint column is what lets a machine spot copies without ever reading what is inside them</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Six columns, and why each earns its place<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Column</th><th>Holds</th><th>Used for</th></tr>
+          <tr><td>source</td><td>Which machine or drive</td><td>Seven places means seven sources; one manifest can hold them all</td></tr>
+          <tr><td>path</td><td>Path relative to the scanned root</td><td>Grouping rows into folders for triage</td></tr>
+          <tr><td>type</td><td>File extension</td><td>Knowing what conversion will be needed later</td></tr>
+          <tr><td>size</td><td>Bytes</td><td>Spotting the few huge files that are really media or exports</td></tr>
+          <tr><td>date</td><td>Last modified</td><td>Seeing which folders are alive and which are a decade cold</td></tr>
+          <tr><td>sha256</td><td>A fingerprint of the bytes</td><td>Duplicates across folders and across laptops, with no reading</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What a fingerprint buys you, and what it does not<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A sha256 fingerprint is a short string computed from every byte of a file. Change one byte and the fingerprint changes completely; keep every byte and it stays the same on any machine. That gives you three things for free: exact duplicates inside one laptop, the same file on two laptops, and later, a check that a moved file arrived intact.</p>
+        <p>It does not find near-duplicates. A deck saved once as Word and once as PDF, or a draft with one comma changed, gets two different fingerprints. That is fine at triage: exact copies are the cheap win, and near-duplicates are a decision for you, not for a hash.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>About 25,000 files in 140 folders.</strong> The case ran its first read-only scan on one of three laptops and found about 25,000 document files spread across 140 folders. Nobody can decide 25,000 things, and nobody should open them one by one. The manifest turned the pile into rows a script can group, count and compare, while the laptop stayed exactly as it was. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers triage by folder</span>
+      <h2>Decide folders, not files</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">People file by folder, so decide by folder. The triage sheet has one row per folder with four decisions: a domain, an action, a housekeeping note and a reviewed flag. The agent pre-fills a proposal from folder names and manifest counts; you confirm, and you personally decide only the rows it cannot. Only folders marked wiki or archive go on to be converted.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="140 folders enter the triage sheet, one row each. Each folder gets one of six actions: wiki goes to the vault, archive is kept and converted, skip is left in place, work-out is judged by name and kept out, review and decide are the owner's call. In the case, 26 of the 140 needed the owner's call. Only wiki and archive continue to markitdown, which converts PDF, Word, slides and sheets to markdown. Below, five stages in order: scan, triage, standardise, migrate, sync; each moves a source forward one step.">
+        <defs>
+          <filter id="b3cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="59" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b3cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b3cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b3cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b3cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b3cV { font: 800 16px Inter, sans-serif; fill: #7A0050; }
+          .b3cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b3cB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <g filter="url(#b3cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="24" width="820" height="50" rx="8" transform="rotate(-0.2 440 49)" fill="#FDF0F8"/>
+          <path d="M92 76 L92 114" marker-end="url(#b3cAr)"/>
+          <path d="M231 76 L231 114" marker-end="url(#b3cAr)"/>
+          <path d="M370 76 L370 114" marker-end="url(#b3cAr)"/>
+          <path d="M509 76 L509 114" marker-end="url(#b3cAr)"/>
+          <path d="M648 76 L648 114" marker-end="url(#b3cAr)"/>
+          <path d="M787 76 L787 114" marker-end="url(#b3cAr)"/>
+          <rect x="30" y="120" width="125" height="56" rx="6" transform="rotate(-0.5 92 148)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="169" y="120" width="125" height="56" rx="6" transform="rotate(0.5 231 148)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="308" y="120" width="125" height="56" rx="6" transform="rotate(-0.4 370 148)" fill="#FFFFFF"/>
+          <rect x="447" y="120" width="125" height="56" rx="6" transform="rotate(0.4 509 148)" fill="#FFFFFF"/>
+          <rect x="586" y="120" width="125" height="56" rx="6" transform="rotate(-0.5 648 148)" fill="#FDF0F8"/>
+          <rect x="725" y="120" width="125" height="56" rx="6" transform="rotate(0.5 787 148)" fill="#FDF0F8"/>
+          <path d="M92 180 L120 214" marker-end="url(#b3cAr)"/>
+          <path d="M231 180 L203 214" marker-end="url(#b3cAr)"/>
+          <path d="M588 186 L588 196 L848 196 L848 186"/>
+          <rect x="30" y="220" width="278" height="50" rx="8" transform="rotate(0.4 169 245)" fill="#F1F8E6"/>
+          <rect x="30" y="300" width="150" height="38" rx="6" transform="rotate(-0.5 105 319)" fill="#FFFFFF"/>
+          <rect x="197" y="300" width="150" height="38" rx="6" transform="rotate(0.5 272 319)" fill="#FDF0F8"/>
+          <rect x="364" y="300" width="150" height="38" rx="6" transform="rotate(-0.4 439 319)" fill="#FFFFFF"/>
+          <rect x="531" y="300" width="150" height="38" rx="6" transform="rotate(0.4 606 319)" fill="#FFFFFF"/>
+          <rect x="698" y="300" width="150" height="38" rx="6" transform="rotate(-0.5 773 319)" fill="#FFFFFF"/>
+          <path d="M182 319 L193 319" marker-end="url(#b3cAr)"/>
+          <path d="M349 319 L360 319" marker-end="url(#b3cAr)"/>
+          <path d="M516 319 L527 319" marker-end="url(#b3cAr)"/>
+          <path d="M683 319 L694 319" marker-end="url(#b3cAr)"/>
+        </g>
+
+        <text class="b3cL" x="44" y="46">140 folders, one row each in the triage sheet (the case's first laptop)</text>
+        <text class="b3cS" x="44" y="64">the agent pre-fills domain and action from folder names and counts; you confirm</text>
+
+        <text class="b3cW" x="42" y="144">wiki</text>
+        <text class="b3cW" x="42" y="162">to the vault</text>
+        <text class="b3cW" x="181" y="144">archive</text>
+        <text class="b3cW" x="181" y="162">keep, convert</text>
+        <text class="b3cL" x="320" y="144">skip</text>
+        <text class="b3cS" x="320" y="162">left in place</text>
+        <text class="b3cL" x="459" y="144">work-out</text>
+        <text class="b3cS" x="459" y="162">judged by name</text>
+        <text class="b3cL" x="598" y="144">review</text>
+        <text class="b3cS" x="598" y="162">you open it</text>
+        <text class="b3cL" x="737" y="144">decide</text>
+        <text class="b3cS" x="737" y="162">your call</text>
+
+        <text class="b3cS" x="320" y="196">not converted</text>
+        <text class="b3cS" x="459" y="196">never read</text>
+        <text class="b3cV" x="600" y="222">26 of 140</text>
+        <text class="b3cS" x="600" y="240">needed the owner's call in the case</text>
+
+        <text class="b3cL" x="44" y="242">markitdown</text>
+        <text class="b3cS" x="44" y="259">PDF, Word, slides, sheets to markdown</text>
+
+        <text class="b3cA" x="364" y="290">STAGES: EACH MOVES A SOURCE ONE STEP FORWARD</text>
+        <text class="b3cL" x="44" y="324">scan</text>
+        <text class="b3cL" x="211" y="324">triage</text>
+        <text class="b3cL" x="378" y="324">standardise</text>
+        <text class="b3cL" x="545" y="324">migrate</text>
+        <text class="b3cL" x="712" y="324">sync</text>
+        <text class="b3cB" x="30" y="352">Tonight covers the first two stages only. Nothing is converted or moved yet.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - six actions, but only the two pink ones ever reach a converter; everything else stays where it is</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The six actions, and who decides them<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Action</th><th>Means</th><th>Who decides</th></tr>
+          <tr><td>wiki</td><td>Your own thinking; converted and dropped into raw/inbox for the vault</td><td>Agent proposes, you confirm</td></tr>
+          <tr><td>archive</td><td>Worth keeping, not worth reading weekly; converted and stored outside the vault</td><td>Agent proposes, you confirm</td></tr>
+          <tr><td>skip</td><td>Installers, caches, exports of exports; left exactly where it is</td><td>Agent proposes, you confirm</td></tr>
+          <tr><td>work-out</td><td>The name says business material; kept out, content never sent to a cloud model</td><td>You, by name only</td></tr>
+          <tr><td>review</td><td>The name is not enough; you open it on your own screen</td><td>You</td></tr>
+          <tr><td>decide</td><td>Mixed or sensitive; needs a judgment only the owner can make</td><td>You</td></tr>
+        </table>
+        <p>The other three columns are light. <strong>domain</strong> is a broad area such as learning, planning or personal. <strong>housekeeping</strong> is a free note: duplicates to drop, a folder to split. <strong>reviewed</strong> is yes only when you have looked at the row yourself.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Stages, not a big bang<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each source moves through five stages: <strong>scan</strong> (the manifest), <strong>triage</strong> (the sheet), <strong>standardise</strong> (markitdown on wiki and archive folders only), <strong>migrate</strong> (a dry-run list, your yes, a move, a MOVED.md note) and <strong>sync</strong> (the vault carries it to every device, from session 4). A source can sit at triage for a week while another reaches sync. That is the point: you can stop at any stage with nothing half done, which keeps the weekly cost inside the target of under fifteen minutes.</p>
+        <p>markitdown converts PDF, Word, PowerPoint, Excel, HTML and CSV into markdown. Running it only on folders marked wiki or archive is what stops the vault filling with converted installers and spreadsheets nobody will read.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>26 decisions instead of 25,000.</strong> In the case, the agent proposed a domain and an action for all 140 folders from their names and manifest counts. That left 26 folders marked review or decide for the owner to call herself; the other 114 needed only a glance at the proposal. At the time of writing those 26 calls were still on her list, which is the point: the queue is small enough to finish in one sitting. Work-looking folders were marked by name and never opened by a model. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Scan one folder, triage ten</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Everything tonight runs on the laptop, so the laptop-only path is the full path; Pi owners do exactly the same. Pick one folder you know well, such as an old Documents subfolder, with a few hundred files rather than your whole disk. Your output will differ from every example on this page: counts, folder names and fingerprints are yours.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The triage sheet's six columns: folder, files, domain, action, housekeeping, reviewed, with the action column highlighted. Three constructed example rows. Reading notes, 212 files, learning, wiki, merge two copies, reviewed yes. Course slides 2023, 640 files, learning, archive, none, reviewed yes. Team budget Q3, 95 files, work, work-out, not opened, reviewed yes. Note: constructed rows; an empty action means not triaged yet.">
+        <defs>
+          <filter id="b3dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="67" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .b3dH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b3dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b3dW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b3dB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b3dN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#b3dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="30" width="820" height="36" rx="6" transform="rotate(-0.2 440 48)" fill="#FDF0F8"/>
+          <rect x="440" y="30" width="120" height="36" rx="4" transform="rotate(0.4 500 48)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="30" y="66" width="820" height="108" rx="6" transform="rotate(0.2 440 120)" fill="#FFFFFF"/>
+          <path d="M34 102 L846 102" stroke-width="1.4"/>
+          <path d="M34 138 L846 138" stroke-width="1.4"/>
+          <path d="M240 34 L240 170" stroke-width="1.4"/>
+          <path d="M310 34 L310 170" stroke-width="1.4"/>
+          <path d="M440 70 L440 170" stroke-width="1.4"/>
+          <path d="M560 70 L560 170" stroke-width="1.4"/>
+          <path d="M730 34 L730 170" stroke-width="1.4"/>
+        </g>
+
+        <text class="b3dH" x="44" y="53">folder</text>
+        <text class="b3dH" x="252" y="53">files</text>
+        <text class="b3dH" x="322" y="53">domain</text>
+        <text class="b3dW" x="454" y="53">action</text>
+        <text class="b3dH" x="574" y="53">housekeeping</text>
+        <text class="b3dH" x="744" y="53">reviewed</text>
+
+        <text class="b3dS" x="44" y="89">Reading notes</text>
+        <text class="b3dS" x="252" y="89">212</text>
+        <text class="b3dS" x="322" y="89">learning</text>
+        <text class="b3dB" x="454" y="89">wiki</text>
+        <text class="b3dS" x="574" y="89">merge 2 copies</text>
+        <text class="b3dS" x="744" y="89">yes</text>
+
+        <text class="b3dS" x="44" y="125">Course slides 2023</text>
+        <text class="b3dS" x="252" y="125">640</text>
+        <text class="b3dS" x="322" y="125">learning</text>
+        <text class="b3dB" x="454" y="125">archive</text>
+        <text class="b3dS" x="574" y="125">none</text>
+        <text class="b3dS" x="744" y="125">yes</text>
+
+        <text class="b3dS" x="44" y="161">Team budget Q3</text>
+        <text class="b3dS" x="252" y="161">95</text>
+        <text class="b3dS" x="322" y="161">work</text>
+        <text class="b3dB" x="454" y="161">work-out</text>
+        <text class="b3dS" x="574" y="161">not opened</text>
+        <text class="b3dS" x="744" y="161">yes</text>
+
+        <text class="b3dN" x="30" y="198">Constructed rows; your numbers will differ. An empty action means the folder is not triaged yet.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one row per folder, and the action column is the only decision that changes what happens next</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Make a working folder outside the one you will scan.</strong> The scan writes only here, never inside the source.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>mkdir -p ~/scan-work
+cd ~/scan-work
+python3 --version     # 3.10 or newer</div>
+      </div>
+      <div class="step">
+        <p><strong>Save the read-only scanner as <code>~/scan-work/scan.py</code>.</strong> It walks the tree, keeps document extensions only, and opens each file in binary read mode only to compute its fingerprint. It refuses to run if the output would land inside the scanned folder.</p>
+        <div class="prompt-box good"><span class="label">★ scan.py</span>import csv, hashlib, os, sys
+from pathlib import Path
+
+DOC_EXT = {".md", ".txt", ".rtf", ".pdf", ".doc", ".docx", ".ppt", ".pptx",
+           ".xls", ".xlsx", ".csv", ".html", ".htm"}
+
+def sha256(path: Path) -&gt; str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:              # read-only, bytes only
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def main(source: str, out: str) -&gt; None:
+    src = Path(source).expanduser().resolve()
+    dst = Path(out).expanduser().resolve()
+    if dst == src or src in dst.parents:
+        sys.exit("Refusing: write the manifest outside the scanned folder.")
+    with open(dst, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["source", "path", "ext", "size", "mtime", "sha256"])
+        for root, dirs, files in os.walk(src):
+            dirs[:] = [d for d in dirs if not d.startswith(".")]
+            for name in files:
+                p = Path(root) / name
+                ext = p.suffix.lower()
+                if ext not in DOC_EXT or p.is_symlink():
+                    continue
+                st = p.stat()
+                w.writerow([src.name, str(p.relative_to(src)), ext,
+                            st.st_size, int(st.st_mtime), sha256(p)])
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])</div>
+      </div>
+      <div class="step">
+        <p><strong>Run it on the folder you chose.</strong> Replace the path with your own. Then look at the first rows; your output will differ.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>python3 scan.py "~/Documents/YOUR_FOLDER" ~/scan-work/manifest.csv
+wc -l manifest.csv          # rows plus one header line
+head -5 manifest.csv</div>
+      </div>
+      <div class="step">
+        <p><strong>Summarise by folder and start the triage sheet.</strong> Save as <code>~/scan-work/triage.py</code>. It reads only the manifest, prints files per top-level folder and how many files share a fingerprint, and writes <code>triage.csv</code> with one row per folder and the decision columns empty.</p>
+        <div class="prompt-box good"><span class="label">★ triage.py</span>import csv, sys
+from collections import Counter
+from pathlib import Path
+
+manifest, out = sys.argv[1], sys.argv[2]
+with open(manifest, newline="") as f:
+    rows = list(csv.DictReader(f))
+
+def folder(rel: str) -&gt; str:
+    parts = Path(rel).parts
+    return parts[0] if len(parts) &gt; 1 else "(top level)"
+
+per_folder = Counter(folder(r["path"]) for r in rows)
+prints = Counter(r["sha256"] for r in rows)
+dupes = sum(n for n in prints.values() if n &gt; 1)
+print(f"{len(rows)} files in {len(per_folder)} folders; {dupes} share a fingerprint")
+for name, n in per_folder.most_common():
+    print(f"{n:6d}  {name}")
+
+with open(out, "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["folder", "files", "domain", "action", "housekeeping", "reviewed"])
+    for name, n in per_folder.most_common():
+        w.writerow([name, n, "", "", "", ""])</div>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>python3 triage.py manifest.csv triage.csv</div>
+      </div>
+      <div class="step">
+        <p><strong>Mark ten folders.</strong> Open <code>triage.csv</code> in any spreadsheet app. For ten rows, fill domain and action, using only the six actions: wiki, archive, skip, work-out, review, decide. Judge any work-looking folder by its name and mark it work-out without opening it. Set reviewed to yes only on rows you decided yourself.</p>
+        <div class="prompt-box good"><span class="label">★ If you ask an AI to pre-fill, send names and counts only</span>Below is a list of folder names with file counts. Do not ask for file contents.
+For each folder propose a domain (learning, planning, personal, work, other)
+and one action from: wiki, archive, skip, work-out, review, decide.
+Any name that suggests employer business material gets work-out.
+If a name is unclear, propose review. Return a table; I will decide.</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The shortcut that costs you later</span>Upload the whole Documents folder to a chat and ask "what should I keep?"
+Let a script delete the duplicates it found
+Triage 25,000 files one by one</div>
+
+    <div class="callout tip">
+      <p><strong>Check it touched nothing.</strong> Your scanned folder should look exactly as it did before: same files, same dates. If <code>scan.py</code> refused to run, it did its job; move the output path outside the source and try again.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 4</h2>
+      <span class="tag exercise">20 min</span>
+    </div>
+    <ol>
+      <li><strong>Finish the triage sheet</strong> for the folder you scanned: every row gets a domain and an action, and reviewed says yes only where you looked yourself.</li>
+      <li><strong>Count your own call:</strong> how many rows ended as review or decide? Write the number at the top of the sheet. That is your real triage workload for this source.</li>
+      <li><strong>Look at your duplicates:</strong> pick one fingerprint that appears more than once and note in the housekeeping column which copy you would keep and why. Move nothing yet.</li>
+      <li><strong>List your sources:</strong> every laptop, drive and cloud folder you would eventually scan, one line each, with the stage it has reached (most will say "not scanned").</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and builder session 3 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Why triage by folder rather than by file?</p>
+      <button class="qopt" type="button">A · Folders convert to markdown faster than files</button>
+      <button class="qopt" type="button">B · Files inside a folder never differ from one another</button>
+      <button class="qopt" type="button">C · People file by folder, so one folder decision covers hundreds of files and turns tens of thousands of choices into a few dozen</button>
+      <button class="qopt" type="button">D · A cloud model can only read folders</button>
+      <p class="qwhy">In the case, about 25,000 files sat in 140 folders, and only 26 of them needed the owner's own call. A file-by-file pass would never finish.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Why are work folders judged by name only?</p>
+      <button class="qopt" type="button">A · Judging the content means something reads it; if that is a cloud model, the leak has already happened at the moment of deciding</button>
+      <button class="qopt" type="button">B · Work files are usually too large to scan</button>
+      <button class="qopt" type="button">C · Folder names are always accurate</button>
+      <button class="qopt" type="button">D · Work material is never useful for thinking</button>
+      <p class="qwhy">The name decides, you decide, and nothing is sent anywhere. Ambiguous names go to review, which you open yourself on your own screen.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · What does a sha256 fingerprint in the manifest buy you?</p>
+      <button class="qopt" type="button">A · A summary of what each file is about</button>
+      <button class="qopt" type="button">B · Detection of near-duplicates such as a Word file and its PDF</button>
+      <button class="qopt" type="button">C · Encryption of each file at rest</button>
+      <button class="qopt" type="button">D · Exact duplicates found across folders and laptops without reading any content, plus a way to check a moved file arrived intact</button>
+      <p class="qwhy">The fingerprint depends only on the bytes. Same bytes, same fingerprint, on any machine. It cannot see that two different files say similar things; that call stays with you.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The six rules, the holding folder, MOVED.md, the five stages and the six triage actions</span><span class="note">The case SOP; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The data boundary: personal plus work thinking, never business material; work folders judged by name only</span><span class="note">The case PRD v0.2, requirements B8 and B9; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">About 25,000 document files in 140 folders; 26 folders needed the owner's call</span><span class="note">The case's first laptop scan and triage; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Conversion of PDF, Word, PowerPoint, Excel, HTML and CSV to markdown</span><span class="note">markitdown, read at source</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">scan.py, triage.py, the AI pre-fill prompt and every example row, name and fingerprint</span><span class="note">Constructed for teaching from the case SOP; your numbers will differ</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Builder session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Look first</b><span>Scan read-only. Nothing moves during scan or triage.</span></div>
+      <div class="cheat-item"><b>Never delete</b><span>Move to a dated holding folder; you empty it after 2 to 4 weeks.</span></div>
+      <div class="cheat-item"><b>Fingerprints</b><span>sha256 per file finds exact copies without reading a word.</span></div>
+      <div class="cheat-item"><b>Folder, not file</b><span>One triage row per folder: domain, action, housekeeping, reviewed.</span></div>
+      <div class="cheat-item"><b>Work by name</b><span>Work-looking folders marked work-out unopened; unclear names go to review.</span></div>
+      <div class="cheat-item"><b>Only two convert</b><span>wiki and archive go to markitdown; skip and work-out stay put.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>You now know what you have and what deserves a place. Session 4 makes the vault move between your devices without making any one tool its home: sync is a pipe, only the Pi commits the nightly history, and git is the exit if a pipe ever closes.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Builder session 3 of 8 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="b2-the-plain-markdown-vault.html">← Prev: The plain-markdown vault</a> &nbsp;·&nbsp; <a href="b4-sync-and-the-git-exit.html">Next: Sync is a pipe, git is the exit →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

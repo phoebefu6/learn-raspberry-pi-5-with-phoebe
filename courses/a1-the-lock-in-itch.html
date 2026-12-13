@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Leader session 1 of 6. Seven AI tools and note apps, one memory, and none of them holds all of it. The three kinds of lock-in, and the design line that ends them: plain files on your own CPU are the product, every tool is a pipe, a viewer or a worker.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The lock-in itch - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Leader session 1 of 6. Where your knowledge actually lives today, what it would cost to leave each tool, and why the answer is a folder you own.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/a1-the-lock-in-itch.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The lock-in itch - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Leader session 1 of 6. Seven tools, one memory, and the design line that lets you leave any of them.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Leader session 1 · The lock-in itch - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Leader session 1 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Leader track · Session 1 of 6</div>
+    <h1>The <span class="accent">lock-in</span> itch</h1>
+    <p class="sub">A company Claude account, a personal Claude, a personal ChatGPT, a paid Obsidian plan, a paid Notion workspace, a Google shared drive and three laptops. Each one knows a slice of you, and none of them knows all of it. Tonight we draw where your memory actually lives, price what it would cost to leave each tool, and land on the one design line that the rest of the track builds from: the files are the product, and every tool around them can be unplugged.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Start here</span>
+      <span class="chip audience">Knowledge workers juggling several AI tools</span>
+      <span class="chip audience">No code</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Seven tools, one memory</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: your memory map</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">This is not a project about running an AI model on a small computer. It is about owning your memory. A Raspberry Pi 5 sits at home and holds one copy of what you know, as plain text files with a nightly history, on a CPU you own. Every AI tool and note app you pay for plugs into that copy and can be unplugged again the same afternoon. The six leader sessions follow one real build, anonymised, from the first itch to a PRD, a technical design, a design review with the best open-source skills, a build plan, and a loop that keeps improving those skills. The eight builder sessions build it with your own hands.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A one-page memory map: every tool you use, what slice of you it holds, the format it would hand back if you left, and your honest estimate of the minutes it would take to leave. Plus the sentence you will test every later design choice against: "plain files on my own machine are the product; every tool is a pipe, a viewer or a worker."</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the scattered memory</span>
+      <h2>Seven tools, and none of them knows you</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The running case is a data leader who works across seven places. Each tool was chosen for a good reason, and each one quietly became a store of context: a thread where a strategy was argued out, a note that holds a framework, a folder of decks that records how a decision was made. Nothing is wrong with any single tool. The problem is the shape.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One person in the middle, joined by lines to seven separate tools. Left: company Claude holding work threads and projects, personal Claude holding drafts and coaching chats, personal ChatGPT holding older ideas and research. Right: Obsidian holding typed notes, Notion holding a course library and plans, a Google shared drive holding decks and sheets. Bottom: three laptops holding about 25,000 files in 140 folders. A note at the top says no single place knows all of this.">
+        <defs>
+          <filter id="a1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="a1aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#CC0085" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="a1aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1aH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a1aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a1aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a1aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a1aN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#a1aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M440 150 L212 59"/>
+          <path d="M440 150 L212 155"/>
+          <path d="M440 150 L212 251"/>
+          <path d="M440 150 L668 59"/>
+          <path d="M440 150 L668 155"/>
+          <path d="M440 150 L668 251"/>
+          <path d="M440 150 L440 260"/>
+          <rect x="30" y="36" width="180" height="46" rx="6" transform="rotate(-0.8 120 59)" fill="#FFFFFF"/>
+          <rect x="30" y="132" width="180" height="46" rx="6" transform="rotate(0.6 120 155)" fill="#FFFFFF"/>
+          <rect x="30" y="228" width="180" height="46" rx="6" transform="rotate(-0.5 120 251)" fill="#FFFFFF"/>
+          <rect x="670" y="36" width="180" height="46" rx="6" transform="rotate(0.7 760 59)" fill="#FFFFFF"/>
+          <rect x="670" y="132" width="180" height="46" rx="6" transform="rotate(-0.6 760 155)" fill="#FFFFFF"/>
+          <rect x="670" y="228" width="180" height="46" rx="6" transform="rotate(0.5 760 251)" fill="#FFFFFF"/>
+          <rect x="350" y="262" width="180" height="46" rx="6" transform="rotate(-0.4 440 285)" fill="url(#a1aHc)"/>
+          <circle cx="440" cy="150" r="34" fill="#CC0085" stroke="#7A0050"/>
+        </g>
+
+        <text class="a1aN" x="440" y="24" text-anchor="middle">no single place knows all of this</text>
+        <text class="a1aW" x="440" y="155" text-anchor="middle">you</text>
+
+        <text class="a1aL" x="42" y="56">Company Claude</text>
+        <text class="a1aS" x="42" y="72">work threads, projects</text>
+        <text class="a1aL" x="42" y="152">Personal Claude</text>
+        <text class="a1aS" x="42" y="168">drafts, coaching chats</text>
+        <text class="a1aL" x="42" y="248">Personal ChatGPT</text>
+        <text class="a1aS" x="42" y="264">older ideas, research</text>
+
+        <text class="a1aL" x="682" y="56">Obsidian</text>
+        <text class="a1aS" x="682" y="72">notes you typed</text>
+        <text class="a1aL" x="682" y="152">Notion</text>
+        <text class="a1aS" x="682" y="168">course library, plans</text>
+        <text class="a1aL" x="682" y="248">Google shared drive</text>
+        <text class="a1aS" x="682" y="264">decks, sheets</text>
+
+        <rect x="362" y="270" width="156" height="32" rx="4" fill="#FFFFFF"/>
+        <text class="a1aL" x="372" y="283">3 laptops</text>
+        <text class="a1aS" x="372" y="298">25k files, 140 folders</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - seven tools, seven slices of one person, and no place where the slices meet</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Why the slices never meet<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each AI tool starts every conversation knowing only what it was told in that account. The company Claude never sees the reading notes in Obsidian; the personal ChatGPT never sees the strategy argued out at work; Notion's course library is invisible to all three. So you become the integration layer. Every new chat opens with a paragraph of "here is who I am and what I am working on", typed again, slightly differently each time.</p>
+        <p>That paragraph is the itch. It costs minutes every day, and the answers you get are only as good as the slice the tool happens to hold. A second brain, in this track, is simply the place where the slices meet, owned by you and readable by any tool you choose.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Count your own slices before you read on<span class="mini">5 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Write down every place where something you know is stored and that you have opened in the last month. Include chat histories, not just note apps: for many people the richest record of their thinking in the past year is a chat log in an account they do not control. The case found its first laptop alone held about 25,000 document files in 140 folders. Your number will differ; the point is that you probably do not know it yet.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The Monday paragraph.</strong> In the case, the same "about me" paragraph lived in three places: a custom instruction in one AI account, a project brief in another, and a pinned note in Obsidian. They disagreed. One still described a role held two years earlier. Nobody noticed, because each tool only ever saw its own copy. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the three kinds of lock-in</span>
+      <h2>Format, access and habit</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">"Lock-in" sounds like a contract term. In practice it shows up in three different ways, each with its own test you can run in an afternoon. Most people only check the first one.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three panels. Format lock-in: notes only open fully inside the app, with blocks and databases; the test is to open the export in a plain text editor and see what is missing; what you lose is having to re-type. Access lock-in: only one AI can read it, through one account or one connector; the test is to ask a second AI the same five questions about you; what you lose is having to re-explain yourself. Habit lock-in: your routine lives in one app's buttons and views; the test is to run one week's routine from a different viewer; what you lose is having to re-learn your day.">
+        <defs>
+          <filter id="a1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1bH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a1bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a1bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a1bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a1bV { font: 800 16px Inter, sans-serif; fill: #7A0050; }
+        </style>
+
+        <text class="a1bH" x="40" y="28">1 · FORMAT</text>
+        <text class="a1bH" x="320" y="28">2 · ACCESS</text>
+        <text class="a1bH" x="600" y="28">3 · HABIT</text>
+
+        <g filter="url(#a1bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="44" width="250" height="62" rx="6" transform="rotate(-0.5 155 75)" fill="#FDF0F8"/>
+          <rect x="310" y="44" width="250" height="62" rx="6" transform="rotate(0.5 435 75)" fill="#FDF0F8"/>
+          <rect x="590" y="44" width="250" height="62" rx="6" transform="rotate(-0.4 715 75)" fill="#FDF0F8"/>
+          <path d="M155 110 L155 146" marker-end="url(#a1bAr)"/>
+          <path d="M435 110 L435 146" marker-end="url(#a1bAr)"/>
+          <path d="M715 110 L715 146" marker-end="url(#a1bAr)"/>
+          <rect x="30" y="152" width="250" height="62" rx="6" transform="rotate(0.4 155 183)" fill="#FFFFFF"/>
+          <rect x="310" y="152" width="250" height="62" rx="6" transform="rotate(-0.5 435 183)" fill="#FFFFFF"/>
+          <rect x="590" y="152" width="250" height="62" rx="6" transform="rotate(0.5 715 183)" fill="#FFFFFF"/>
+        </g>
+
+        <text class="a1bA" x="44" y="64">THE TRAP</text>
+        <text class="a1bL" x="44" y="82">notes open fully only in the app:</text>
+        <text class="a1bS" x="44" y="98">blocks, databases, embeds</text>
+        <text class="a1bA" x="324" y="64">THE TRAP</text>
+        <text class="a1bL" x="324" y="82">only one AI can read it:</text>
+        <text class="a1bS" x="324" y="98">one account, one connector</text>
+        <text class="a1bA" x="604" y="64">THE TRAP</text>
+        <text class="a1bL" x="604" y="82">your routine lives in one</text>
+        <text class="a1bS" x="604" y="98">app's buttons and views</text>
+
+        <text class="a1bA" x="44" y="172">THE TEST</text>
+        <text class="a1bL" x="44" y="190">open the export in a text editor</text>
+        <text class="a1bS" x="44" y="206">is anything missing?</text>
+        <text class="a1bA" x="324" y="172">THE TEST</text>
+        <text class="a1bL" x="324" y="190">ask a second AI the same</text>
+        <text class="a1bS" x="324" y="206">five questions about you</text>
+        <text class="a1bA" x="604" y="172">THE TEST</text>
+        <text class="a1bL" x="604" y="190">run one week's routine</text>
+        <text class="a1bS" x="604" y="206">from a different viewer</text>
+
+        <text class="a1bS" x="44" y="246">if it fails, you</text>
+        <text class="a1bV" x="44" y="268">re-type</text>
+        <text class="a1bS" x="324" y="246">if it fails, you</text>
+        <text class="a1bV" x="324" y="268">re-explain yourself</text>
+        <text class="a1bS" x="604" y="246">if it fails, you</text>
+        <text class="a1bV" x="604" y="268">re-learn your day</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - three traps, three afternoon tests; most people only ever run the first one</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Format lock-in: what the export leaves behind<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A note app can export everything and still lock you in. A database view, a synced block or an embedded board exports as a CSV, a stub or nothing at all, so the export is complete as a list of files and incomplete as a body of knowledge. The test is crude and reliable: open the export in a plain text editor and read three of your most important pages. Whatever you cannot read there, you would have to re-type or lose.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Access lock-in: one reader only<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Your notes may be perfectly portable and still readable by only one AI, because that AI reaches them through a connector tied to one account. The moment you switch, from a company account to a personal one, or from one vendor to another, the new tool starts from zero. The test: write five questions only someone who knows you well could answer (what am I working on, what do I believe about X, who are my key collaborators by role, what did I decide last month, what am I learning). Ask two different AI tools. If only one can answer, the knowledge is portable but the access is not.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Habit lock-in: the one nobody prices<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The quietest kind. Your weekly review, your inbox triage and your reading routine are built from one app's buttons, templates and views. Even with perfect files and open access, leaving means re-learning your day. The defence is to keep routines described in plain words (a checklist note, not a plugin) and to make sure at least one routine runs, now and then, from a different viewer. Session 6 of the builder track keeps the daily routine to one tap for exactly this reason.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A price change as a test.</strong> The case pays for Obsidian Sync and decided to use it on every device. The owner's worry, in her own planning notes: what if the price doubles? That question turned into a requirement, not a hope: the design must prove another sync tool can take over within an hour. Builder session 4 builds it; builder session 7 measures it. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the design line</span>
+      <h2>The files are the product</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The case's technical design opens with one sentence: plain markdown files are the product; everything else is a replaceable worker or viewer around those files. Every later decision in both tracks is a consequence of taking that sentence literally.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hub and spokes. In the middle, the product: plain markdown files plus git history on your own CPU, a Raspberry Pi 5. Above, three workers that read and propose changes: company Claude, personal Claude and personal ChatGPT. Below, three sources copied in and never written back: Notion, the Google shared drive and three laptops. Left, Obsidian Sync drawn dashed as a pipe that can be unplugged. Right, the Obsidian app as a viewer. A note says unplug any box and no note is lost.">
+        <defs>
+          <filter id="a1cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="37" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="a1cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#CC0085" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="a1cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a1cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a1cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a1cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a1cB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <text class="a1cA" x="60" y="22">WORKERS · read, propose changes</text>
+
+        <g filter="url(#a1cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="60" y="32" width="200" height="44" rx="6" transform="rotate(-0.6 160 54)" fill="#FFFFFF"/>
+          <rect x="340" y="32" width="200" height="44" rx="6" transform="rotate(0.5 440 54)" fill="#FFFFFF"/>
+          <rect x="620" y="32" width="200" height="44" rx="6" transform="rotate(-0.4 720 54)" fill="#FFFFFF"/>
+          <path d="M170 80 L326 126" marker-end="url(#a1cAr)"/>
+          <path d="M440 80 L440 124" marker-end="url(#a1cAr)"/>
+          <path d="M710 80 L554 126" marker-end="url(#a1cAr)"/>
+          <rect x="300" y="130" width="280" height="64" rx="8" transform="rotate(0.3 440 162)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="30" y="140" width="200" height="46" rx="6" transform="rotate(-0.5 130 163)" fill="#FFFFFF" stroke-dasharray="7 6"/>
+          <rect x="650" y="140" width="200" height="46" rx="6" transform="rotate(0.5 750 163)" fill="#FFFFFF"/>
+          <path d="M234 163 L296 163"/>
+          <path d="M584 163 L646 163"/>
+          <path d="M170 248 L326 200" marker-end="url(#a1cAr)"/>
+          <path d="M440 248 L440 202" marker-end="url(#a1cAr)"/>
+          <path d="M710 248 L554 200" marker-end="url(#a1cAr)"/>
+          <rect x="60" y="252" width="200" height="44" rx="6" transform="rotate(0.5 160 274)" fill="url(#a1cHc)"/>
+          <rect x="340" y="252" width="200" height="44" rx="6" transform="rotate(-0.5 440 274)" fill="url(#a1cHc)"/>
+          <rect x="620" y="252" width="200" height="44" rx="6" transform="rotate(0.4 720 274)" fill="url(#a1cHc)"/>
+        </g>
+
+        <text class="a1cL" x="74" y="52">Company Claude</text>
+        <text class="a1cS" x="74" y="67">reads, never writes your words</text>
+        <text class="a1cL" x="354" y="52">Personal Claude</text>
+        <text class="a1cS" x="354" y="67">reads, proposes</text>
+        <text class="a1cL" x="634" y="52">Personal ChatGPT</text>
+        <text class="a1cS" x="634" y="67">reads, proposes</text>
+
+        <text class="a1cW" x="440" y="157" text-anchor="middle">plain markdown + git history</text>
+        <text class="a1cW" x="440" y="176" text-anchor="middle">on your own CPU (Pi 5)</text>
+
+        <text class="a1cL" x="44" y="160">Obsidian Sync</text>
+        <text class="a1cS" x="44" y="175">a pipe: unplug it</text>
+        <text class="a1cL" x="664" y="160">Obsidian app</text>
+        <text class="a1cS" x="664" y="175">a viewer: swap it</text>
+
+        <rect x="72" y="262" width="150" height="24" rx="4" fill="#FFFFFF"/>
+        <rect x="352" y="262" width="150" height="24" rx="4" fill="#FFFFFF"/>
+        <rect x="632" y="262" width="150" height="24" rx="4" fill="#FFFFFF"/>
+        <text class="a1cL" x="80" y="279">Notion export</text>
+        <text class="a1cL" x="360" y="279">Google shared drive</text>
+        <text class="a1cL" x="640" y="279">3 laptops</text>
+
+        <text class="a1cA" x="60" y="322">SOURCES · copied in, never written back</text>
+        <text class="a1cB" x="850" y="322" text-anchor="end">unplug any box: no note is lost</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one product in the middle; everything around it is a worker, a pipe, a viewer or a source</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Four roles, and why none of them is "home"<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Give every tool exactly one role. A <strong>pipe</strong> carries files between devices (Obsidian Sync, Syncthing, git). A <strong>viewer</strong> shows and edits them (the Obsidian app, any text editor). A <strong>worker</strong> reads them and proposes changes (Claude, ChatGPT, a coding agent, a small agent on the Pi). A <strong>source</strong> is where material comes from and is copied in read-only (Notion, the shared drive, old laptops).</p>
+        <p>The one role no tool is allowed to hold is <strong>home</strong>. Home is the folder of plain files on a machine you own. That is the whole trick, and it is why the Pi is in the title: it is the one device that never sleeps, so it keeps the always-on copy and the nightly history. It is a copy and a worker, never the only holder: if the Pi dies, every laptop and the phone still have every file.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why this is not a local-AI project<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Popular Pi builds put a small language model on the board and call it a private AI. A small model on a Pi 5 is slow for long work: community benchmarks for a 2-billion-parameter model disagree, roughly 3 to 10 tokens per second, so measure your own before you rely on it. The video runbook this case started from says so itself: its agent writes with a cloud model, and the local model only answers short lookups.</p>
+        <p>So the case turned the idea around. The value is not where the model runs. It is where the memory lives. Use the best model you have access to on any given day, company or personal, Claude or ChatGPT, and let all of them read the same files. A local model is an optional extra in builder session 8, for offline questions, and nothing depends on it.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What "offline with me" means, precisely<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Offline does not mean no cloud ever. It means the master copy and its history sit on your hardware, so no outage, price change or account closure can take them. The case sets three data classes: <strong>private</strong> (health, family, money: never leaves the Pi, handled only by a local model), <strong>personal</strong> (your thinking and learning: readable by the AI tools you choose), and <strong>public</strong> (only what you mark for publishing). Work material enters only as your own thinking, rewritten in general terms, never as originals. Leader session 2 turns this into a written data boundary.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The candidate that won by being boring.</strong> The case scored ten ways to build a second brain on one rubric, with exit and portability worth 25 of 100 points. Plain markdown plus git, with an agent compiling notes, came top at 87; Notion as the home scored 60. The case labels these as estimates before any test, and its reading was "the answer is a stack, not a winner". Leader session 2 opens that table. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Draw your memory map</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">No Pi, no account, no code. A blank page and your own tools. The aim is to see your setup in the terms of Part 3: which tool is secretly acting as home, and what leaving each one would really cost. Builder session 7 turns this map into a computed score.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A blank memory map table with five columns: tool, what it holds about you, the format you would get back, minutes to leave, and its role tomorrow. One example row is filled in: Notion, holding a course library and plans, exports as markdown and CSV, about 60 minutes to leave, role tomorrow is source. Three empty rows follow. A tally line at the bottom asks for the number of tools, which tool acts as home today, and how many you could not leave in a day.">
+        <defs>
+          <filter id="a1dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="41" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a1dH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a1dL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a1dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a1dB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <g filter="url(#a1dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="30" width="820" height="40" rx="6" transform="rotate(-0.2 440 50)" fill="#FDF0F8"/>
+          <rect x="30" y="76" width="820" height="40" rx="6" transform="rotate(0.2 440 96)" fill="#F1F8E6"/>
+          <rect x="30" y="122" width="820" height="34" rx="6" transform="rotate(-0.2 440 139)" fill="#FFFFFF"/>
+          <rect x="30" y="162" width="820" height="34" rx="6" transform="rotate(0.2 440 179)" fill="#FFFFFF"/>
+          <rect x="30" y="202" width="820" height="34" rx="6" transform="rotate(-0.1 440 219)" fill="#FFFFFF"/>
+          <path d="M180 34 L180 232"/>
+          <path d="M400 34 L400 232"/>
+          <path d="M560 34 L560 232"/>
+          <path d="M690 34 L690 232"/>
+        </g>
+
+        <text class="a1dH" x="42" y="55">tool</text>
+        <text class="a1dH" x="192" y="55">what it holds about you</text>
+        <text class="a1dH" x="412" y="55">format you get back</text>
+        <text class="a1dH" x="572" y="55">minutes to leave</text>
+        <text class="a1dH" x="702" y="55">role tomorrow</text>
+
+        <text class="a1dL" x="42" y="101">Notion</text>
+        <text class="a1dS" x="192" y="101">course library, plans</text>
+        <text class="a1dS" x="412" y="101">Markdown and CSV</text>
+        <text class="a1dS" x="572" y="101">about 60</text>
+        <text class="a1dB" x="702" y="101">source</text>
+
+        <text class="a1dB" x="42" y="258">tally: tools ___ · home today ___ · tools you could not leave in a day ___</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the row that matters most is the one where "role tomorrow" disagrees with how you use it today</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>List every tool that holds something you know.</strong> AI accounts (count company and personal separately), note apps, drives, each laptop, old disks. If you opened it in the last month and it holds your thinking, it is a row.</p>
+      </div>
+      <div class="step">
+        <p><strong>Fill "what it holds about you" in five words or fewer.</strong> Not the feature list: the slice of you. "Strategy threads from Q3" is a slice; "chat" is not.</p>
+        <div class="prompt-box good"><span class="label">★ One row, fully labelled (constructed)</span>Notion | course library, plans | Markdown and CSV | about 60 | source
+Personal ChatGPT | two years of research chats | JSON export | about 90 | worker</div>
+      </div>
+      <div class="step">
+        <p><strong>Write the format you would actually get back.</strong> Check the tool's export menu now, during the session, rather than from memory. Menus change; write what you see.</p>
+      </div>
+      <div class="step">
+        <p><strong>Estimate minutes to leave, honestly.</strong> Include re-explaining yourself to the next tool and rebuilding the views you use daily. A rough number is fine; a missing number is the finding.</p>
+      </div>
+      <div class="step">
+        <p><strong>Give every tool one role for tomorrow: pipe, viewer, worker or source.</strong> Then write the tally line and one sentence: "Today, ___ acts as my home, and leaving it would cost ___." Bring it to session 2.</p>
+        <div class="prompt-box good"><span class="label">★ Ask any AI to check your map</span>Here is my memory map as a table. For each row, tell me:
+1. which of the three lock-ins (format, access, habit) applies,
+2. whether my "minutes to leave" looks optimistic,
+3. which tool is acting as my home even though I gave it another role.
+Do not suggest new tools. Only critique the map.</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The map that hides the problem</span>Notes -&gt; Notion
+AI -&gt; ChatGPT
+Files -&gt; Drive
+(no slices, no formats, no minutes, no roles)</div>
+
+    <div class="callout tip">
+      <p><strong>Price the exit before you design anything.</strong> A second brain designed from a feature wishlist ends as one more tool to leave. A design that starts from your own exit costs ends with a folder you can carry anywhere, which is what the next five sessions build towards.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 2</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Finish the memory map</strong> for every tool and add the tally line.</li>
+      <li><strong>Run the format test</strong> on the tool you rely on most: export three important pages and read them in a plain text editor. Note what is missing.</li>
+      <li><strong>Run the access test:</strong> write the five "who am I" questions and ask two different AI tools. Write down which questions each could answer.</li>
+      <li><strong>Write one paragraph of itch:</strong> what goes wrong today, in your own words, with one real example. Session 2 turns that paragraph into the first line of a PRD.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and leader session 1 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · In this design, which role may no tool hold?</p>
+      <button class="qopt" type="button">A · Pipe</button>
+      <button class="qopt" type="button">B · Viewer</button>
+      <button class="qopt" type="button">C · Home</button>
+      <button class="qopt" type="button">D · Worker</button>
+      <p class="qwhy">Home is the folder of plain files on a machine you own. Every tool can carry, show, read or feed those files, and every tool can be unplugged, precisely because none of them is home.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">2 · Your notes export cleanly to markdown, but only your company AI account can read them through a connector. Which lock-in is that?</p>
+      <button class="qopt" type="button">A · Format lock-in</button>
+      <button class="qopt" type="button">B · Access lock-in</button>
+      <button class="qopt" type="button">C · Habit lock-in</button>
+      <button class="qopt" type="button">D · No lock-in, because the export is clean</button>
+      <p class="qwhy">The files are portable, but the reading is not: switch accounts or vendors and the next AI starts from zero. The test is asking a second AI the same five questions.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Why is the Raspberry Pi in this build, if the AI writing mostly happens in the cloud?</p>
+      <button class="qopt" type="button">A · To run a large language model fast at home</button>
+      <button class="qopt" type="button">B · Because cloud AI tools cannot read markdown</button>
+      <button class="qopt" type="button">C · To replace every laptop</button>
+      <button class="qopt" type="button">D · It is the always-on machine you own that keeps a copy of the files and their nightly history, so no vendor holds the master</button>
+      <p class="qwhy">The Pi is a copy and a worker that never sleeps. A small model on it is optional; the point is where the memory lives, not where the model runs.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">"Plain markdown files are the product" and the four roles</span><span class="note">The case technical design (TRD v0.2), one-page summary and component list; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Ten candidates scored, markdown + git at 87, Notion as home at 60</span><span class="note">The case PRD v0.2, section 7; labelled by the case itself as pre-test estimates</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The runbook's agent writes with a cloud model; the Pi model answers short lookups</span><span class="note">Tina Huang, "Local AI In 19 Minutes", YouTube, 2026-12-07, and the Lonely Octopus Pi Brain runbook</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">3 to 10 tokens per second for a 2B model on a Pi 5</span><span class="note">Reported: community benchmarks that disagree; measure your own with llama-bench</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Three kinds of lock-in and their tests; the memory-map example rows</span><span class="note">Constructed for teaching from the case's planning notes</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Leader session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>The design line</b><span>Plain files on your own machine are the product. Every tool is replaceable.</span></div>
+      <div class="cheat-item"><b>Four roles</b><span>Pipe, viewer, worker, source. No tool is ever home.</span></div>
+      <div class="cheat-item"><b>Format test</b><span>Open the export in a text editor. Whatever is missing, you would re-type.</span></div>
+      <div class="cheat-item"><b>Access test</b><span>Five "who am I" questions, two different AI tools, same answers?</span></div>
+      <div class="cheat-item"><b>Habit test</b><span>Run one week's routine from a different viewer.</span></div>
+      <div class="cheat-item"><b>Not a local-AI project</b><span>The value is where the memory lives, not where the model runs.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>An itch is not a plan. Session 2 turns the paragraph you wrote tonight into a PRD: goals, non-goals, the decisions you lock, a data boundary between personal and work, requirements that each carry a test, and a pre-mortem written before anything is bought.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Leader session 1 of 6 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="a2-the-prd.html">Next: From itch to PRD →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
