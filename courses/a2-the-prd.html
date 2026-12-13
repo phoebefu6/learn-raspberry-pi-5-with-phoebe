@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Leader session 2 of 6. Turn the lock-in itch into a one-page PRD: goals, non-goals that cut scope, a data boundary between private, personal and public, requirements that each carry an acceptance test, ten options scored honestly, and a pre-mortem written before anything is bought.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="From itch to PRD - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Leader session 2 of 6. Goals, non-goals, a data boundary, testable requirements and a pre-mortem: the one-page PRD for a second brain you own.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/a2-the-prd.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From itch to PRD - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Leader session 2 of 6. Non-goals do more work than goals. Write the one-page PRD before you buy anything.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Leader session 2 · From itch to PRD - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Leader session 2 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Leader track · Session 2 of 6</div>
+    <h1>From itch to <span class="accent">PRD</span></h1>
+    <p class="sub">Last session ended with a paragraph of itch: what goes wrong today, in your own words. Tonight that paragraph becomes a one-page product requirements document. Goals, and the non-goals that do most of the real work. A data boundary that says what may enter and who may read it. Requirements that each carry a test you could run on a Saturday. Ten options scored on one rubric, read honestly. And a pre-mortem, written before a single thing is bought.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Start here</span>
+      <span class="chip audience">Knowledge workers juggling several AI tools</span>
+      <span class="chip audience">No code</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome back</span>
+      <span class="a2" style="flex:4">3-18 · Goals, boundary, scores</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: your one-page PRD</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">An itch is a feeling. A PRD is a promise with edges. The running case, a data leader with seven places holding slices of her memory, wrote PRD v0.1 on day 1 and PRD v0.2 on day 4, and nothing was built before the owner said yes. Between those two versions the scope moved, and the reason it moved is the most useful thing on this page: once the goals, non-goals and tests were on paper, the gaps became visible. The PRD says what and why. Session 3 says how.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A one-page PRD for your own second brain: three goals, five non-goals, a data boundary table, three requirements that each carry an acceptance test, and a four-line pre-mortem. Plus a prompt you can hand to any AI to find the requirements you cannot actually test.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers goals and non-goals</span>
+      <h2>Non-goals do more work than goals</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Goals are easy to write and hard to disagree with. "Any AI can read my memory" offends nobody. Non-goals are where a design gets its shape, because each one deletes a branch of work before anyone is tempted to build it. The funnel below is the narrowing: a wide paragraph of itch, a few goals, then the non-goals that cut, and only then the decisions you lock.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A funnel of four stages narrowing from top to bottom. Stage one, the itch: one paragraph, for example every new chat starts with re-explaining who I am. Stage two, goals: what must become true, one owned copy any agent can read. Stage three, non-goals: five lines that cut scope. Stage four, the narrowest, decisions locked: files are the product. An arrow from the non-goals stage leads to a panel listing what the case cut from scope: no business or client content, no custom database as source of truth, no knowledge that lives only on the Pi, no required Obsidian plugin, no move away from Notion on day one.">
+        <defs>
+          <filter id="a2aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="52" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a2aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a2aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a2aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a2aN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#a2aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="60" y="30" width="480" height="52" rx="6" transform="rotate(-0.4 300 56)" fill="#FFFFFF"/>
+          <path d="M300 86 L300 106" marker-end="url(#a2aAr)"/>
+          <rect x="110" y="110" width="380" height="52" rx="6" transform="rotate(0.4 300 136)" fill="#FDF0F8"/>
+          <path d="M300 166 L300 186" marker-end="url(#a2aAr)"/>
+          <rect x="160" y="190" width="280" height="52" rx="6" transform="rotate(-0.5 300 216)" fill="#FDF0F8"/>
+          <path d="M300 246 L300 266" marker-end="url(#a2aAr)"/>
+          <rect x="210" y="270" width="180" height="52" rx="6" transform="rotate(0.6 300 296)" fill="#CC0085" stroke="#7A0050"/>
+          <path d="M444 216 L574 216" marker-end="url(#a2aAr)"/>
+          <rect x="580" y="140" width="270" height="180" rx="8" transform="rotate(0.4 715 230)" fill="#FFFFFF" stroke-dasharray="7 6"/>
+        </g>
+
+        <text class="a2aA" x="76" y="50">ITCH · one paragraph</text>
+        <text class="a2aL" x="76" y="70">"every new chat starts with me re-explaining who I am"</text>
+        <text class="a2aA" x="126" y="130">GOALS · what must become true</text>
+        <text class="a2aL" x="126" y="150">one owned copy that any agent can read</text>
+        <text class="a2aA" x="176" y="210">NON-GOALS · what the design refuses</text>
+        <text class="a2aL" x="176" y="230">five lines that cut scope</text>
+        <text class="a2aW" x="300" y="292" text-anchor="middle">decisions locked</text>
+        <text class="a2aW" x="300" y="310" text-anchor="middle">files are the product</text>
+
+        <text class="a2aA" x="510" y="206" text-anchor="middle">cut</text>
+
+        <text class="a2aA" x="596" y="164">CUT FROM SCOPE · the case</text>
+        <text class="a2aS" x="596" y="190">no business or client content</text>
+        <text class="a2aS" x="596" y="214">no custom database as source of truth</text>
+        <text class="a2aS" x="596" y="238">no knowledge that lives only on the Pi</text>
+        <text class="a2aS" x="596" y="262">no required Obsidian plugin</text>
+        <text class="a2aS" x="596" y="286">no move away from Notion on day one</text>
+
+        <text class="a2aN" x="30" y="346">each non-goal removes a branch of work before anyone builds it</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the funnel narrows at the non-goals, not at the goals</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>From one paragraph to three goals<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Read your itch paragraph and underline every sentence that describes a loss: time, context, money, sleep. Each loss turned around is a candidate goal. "I re-explain myself every Monday" becomes "any AI I choose can read who I am and what I am working on". Keep three. More than three goals is a wishlist, and a wishlist is how one more tool ends up on the memory map.</p>
+        <p>Write every goal so that someone could later say "yes, that is true now" or "no, not yet". A goal that cannot be checked is a mood. And keep one goal about your own time: the case set its quiet target at under 15 minutes a week and one tap a day to keep the system running. If it asks for more, the design is wrong, not the person.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Five non-goals, and what each one deletes<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The case wrote five non-goals, and every one removes a whole branch of work:</p>
+        <ul>
+          <li><strong>No business or client content.</strong> Deletes the compliance question, the redaction tooling and the fear of a leak in one line.</li>
+          <li><strong>No custom database as the source of truth.</strong> Deletes schema migrations and the day the database format outlives its software. The files stay the truth; any index is derived and disposable.</li>
+          <li><strong>No knowledge that exists only on the Pi.</strong> Deletes the single point of failure. The Pi keeps an always-on copy and the nightly history; every laptop still holds every file.</li>
+          <li><strong>No required Obsidian plugin.</strong> Deletes habit lock-in inside the viewer. If the vault needs a plugin to make sense, the viewer has quietly become home.</li>
+          <li><strong>No migration away from Notion on day one.</strong> Deletes the big-bang move. Notion stays a source with an export path, and the rest happens in batches.</li>
+        </ul>
+        <p>Notice what they have in common: each is a sentence a future you, tired at 11pm, would be tempted to break. Writing it down now is cheaper than arguing with yourself later.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Decisions locked, and why "locked" matters<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A PRD ends its first half with the few decisions that will not be reopened without a new version number. In the case, the one that mattered most was the design line from session 1: plain markdown files are the product, and every tool around them is a pipe, a viewer or a worker. Locking it means every later proposal, from a clever plugin to a vector database, is first asked one question: does it keep the files as the product?</p>
+        <p>Locking is not stubbornness. It is a cost on change. If you want to reopen a locked decision, you write v0.2 and say why, which is exactly what the case did on day 4. For general spec craft beyond this one system, the requirements and specs track goes deeper: <a href="https://phoebefu6.github.io/learn-requirements-specs-with-phoebe/">learn-requirements-specs-with-phoebe ↗</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The non-goal that saved a weekend.</strong> The case owner's first instinct was to move everything out of Notion at once. The non-goal "no migration away from Notion on day one" turned that into one export kept as a read-only source, with folders moved later in small batches, each one with the owner's yes. The move did not disappear; it stopped being the first thing. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the data boundary and requirements with tests</span>
+      <h2>A door with a screen, and requirements you can test</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Before any requirement, decide what may come through the door. A second brain that mixes your health notes, your reading and a client's deck is not a second brain; it is a liability with a search box. The boundary has two parts: a screen that decides what enters, and classes that decide who may read what entered.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left, four kinds of material. Your notes and learning, and your work thinking rewritten in general terms, pass through the screen into the personal class, read by the AI tools you choose. Health, family and money pass into the private class, which never leaves the Pi and is read only by a local model. Work originals such as decks, client and domain data are stopped at the screen and stay in their original system. Right, the vault holds three classes: public, only what you mark for publishing; personal; and private. A note says work folders are judged by name only and their content is never sent to a cloud model at triage.">
+        <defs>
+          <filter id="a2bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="64" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+          <marker id="a2bArR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#991B1B" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a2bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a2bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a2bN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+          .a2bR { font: 700 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+
+        <text class="a2bA" x="30" y="22">WHAT COMES TO THE DOOR</text>
+        <text class="a2bA" x="358" y="22" text-anchor="middle">SCREEN</text>
+        <text class="a2bA" x="446" y="22">THE VAULT · who may read each class</text>
+
+        <g filter="url(#a2bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="36" width="220" height="44" rx="6" transform="rotate(-0.6 140 58)" fill="#FFFFFF"/>
+          <rect x="30" y="106" width="220" height="44" rx="6" transform="rotate(0.5 140 128)" fill="#FFFFFF"/>
+          <rect x="30" y="176" width="220" height="44" rx="6" transform="rotate(-0.4 140 198)" fill="#FFFFFF"/>
+          <rect x="30" y="246" width="220" height="44" rx="6" transform="rotate(0.5 140 268)" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="338" y="36" width="40" height="254" rx="6" transform="rotate(0.4 358 163)" fill="#CC0085" stroke="#7A0050"/>
+          <path d="M254 58 L334 58" marker-end="url(#a2bAr)"/>
+          <path d="M254 128 L334 128" marker-end="url(#a2bAr)"/>
+          <path d="M254 198 L334 198" marker-end="url(#a2bAr)"/>
+          <path d="M382 58 L452 124" marker-end="url(#a2bAr)"/>
+          <path d="M382 128 L452 144" marker-end="url(#a2bAr)"/>
+          <path d="M382 198 L452 208" marker-end="url(#a2bAr)"/>
+          <path d="M254 268 L332 268" stroke="#991B1B"/>
+          <path d="M332 276 Q300 304 260 304" stroke="#991B1B" marker-end="url(#a2bArR)"/>
+          <rect x="440" y="28" width="420" height="220" rx="8" transform="rotate(-0.3 650 138)" fill="#FFFFFF"/>
+          <rect x="456" y="36" width="388" height="44" rx="6" transform="rotate(0.4 650 58)" fill="#FFFFFF"/>
+          <rect x="456" y="108" width="388" height="58" rx="6" transform="rotate(-0.4 650 137)" fill="#FDF0F8"/>
+          <rect x="456" y="180" width="388" height="58" rx="6" transform="rotate(0.4 650 209)" fill="#F1F8E6"/>
+          <path d="M810 106 L810 86" marker-end="url(#a2bAr)"/>
+        </g>
+
+        <text class="a2bL" x="44" y="55">your notes and learning</text>
+        <text class="a2bS" x="44" y="71">personal</text>
+        <text class="a2bL" x="44" y="125">work thinking, rewritten</text>
+        <text class="a2bS" x="44" y="141">in general terms, by you</text>
+        <text class="a2bL" x="44" y="195">health, family, money</text>
+        <text class="a2bS" x="44" y="211">private</text>
+        <text class="a2bL" x="44" y="265">work originals</text>
+        <text class="a2bS" x="44" y="281">decks, client and domain data</text>
+        <text class="a2bR" x="30" y="308">stays in its original system</text>
+
+        <text class="a2bA" x="470" y="54">PUBLIC</text>
+        <text class="a2bS" x="470" y="70">only what you mark for publishing</text>
+        <text class="a2bS" x="800" y="100" text-anchor="end">you mark it</text>
+        <text class="a2bA" x="470" y="126">PERSONAL</text>
+        <text class="a2bL" x="470" y="142">your thinking, learning, work thinking</text>
+        <text class="a2bS" x="470" y="157">read by the AI tools you choose</text>
+        <text class="a2bA" x="470" y="198">PRIVATE</text>
+        <text class="a2bL" x="470" y="214">health, family, money</text>
+        <text class="a2bS" x="470" y="229">never leaves the Pi; only a local model reads it</text>
+
+        <text class="a2bN" x="446" y="272">work folders are judged by name only;</text>
+        <text class="a2bN" x="446" y="288">their content never goes to a cloud model at triage</text>
+
+        <text class="a2bN" x="30" y="332">the screen decides what enters; the class decides who may read it</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - work originals never pass the screen; only your own thinking, rewritten, does</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Three classes plus "out of scope"<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The case boundary, in the owner's words paraphrased: all personal material plus the thinking, planning, strategy and learning part of work; never business secrets or domain-specific data. Inside the vault, three classes set who may read:</p>
+        <ul>
+          <li><strong>Private</strong> (health, family, money): never leaves the Pi, handled only by a local model.</li>
+          <li><strong>Personal</strong> (your thinking and learning): readable by the AI tools you choose.</li>
+          <li><strong>Public</strong>: only what you mark for publishing.</li>
+        </ul>
+        <p>And one category that never enters at all: <strong>out of scope</strong>. Work originals stay in their original system. Work enters only as your own thinking, rewritten in general terms, never as a copied deck or a client's numbers. The private class was not in the first draft; it arrived when the case design was reviewed, which is a good sign that the boundary is worth writing early and revisiting once.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>A requirement is a row with a test<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Every requirement in the case PRD is a row: an ID, the requirement, an acceptance test, a priority from P0 (without it, nothing ships) to P2 (nice later), and the build phase it lands in. The acceptance test is the part people skip, and it is the only part that matters. Two from the case:</p>
+        <ul>
+          <li><strong>C3, the exit test.</strong> A clean clone of the vault on a second laptop, read by a different agent, shown in a different viewer, and nothing is missing.</li>
+          <li><strong>J4, the pipe-swap test.</strong> Switch off Obsidian Sync, carry the vault with Syncthing or plain git, and all devices are back in step within one hour, with no note lost.</li>
+        </ul>
+        <p>Both are requirements, not results. Neither has been run yet; builder session 4 builds the pipe swap and builder session 7 measures it. That is the honest state of a PRD: a list of tests waiting for a Saturday.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>A budget is a requirement too<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The case set a ceiling of USD 200 a month, with an expected spend of 25 to 160. Obsidian Sync was estimated at 4 to 10 a month (check the price at purchase), and the cloud model cost was capped by assumption at USD 30. Every one of those is an estimate, labelled as one. Writing them as requirements turns "what if the price doubles?" into a check you can run, rather than a worry you carry.</p>
+        <p>Your numbers will differ. The habit to copy is the shape: a ceiling, an expected range, and one line per paid tool saying what happens to your notes if that line disappears.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Judged by name, not by content.</strong> When the case scanned its first laptop, about 25,000 document files sat in 140 folders. Work folders were sorted by their names alone; their content was never sent to a cloud model during triage. 26 folders needed the owner's own call. The boundary was written before the scan, so the scan had a rule to follow instead of a judgement to improvise. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers scoring options and the pre-mortem</span>
+      <h2>Score the options, then imagine the failure</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">With goals, boundary and tests on paper, you can finally compare options without being seduced by a demo. The case scored ten ways to build a second brain on one 100-point rubric. Then it did the harder thing: it wrote down, in advance, how the project would fail.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bars of ten candidates scored out of 100, labelled as pre-test estimates. Markdown plus git LLM wiki 87, highlighted as the spine. Basic Memory 83. Obsidian plus AI plugins 74. Khoj 69. Onyx 67. AnythingLLM 66. Mem0 or OpenMemory 62. Anytype 61. Notion as home 60. NotebookLM 45.">
+        <defs>
+          <filter id="a2cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="77" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a2cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a2cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a2cV { font: 800 16px Inter, sans-serif; fill: #7A0050; }
+          .a2cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a2cB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <text class="a2cA" x="30" y="22">TEN CANDIDATES, ONE 100-POINT RUBRIC</text>
+
+        <g filter="url(#a2cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="260" y="40" width="487" height="16" rx="3" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="260" y="66" width="465" height="16" rx="3" fill="#FDF0F8"/>
+          <rect x="260" y="92" width="414" height="16" rx="3" fill="#FDF0F8"/>
+          <rect x="260" y="118" width="386" height="16" rx="3" fill="#FDF0F8"/>
+          <rect x="260" y="144" width="375" height="16" rx="3" fill="#FDF0F8"/>
+          <rect x="260" y="170" width="370" height="16" rx="3" fill="#FDF0F8"/>
+          <rect x="260" y="196" width="347" height="16" rx="3" fill="#FDF0F8"/>
+          <rect x="260" y="222" width="342" height="16" rx="3" fill="#FDF0F8"/>
+          <rect x="260" y="248" width="336" height="16" rx="3" fill="#FDF0F8"/>
+          <rect x="260" y="274" width="252" height="16" rx="3" fill="#FDF0F8"/>
+          <path d="M260 302 L820 302"/>
+          <path d="M260 302 L260 308"/>
+          <path d="M540 302 L540 308"/>
+          <path d="M820 302 L820 308"/>
+        </g>
+
+        <text class="a2cL" x="248" y="52" text-anchor="end">markdown + git LLM wiki</text>
+        <text class="a2cL" x="248" y="78" text-anchor="end">Basic Memory</text>
+        <text class="a2cL" x="248" y="104" text-anchor="end">Obsidian + AI plugins</text>
+        <text class="a2cL" x="248" y="130" text-anchor="end">Khoj</text>
+        <text class="a2cL" x="248" y="156" text-anchor="end">Onyx</text>
+        <text class="a2cL" x="248" y="182" text-anchor="end">AnythingLLM</text>
+        <text class="a2cL" x="248" y="208" text-anchor="end">Mem0 / OpenMemory</text>
+        <text class="a2cL" x="248" y="234" text-anchor="end">Anytype</text>
+        <text class="a2cL" x="248" y="260" text-anchor="end">Notion as home</text>
+        <text class="a2cL" x="248" y="286" text-anchor="end">NotebookLM</text>
+
+        <text class="a2cV" x="755" y="54">87</text>
+        <text class="a2cB" x="783" y="53">the spine</text>
+        <text class="a2cL" x="733" y="78">83</text>
+        <text class="a2cL" x="682" y="104">74</text>
+        <text class="a2cL" x="654" y="130">69</text>
+        <text class="a2cL" x="643" y="156">67</text>
+        <text class="a2cL" x="638" y="182">66</text>
+        <text class="a2cL" x="615" y="208">62</text>
+        <text class="a2cL" x="610" y="234">61</text>
+        <text class="a2cL" x="604" y="260">60</text>
+        <text class="a2cL" x="520" y="286">45</text>
+
+        <text class="a2cS" x="260" y="320" text-anchor="middle">0</text>
+        <text class="a2cS" x="540" y="320" text-anchor="middle">50</text>
+        <text class="a2cS" x="820" y="320" text-anchor="middle">100</text>
+        <text class="a2cA" x="540" y="340" text-anchor="middle">score out of 100 · pre-test estimates, not results</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the top bar is a hypothesis to test, not a winner; the case's reading was "the answer is a stack"</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The rubric, and how to read a pre-test score<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The case rubric weights what the itch is about: exit and portability 25, any-agent access 20, governance 20, retrieval 15, fit with the existing setup 10, cost and effort 10. Half the points go to leaving and to reading by any agent, because those are the two lock-ins the itch named.</p>
+        <p>Every score on the chart is an estimate made before any test, and the case labels them that way. Read them as a ranked list of hypotheses. A four-point gap between 87 and 83 is inside the error of one person scoring from documentation; a 42-point gap between 87 and 45 probably is not. The case's own reading was "the answer is a stack, not a winner": plain markdown plus git as the spine, with other tools as pipes, viewers and workers around it.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>v0.1 to v0.2: the Pi moves in<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>PRD v0.1, written on day 1, did not have the Raspberry Pi in it as a core part. By day 4, v0.2 merged the Pi in as the home node and restated the scope around it: the always-on machine that keeps a copy of the plain files and their nightly git history. Not a new goal; a new answer to an old one. A PRD with a version number lets the scope change in public, with a reason written down, instead of drifting in private.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The pre-mortem: four ways it fails, four guards<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A pre-mortem imagines the project six months on, failed, and asks why. The case wrote four lines. Each one is paired here with the guard the case design puts against it:</p>
+        <ul>
+          <li><strong>"Nine products were started in one week and none finished."</strong> Guard: a build order with stage gates, where each stage ends with something that works alone (leader session 5).</li>
+          <li><strong>"The Pi became a hobby."</strong> Guard: a short Pi spike before the build, and every builder step has a laptop-only path, so the brain never waits for the board.</li>
+          <li><strong>"Obsidian Sync became the thing you could not leave."</strong> Guard: requirement J4, the one-hour pipe-swap test.</li>
+          <li><strong>"It became a landfill."</strong> Guard: weekly structure and merge jobs that only propose, and your own yes per batch on anything that comes in.</li>
+        </ul>
+        <p>A pre-mortem line without a guard is a worry. A line with a guard is a design input.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Notion scored 60 as a home, and stayed.</strong> Notion as the home came ninth of ten in the case scoring, yet the PRD kept it. It simply changed role: from home to source, with a Markdown and CSV export path, and the non-goal "no migration away from Notion on day one" protected it from a hasty move. A low score as home is not a verdict on the tool. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Write your one-page PRD</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">No code, no Pi, no purchase. Your memory map from session 1 and a blank page. The whole PRD fits on one page; if it needs two, the non-goals have not cut enough yet.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A one-page PRD template, read top to bottom. Block 1, itch: one paragraph with one real example, labelled why. Block 2, three goals, and beside it block 3, five non-goals, highlighted as the block that does the most work, labelled scope. Block 4, data boundary: private, personal, public and out of scope, with what goes in and who may read, labelled who sees what. Block 5, three requirements with ID, requirement, acceptance test, priority P0 to P2 and phase, labelled how you will know. Block 6, a four-line pre-mortem, each line paired with a guard, labelled how it fails. A side note says one page only; needing two pages means scope is not cut yet.">
+        <defs>
+          <filter id="a2dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="85" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a2dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a2dW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a2dA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a2dB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a2dN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#a2dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="180" y="20" width="520" height="332" rx="8" transform="rotate(-0.3 440 186)" fill="#FFFFFF"/>
+          <rect x="196" y="36" width="488" height="40" rx="5" transform="rotate(0.3 440 56)" fill="#FFFFFF"/>
+          <rect x="196" y="88" width="236" height="72" rx="5" transform="rotate(-0.4 314 124)" fill="#FDF0F8"/>
+          <rect x="448" y="88" width="236" height="72" rx="5" transform="rotate(0.4 566 124)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="196" y="172" width="488" height="60" rx="5" transform="rotate(-0.2 440 202)" fill="#F1F8E6"/>
+          <rect x="196" y="244" width="488" height="48" rx="5" transform="rotate(0.3 440 268)" fill="#FFFFFF"/>
+          <rect x="196" y="304" width="488" height="40" rx="5" transform="rotate(-0.3 440 324)" fill="#FDF0F8"/>
+        </g>
+
+        <text class="a2dN" x="168" y="60" text-anchor="end">why</text>
+        <text class="a2dN" x="168" y="128" text-anchor="end">scope</text>
+        <text class="a2dN" x="168" y="206" text-anchor="end">who sees what</text>
+        <text class="a2dN" x="168" y="272" text-anchor="end">how you will know</text>
+        <text class="a2dN" x="168" y="328" text-anchor="end">how it fails</text>
+
+        <text class="a2dA" x="210" y="54">1 · ITCH</text>
+        <text class="a2dS" x="210" y="69">one paragraph, one real example, from session 1</text>
+
+        <text class="a2dA" x="210" y="108">2 · GOALS (3)</text>
+        <text class="a2dS" x="210" y="126">what must become true</text>
+        <text class="a2dS" x="210" y="142">each one checkable later</text>
+
+        <text class="a2dW" x="462" y="108">3 · NON-GOALS (5)</text>
+        <text class="a2dW" x="462" y="126">what the design refuses</text>
+        <text class="a2dW" x="462" y="144">the block doing most work</text>
+
+        <text class="a2dA" x="210" y="190">4 · DATA BOUNDARY</text>
+        <text class="a2dS" x="210" y="208">private · personal · public · out of scope</text>
+        <text class="a2dS" x="210" y="223">for each: what goes in, and who may read it</text>
+
+        <text class="a2dA" x="210" y="262">5 · REQUIREMENTS (3)</text>
+        <text class="a2dS" x="210" y="280">ID · requirement · acceptance test · P0 to P2 · phase</text>
+
+        <text class="a2dA" x="210" y="320">6 · PRE-MORTEM (4 lines)</text>
+        <text class="a2dS" x="210" y="335">"it failed because ___", each line paired with a guard</text>
+
+        <text class="a2dB" x="716" y="180">one page only</text>
+        <text class="a2dS" x="716" y="198">needs two pages?</text>
+        <text class="a2dS" x="716" y="214">scope is not cut yet</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - six blocks, one page; the highlighted block is the one that keeps it to one page</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Paste your itch paragraph at the top.</strong> One paragraph, one real example. If it is longer than six lines, cut it; the PRD is not the place for the whole story.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write three goals, each checkable later.</strong> Use the memory map: every tool where "role tomorrow" disagreed with how you use it today is a goal waiting to be written. Keep one goal about your own time.</p>
+        <div class="prompt-box good"><span class="label">★ Three goals, fully written (constructed)</span>G1 Any AI I choose can answer my five "who am I" questions from one folder I own.
+G2 I can leave any single paid tool in under a day without losing a note.
+G3 Keeping it running costs me under 15 minutes a week and one tap a day.</div>
+      </div>
+      <div class="step">
+        <p><strong>Write five non-goals.</strong> For each, finish the sentence "this deletes ___". If you cannot name what a non-goal deletes, it is not cutting anything; replace it.</p>
+      </div>
+      <div class="step">
+        <p><strong>Fill the data boundary table.</strong> Four rows: private, personal, public, out of scope. Two columns: what goes in, who may read it. Be specific about work: what part of your work is your own thinking, and what stays where it is.</p>
+        <div class="prompt-box good"><span class="label">★ Boundary table, one row each (constructed)</span>class        | what goes in                          | who may read
+private      | health, family, money                 | only a local model, never leaves the home machine
+personal     | my notes, learning, work thinking     | the AI tools I choose
+public       | only what I mark for publishing       | anyone
+out of scope | work originals, client and domain data | nobody here: stays in its own system</div>
+      </div>
+      <div class="step">
+        <p><strong>Write three requirements, each with an acceptance test, a priority and a phase.</strong> Then a four-line pre-mortem, each line with a guard. Finally, hand the whole page to any AI with the prompt below and fix what it flags.</p>
+        <div class="prompt-box good"><span class="label">★ Ask any AI to find the untestable requirements</span>Here is my one-page PRD for a personal second brain.
+For each requirement:
+1. Say whether its acceptance test could be run by someone else on a Saturday, with a clear pass or fail.
+2. If not, rewrite only the test so it can, keeping my wording of the requirement.
+3. Flag any requirement that contradicts a non-goal or crosses my data boundary.
+Then check the pre-mortem: name any line with no guard.
+Do not suggest tools. Do not add requirements. Only critique what is here.</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ Requirements nobody can test</span>R1 The system should be easy to use.
+R2 My notes should be safe.
+R3 Sync should be fast and reliable.
+(no test, no priority, no phase, nothing anyone could fail)</div>
+
+    <div class="callout tip">
+      <p><strong>Write the test before the requirement feels finished.</strong> "Notes should be safe" becomes testable the moment you write how you would know: a clean clone on a second laptop, a different agent, a different viewer, and nothing missing. If you cannot write the test, you have not decided what you want yet. For spec craft in general, see <a href="https://phoebefu6.github.io/learn-requirements-specs-with-phoebe/">learn-requirements-specs-with-phoebe ↗</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 3</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Finish the one-page PRD</strong> and run the critique prompt on it. Fix every requirement it flags as untestable.</li>
+      <li><strong>Test one non-goal against a temptation:</strong> pick a tool or plugin you have been eyeing and check it against your five non-goals. Write one line on what you decided and why.</li>
+      <li><strong>Score three options</strong> on the case rubric (exit 25, any-agent access 20, governance 20, retrieval 15, fit 10, cost and effort 10). Label every score "estimate, before testing". Your numbers will differ from the case.</li>
+      <li><strong>Read your pre-mortem aloud</strong> to one person who knows your habits. Ask which line they think is most likely. Add the guard for that one first.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and leader session 2 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Why do non-goals often do more work than goals in a PRD?</p>
+      <button class="qopt" type="button">A · They make the document longer, which reads as more thorough</button>
+      <button class="qopt" type="button">B · Each one names something the design will refuse, which deletes a branch of work before anyone builds it</button>
+      <button class="qopt" type="button">C · They list the features you will add in version 2</button>
+      <button class="qopt" type="button">D · Reviewers only read the non-goals section</button>
+      <p class="qwhy">"No custom database as the source of truth" removes migrations, schema work and a future format trap in one line. Goals are easy to agree with; non-goals are where the shape comes from.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · Which of these requirements is testable as written?</p>
+      <button class="qopt" type="button">A · The system should be easy to use</button>
+      <button class="qopt" type="button">B · My notes should be safe</button>
+      <button class="qopt" type="button">C · Sync should be fast and reliable</button>
+      <button class="qopt" type="button">D · With Obsidian Sync switched off, all devices are back in step within one hour via Syncthing or git, with no note lost</button>
+      <p class="qwhy">Only D says what to do and what counts as a pass. It is the case's pipe-swap requirement, J4: written as a test, not yet run.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · In the case, markdown plus git scored 87 and Basic Memory 83, both before any test. What is the honest reading?</p>
+      <button class="qopt" type="button">A · Both are hypotheses from one person's estimate; the gap is small, the spine still has to pass its tests, and the answer is a stack rather than a winner</button>
+      <button class="qopt" type="button">B · Markdown plus git is proven 4 points better</button>
+      <button class="qopt" type="button">C · Anything under 87 should be dropped</button>
+      <button class="qopt" type="button">D · The scores show what other people measured</button>
+      <p class="qwhy">The case labels every score as a pre-test estimate. Read the ranking as an order to test in, and read small gaps as ties.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Goals, five non-goals, decisions locked, data boundary and pre-mortem lines</span><span class="note">The case PRD v0.1 and v0.2, sections 2, 4, 5, 6 and 11; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The 100-point rubric and ten candidates, markdown + git at 87 to NotebookLM at 45</span><span class="note">The case PRD v0.2, section 7; labelled by the case itself as pre-test estimates</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">v0.1 on day 1, v0.2 on day 4 with the Pi merged in as the home node</span><span class="note">The case PRD v0.1 and v0.2; no build before the owner's yes</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Requirements C3 (exit test) and J4 (pipe-swap test); budget ceiling and estimates</span><span class="note">The case PRD; requirements and estimates, not results: neither test has been run</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Guards paired with each pre-mortem line</span><span class="note">Paired for teaching from the case TRD and build order</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The one-page PRD template, example goals, boundary rows and untestable requirements</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Leader session 2 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Three goals, checkable</b><span>Each one a sentence someone could later call true or not yet. One goal about your own time.</span></div>
+      <div class="cheat-item"><b>Five non-goals</b><span>Each finishes "this deletes ___". If it deletes nothing, replace it.</span></div>
+      <div class="cheat-item"><b>The boundary</b><span>Private, personal, public, out of scope. Work enters only as your own thinking, rewritten.</span></div>
+      <div class="cheat-item"><b>A requirement is a row</b><span>ID, requirement, acceptance test, P0 to P2, phase. No test, no requirement.</span></div>
+      <div class="cheat-item"><b>Pre-test scores</b><span>Hypotheses in ranked order. Small gaps are ties. The answer is a stack.</span></div>
+      <div class="cheat-item"><b>Pre-mortem</b><span>Four ways it fails, each with a guard. A line without a guard is only a worry.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The PRD says what and why. Session 3 writes how: the tech spec. Principles that each carry a test, the zones of the architecture, the data contracts every agent must respect, and the harness that keeps an agent from editing your own sentences.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Leader session 2 of 6 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a1-the-lock-in-itch.html">← Prev: The lock-in itch</a> &nbsp;·&nbsp; <a href="a3-the-tech-spec.html">Next: The tech spec →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

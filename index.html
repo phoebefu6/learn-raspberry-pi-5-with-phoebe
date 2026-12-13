@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Fourteen sessions on owning your memory: a tool-agnostic second brain whose master copy is plain files on a Raspberry Pi 5 at home. Six leader sessions go from an idea to a PRD, a tech spec, a design review with the best open-source skills, a build plan and skills that improve themselves. Eight builder sessions build it. Free, by Phoebe Fu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Raspberry Pi 5: Own Your Memory">
+<meta property="og:description" content="Plain files on a CPU you own are the product. Every AI tool and note app is a pipe, a viewer or a worker you can unplug the same afternoon.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Raspberry Pi 5: Own Your Memory">
+<meta name="twitter:description" content="A tool-agnostic second brain on a Raspberry Pi 5, from idea to PRD to build.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Raspberry Pi 5: Own Your Memory - Learn with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.16); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: linear-gradient(180deg, #fff, var(--indigo-50)); padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+</style>
+<style>/* contrast */ .cnum, .course-card .cnum, .paths a, .pagefoot a, .pstep, .path .pstep { color: var(--indigo-deep); }</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn with Phoebe · Productivity</div>
+    <h1>Raspberry Pi 5: <span class="accent">Own Your Memory</span></h1>
+    <p class="sub">A company Claude, a personal Claude, a personal ChatGPT, a paid Obsidian plan, a paid Notion workspace, a shared drive and three laptops: each knows a slice of you, and none knows all of it. This is not a local-AI project. A Raspberry Pi 5 at home keeps the one copy of your memory that you own, as plain files with a nightly history, and every tool plugs into it and can be unplugged the same afternoon. Six leader sessions follow one real build, anonymised, from an itch to a PRD, a tech spec, a design review with the best open-source skills, a build plan and skills that keep improving. Eight builder sessions build it, with a laptop-only path until your Pi arrives, and end on a bench that measures your own lock-in.</p>
+    <div class="stats-row">
+      <div class="stat"><b data-count="14">14</b><span>sessions, two tracks</span></div>
+      <div class="stat"><b data-count="7">7</b><span>tools, one memory</span></div>
+      <div class="stat"><b data-count="1">1</b><span>folder of plain files you own</span></div>
+      <div class="stat"><b data-count="15">15</b><span>minutes a week to keep it running (target)</span></div>
+      <div class="stat"><b data-count="45">45</b><span>min per session</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>Leader track 🧭 <span style="font-size:.85rem;font-weight:600;color:var(--muted)">· six sessions, no code</span></h2>
+      <p class="plede">For anyone who decides what gets built: how an idea becomes a PRD, a PRD becomes a tech spec, the best existing skills improve the design, a plan makes it real, and the skills keep getting better after launch.</p>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="courses/a1-the-lock-in-itch.html" style="--diff:#34D399">
+        <span class="cicon">🔐</span>
+        <span class="cnum">Leader session 1 · start here</span>
+        <h3>The lock-in itch</h3>
+        <p>Seven tools, seven slices of you, and none of them holds all of it. Three kinds of lock-in, three afternoon tests, and the design line: the files are the product.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span></span>
+      </a>
+      <a class="course-card" href="courses/a2-the-prd.html" style="--diff:#34D399">
+        <span class="cicon">📝</span>
+        <span class="cnum">Leader session 2</span>
+        <h3>From itch to PRD</h3>
+        <p>Goals, the non-goals that do the real work, a data boundary between personal and work, requirements that each carry a test, ten options scored, and a pre-mortem.</p>
+      </a>
+      <a class="course-card" href="courses/a3-the-tech-spec.html" style="--diff:#FBBF24">
+        <span class="cicon">🧩</span>
+        <span class="cnum">Leader session 3</span>
+        <h3>The tech spec</h3>
+        <p>What the PRD says, the TRD makes buildable: principles with tests, three zones, roles that may and may not write, data contracts, and the harness around the model.</p>
+      </a>
+      <a class="course-card" href="courses/a4-improve-it-with-skills.html" style="--diff:#FBBF24">
+        <span class="cicon">🛠️</span>
+        <span class="cnum">Leader session 4</span>
+        <h3>Improve the design with top skills</h3>
+        <p>Adopt, borrow, build or skip the best open-source second-brain skills; a skills bill of materials; and a four-lens review that changed the design.</p>
+      </a>
+      <a class="course-card" href="courses/a5-make-it-happen.html" style="--diff:#FB923C">
+        <span class="cicon">🚀</span>
+        <span class="cnum">Leader session 5</span>
+        <h3>Make it happen</h3>
+        <p>The nano-version in one evening, two spikes on the riskiest unknowns, stage gates that each end in something working, and time-boxed proofs.</p>
+      </a>
+      <a class="course-card" href="courses/a6-improve-the-skills.html" style="--diff:#F87171">
+        <span class="cicon">🔁</span>
+        <span class="cnum">Leader session 6</span>
+        <h3>Skills that improve themselves</h3>
+        <p>Read fifty notes before trusting a metric, keep rate as the main number, autonomy earned per job, and one upgrade a month that must beat the last.</p>
+        <span class="meta"><span class="pill amber">the leader capstone</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>Builder track 🔧 <span style="font-size:.85rem;font-weight:600;color:var(--muted)">· eight sessions, hands-on</span></h2>
+      <p class="plede">For whoever builds it: the Pi, the vault, the scan, sync and the git exit, the hand-off to any AI, ingestion through a screen, the lock-in bench, and a rhythm that runs at under fifteen minutes a week.</p>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="courses/b1-pi-5-headless-setup.html" style="--diff:#34D399">
+        <span class="cicon">🍓</span>
+        <span class="cnum">Builder session 1 · start here</span>
+        <h3>A Pi 5 with no screen</h3>
+        <p>What to buy and why, a headless install from the laptop, five checks over SSH, and a private network with no port open to the internet.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span></span>
+      </a>
+      <a class="course-card" href="courses/b2-the-plain-markdown-vault.html" style="--diff:#34D399">
+        <span class="cicon">🗂️</span>
+        <span class="cnum">Builder session 2</span>
+        <h3>The plain-markdown vault</h3>
+        <p>Who writes in which folder, the front matter every note carries, three data classes, and a vault that reads perfectly with every plugin switched off.</p>
+      </a>
+      <a class="course-card" href="courses/b3-scan-and-triage.html" style="--diff:#FBBF24">
+        <span class="cicon">🔎</span>
+        <span class="cnum">Builder session 3</span>
+        <h3>Scan before you touch</h3>
+        <p>A read-only inventory with fingerprints, triage by folder not by file, move never delete, and work folders judged by name only.</p>
+      </a>
+      <a class="course-card" href="courses/b4-sync-and-the-git-exit.html" style="--diff:#FBBF24">
+        <span class="cicon">🔄</span>
+        <span class="cnum">Builder session 4</span>
+        <h3>Sync is a pipe, git is the exit</h3>
+        <p>Headless sync on the Pi, one nightly commit that only the Pi makes, a restore from yesterday, and what happens when you and the agent touch the same note.</p>
+      </a>
+      <a class="course-card" href="courses/b5-the-agent-handoff.html" style="--diff:#FB923C">
+        <span class="cicon">🤝</span>
+        <span class="cnum">Builder session 5</span>
+        <h3>Any agent, five minutes</h3>
+        <p>One entry file and a small context folder that any AI reads first, so moving between company Claude, personal Claude and ChatGPT takes minutes.</p>
+      </a>
+      <a class="course-card" href="courses/b6-ingest-through-a-screen.html" style="--diff:#FB923C">
+        <span class="cicon">🛂</span>
+        <span class="cnum">Builder session 6</span>
+        <h3>Ingest through a screen</h3>
+        <p>Seven sources, one rule: convert, review, screen, batch. A blocklist that lives outside the vault, a planted fake name, and a model that only proposes.</p>
+      </a>
+      <a class="course-card" href="courses/b7-the-lock-in-meter.html" style="--diff:#F87171">
+        <span class="cicon">📏</span>
+        <span class="cnum">Builder session 7</span>
+        <h3>The lock-in meter</h3>
+        <p>A computed bench: portability out of 100, hours to leave every tool, items lost if one disappears, and the bill when one doubles. Four stacks, then yours.</p>
+        <span class="meta"><span class="pill amber">the bench</span></span>
+      </a>
+      <a class="course-card" href="courses/b8-run-it-quietly.html" style="--diff:#F87171">
+        <span class="cicon">🌙</span>
+        <span class="cnum">Builder session 8</span>
+        <h3>Run it quietly</h3>
+        <p>Nightly, weekly and monthly jobs, a morning report written by a script, one tap a day, a ten-minute review, a stop switch, and the optional offline model.</p>
+      </a>
+    </div>
+
+    <div class="diff-legend">
+      <span><i style="background:#34D399"></i>start here</span>
+      <span><i style="background:#FBBF24"></i>foundations</span>
+      <span><i style="background:#FB923C"></i>hands-on</span>
+      <span><i style="background:#F87171"></i>advanced and capstone</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths">
+      <h2>Choose your path 🗺️</h2>
+      <p class="plede">Three doors into the same build. Each starts at a session 1, because "the files are the product" is what makes the rest make sense.</p>
+      <div class="path"><b>💡 I have an idea, not a spec</b>
+        <a class="pstep" href="courses/a1-the-lock-in-itch.html">L1</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a2-the-prd.html">L2</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a3-the-tech-spec.html">L3</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/a5-make-it-happen.html">L5</a>
+        <span style="font-size:.82rem;color:var(--muted)">from an itch to a plan you can hand over</span>
+      </div>
+      <div class="path"><b>🔀 I switch AI tools every day</b>
+        <a class="pstep" href="courses/a1-the-lock-in-itch.html">L1</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/b5-the-agent-handoff.html">B5</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/b7-the-lock-in-meter.html">B7</a>
+        <span style="font-size:.82rem;color:var(--muted)">one context any AI reads, and a number for your lock-in</span>
+      </div>
+      <div class="path"><b>🍓 My Pi just arrived</b>
+        <a class="pstep" href="courses/b1-pi-5-headless-setup.html">B1</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/b2-the-plain-markdown-vault.html">B2</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/b4-sync-and-the-git-exit.html">B4</a>
+        <span class="parr">→</span>
+        <a class="pstep" href="courses/b8-run-it-quietly.html">B8</a>
+        <span style="font-size:.82rem;color:var(--muted)">from an empty board to a brain that tends itself</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>Your passport 🎫</h2>
+      <p class="plede">Clear all three quiz questions in a session and it gets stamped. Fourteen stamps across both tracks, and they live in this browser only.</p>
+    </div>
+    <div class="pp-strip"></div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>What is real here 🧾</h2>
+      <p class="plede">A second brain is only worth trusting if it says where each claim came from. These pages do the same.</p>
+    </div>
+    <table class="clean">
+      <tr><th>Claim</th><th>Status</th></tr>
+      <tr><td>The running case</td><td>A real build, anonymised: one person's PRD, tech spec, review and setup guide, written over one week before any of it was built. No employer, client or person is named</td></tr>
+      <tr><td>Targets in the case (15 minutes a week, rebuild in 2 hours, 17 of 20 questions)</td><td>Targets the case set, not results. Nothing in the case has been measured yet, and the pages say so each time</td></tr>
+      <tr><td>Ten options scored out of 100</td><td>The case's own pre-test estimates, labelled as estimates</td></tr>
+      <tr><td>Every number on the lock-in bench</td><td>Computed in your browser from the inputs on screen; the weights and the four example stacks are a teaching model, not a standard</td></tr>
+      <tr><td>Tool commands (headless sync, the agent runtime, exports)</td><td>From each tool's own documentation as read in December 2026; several are in beta, so check the docs on the day</td></tr>
+      <tr><td>Speed of a small model on a Pi 5</td><td>Contested: community benchmarks report roughly 3 to 10 tokens per second; measure your own</td></tr>
+    </table>
+  </section>
+
+  <section class="section mm-section">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">Both tracks at a glance - hover a session to spotlight its concepts, click any node to jump in.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span>Neighbours on the shelf: <a href="https://phoebefu6.github.io/learn-pkm-with-phoebe/">PKM ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-obsidian-with-phoebe/">Obsidian &amp; Linked Notes ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-skills-library-with-phoebe/">Your Own Skills Library ↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {
+  "title": "Own your\nmemory",
+  "centerColor": "#7A0050",
+  "sessions": [
+    {
+      "label": "The lock-in itch",
+      "href": "courses/a1-the-lock-in-itch.html",
+      "concepts": [
+        {
+          "label": "Seven slices",
+          "href": "courses/a1-the-lock-in-itch.html"
+        },
+        {
+          "label": "Format, access, habit",
+          "href": "courses/a1-the-lock-in-itch.html"
+        },
+        {
+          "label": "Files are the product",
+          "href": "courses/a1-the-lock-in-itch.html"
+        }
+      ]
+    },
+    {
+      "label": "From itch to PRD",
+      "href": "courses/a2-the-prd.html",
+      "concepts": [
+        {
+          "label": "Non-goals",
+          "href": "courses/a2-the-prd.html"
+        },
+        {
+          "label": "Data boundary",
+          "href": "courses/a2-the-prd.html"
+        },
+        {
+          "label": "Pre-mortem",
+          "href": "courses/a2-the-prd.html"
+        }
+      ]
+    },
+    {
+      "label": "The tech spec",
+      "href": "courses/a3-the-tech-spec.html",
+      "concepts": [
+        {
+          "label": "Principles + tests",
+          "href": "courses/a3-the-tech-spec.html"
+        },
+        {
+          "label": "Roles",
+          "href": "courses/a3-the-tech-spec.html"
+        },
+        {
+          "label": "Plan, then apply",
+          "href": "courses/a3-the-tech-spec.html"
+        }
+      ]
+    },
+    {
+      "label": "Improve the design",
+      "href": "courses/a4-improve-it-with-skills.html",
+      "concepts": [
+        {
+          "label": "Adopt or borrow",
+          "href": "courses/a4-improve-it-with-skills.html"
+        },
+        {
+          "label": "Bill of materials",
+          "href": "courses/a4-improve-it-with-skills.html"
+        },
+        {
+          "label": "Lethal trifecta",
+          "href": "courses/a4-improve-it-with-skills.html"
+        }
+      ]
+    },
+    {
+      "label": "Make it happen",
+      "href": "courses/a5-make-it-happen.html",
+      "concepts": [
+        {
+          "label": "Nano-brain first",
+          "href": "courses/a5-make-it-happen.html"
+        },
+        {
+          "label": "Stage gates",
+          "href": "courses/a5-make-it-happen.html"
+        },
+        {
+          "label": "Time-boxed proofs",
+          "href": "courses/a5-make-it-happen.html"
+        }
+      ]
+    },
+    {
+      "label": "Skills that improve",
+      "href": "courses/a6-improve-the-skills.html",
+      "concepts": [
+        {
+          "label": "Keep rate",
+          "href": "courses/a6-improve-the-skills.html"
+        },
+        {
+          "label": "Earned autonomy",
+          "href": "courses/a6-improve-the-skills.html"
+        },
+        {
+          "label": "Upgrade loop",
+          "href": "courses/a6-improve-the-skills.html"
+        }
+      ]
+    },
+    {
+      "label": "A Pi 5 with no screen",
+      "href": "courses/b1-pi-5-headless-setup.html",
+      "concepts": [
+        {
+          "label": "Buy for uptime",
+          "href": "courses/b1-pi-5-headless-setup.html"
+        },
+        {
+          "label": "Headless install",
+          "href": "courses/b1-pi-5-headless-setup.html"
+        },
+        {
+          "label": "Private network",
+          "href": "courses/b1-pi-5-headless-setup.html"
+        }
+      ]
+    },
+    {
+      "label": "The plain-markdown",
+      "href": "courses/b2-the-plain-markdown-vault.html",
+      "concepts": [
+        {
+          "label": "Who writes where",
+          "href": "courses/b2-the-plain-markdown-vault.html"
+        },
+        {
+          "label": "Front matter",
+          "href": "courses/b2-the-plain-markdown-vault.html"
+        },
+        {
+          "label": "No plugin needed",
+          "href": "courses/b2-the-plain-markdown-vault.html"
+        }
+      ]
+    },
+    {
+      "label": "Scan before you touch",
+      "href": "courses/b3-scan-and-triage.html",
+      "concepts": [
+        {
+          "label": "Read-only scan",
+          "href": "courses/b3-scan-and-triage.html"
+        },
+        {
+          "label": "Triage by folder",
+          "href": "courses/b3-scan-and-triage.html"
+        },
+        {
+          "label": "Move, never delete",
+          "href": "courses/b3-scan-and-triage.html"
+        }
+      ]
+    },
+    {
+      "label": "Sync is a pipe, git",
+      "href": "courses/b4-sync-and-the-git-exit.html",
+      "concepts": [
+        {
+          "label": "Sync as a pipe",
+          "href": "courses/b4-sync-and-the-git-exit.html"
+        },
+        {
+          "label": "Nightly history",
+          "href": "courses/b4-sync-and-the-git-exit.html"
+        },
+        {
+          "label": "Your edits win",
+          "href": "courses/b4-sync-and-the-git-exit.html"
+        }
+      ]
+    },
+    {
+      "label": "Any agent, five",
+      "href": "courses/b5-the-agent-handoff.html",
+      "concepts": [
+        {
+          "label": "AGENTS.md",
+          "href": "courses/b5-the-agent-handoff.html"
+        },
+        {
+          "label": "context/ folder",
+          "href": "courses/b5-the-agent-handoff.html"
+        },
+        {
+          "label": "Same five answers",
+          "href": "courses/b5-the-agent-handoff.html"
+        }
+      ]
+    },
+    {
+      "label": "Ingest through a",
+      "href": "courses/b6-ingest-through-a-screen.html",
+      "concepts": [
+        {
+          "label": "Seven adapters",
+          "href": "courses/b6-ingest-through-a-screen.html"
+        },
+        {
+          "label": "Sensitivity screen",
+          "href": "courses/b6-ingest-through-a-screen.html"
+        },
+        {
+          "label": "Changesets",
+          "href": "courses/b6-ingest-through-a-screen.html"
+        }
+      ]
+    },
+    {
+      "label": "The lock-in meter",
+      "href": "courses/b7-the-lock-in-meter.html",
+      "concepts": [
+        {
+          "label": "Portability score",
+          "href": "courses/b7-the-lock-in-meter.html"
+        },
+        {
+          "label": "Exit time",
+          "href": "courses/b7-the-lock-in-meter.html"
+        },
+        {
+          "label": "Price shocks",
+          "href": "courses/b7-the-lock-in-meter.html"
+        }
+      ]
+    },
+    {
+      "label": "Run it quietly",
+      "href": "courses/b8-run-it-quietly.html",
+      "concepts": [
+        {
+          "label": "Morning report",
+          "href": "courses/b8-run-it-quietly.html"
+        },
+        {
+          "label": "One tap a day",
+          "href": "courses/b8-run-it-quietly.html"
+        },
+        {
+          "label": "Rebuild drill",
+          "href": "courses/b8-run-it-quietly.html"
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script src="assets/app.js?v=1"></script>
+<script src="assets/mindmap.js?v=1"></script>
+</body>
+</html>

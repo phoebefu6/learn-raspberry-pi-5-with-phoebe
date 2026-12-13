@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Builder session 2 of 8. The plain-markdown vault: who writes in which folder, the front matter contract every note carries, three data classes, and why no note may need a plugin. Build the skeleton tonight and open it in a plain text editor.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The plain-markdown vault - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Builder session 2 of 8. Folders with owners, a front matter contract, three data classes, and plain files that open in any viewer.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/b2-the-plain-markdown-vault.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The plain-markdown vault - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Builder session 2 of 8. Folders with owners, a front matter contract, and plain files that outlive every app.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Builder session 2 · The plain-markdown vault - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Builder session 2 of 8</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Builder track · Session 2 of 8</div>
+    <h1>The plain-markdown <span class="accent">vault</span></h1>
+    <p class="sub">Last session gave you an empty machine and an empty folder. Tonight the folder gets its shape: which folders you write, which an agent writes, which nobody ever edits, the front matter every note carries, and the one test that keeps it yours: open it in a plain text editor and nothing is missing. Everything happens on the laptop; the Pi gets the same folder in session 4.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Start here</span>
+      <span class="chip audience">Builders, comfortable in a terminal</span>
+      <span class="chip audience">Laptop only tonight</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Layout, contract, portability</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: the skeleton</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">The design line from the case TRD is short: plain markdown files are the product; everything else is a replaceable worker or viewer around those files. That line only holds if the files have rules. A folder of loose notes with no owner and no labels turns into what the case pre-mortem calls a landfill. Tonight you write the rules down once, as files, so every later tool and every AI reads the same ones.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A vault skeleton in <code>~/Vaults/brain</code> with every folder in place, a SCHEMA.md and a POLICY.md that say who writes where and what may enter, an index, an append-only log, a <code>context/now.md</code> in your own words, and one note carrying the full front matter, opened in a plain text editor and in Obsidian with community plugins off, looking the same in both.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the layout and who writes where</span>
+      <h2>Every folder has one writer</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The layout answers one question per folder: who may write here? You write your context, your notes and your drafts. An agent writes compiled pages and its own reports. Sources arrive in <code>raw/</code> and are never edited by anyone. When that question has one answer per folder, nobody's sentences get overwritten and every file has someone accountable for it.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The vault at ~/Vaults/brain in three columns. Root entry files: SCHEMA.md for folder and field rules, index.md the map of every page, log.md an append-only diary, AGENTS.md read first by any AI, POLICY.md for what may enter, home.md the front door. Owner-written folders: context/ loaded first by agents, notes/, writing/, library/ for books, courses and papers, and raw/ holding sources as received, never edited, one subfolder per source. Agent-written folders: concepts/, entities/, comparisons/, queries/, topics/ and agent/ for perspectives, the merge queue and reports. The agent reads raw/ and writes only its own folders. Projects are a view, not a folder, and code lives in a separate system repo.">
+        <defs>
+          <filter id="b2aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b2aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b2aH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b2aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b2aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b2aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b2aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b2aB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b2aN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#b2aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="20" width="820" height="34" rx="6" transform="rotate(-0.2 440 37)" fill="#FFFFFF"/>
+
+          <rect x="30" y="92" width="240" height="34" rx="6" transform="rotate(-0.4 150 109)" fill="#FFFFFF"/>
+          <rect x="30" y="134" width="240" height="34" rx="6" transform="rotate(0.4 150 151)" fill="#FFFFFF"/>
+          <rect x="30" y="176" width="240" height="34" rx="6" transform="rotate(-0.3 150 193)" fill="#FFFFFF"/>
+          <rect x="30" y="218" width="240" height="34" rx="6" transform="rotate(0.3 150 235)" fill="#FFFFFF"/>
+          <rect x="30" y="260" width="240" height="34" rx="6" transform="rotate(-0.4 150 277)" fill="#FFFFFF"/>
+          <rect x="30" y="302" width="240" height="34" rx="6" transform="rotate(0.4 150 319)" fill="#FFFFFF"/>
+
+          <rect x="300" y="92" width="260" height="34" rx="6" transform="rotate(0.3 430 109)" fill="#F1F8E6"/>
+          <rect x="300" y="134" width="260" height="34" rx="6" transform="rotate(-0.3 430 151)" fill="#F1F8E6"/>
+          <rect x="300" y="176" width="260" height="34" rx="6" transform="rotate(0.4 430 193)" fill="#F1F8E6"/>
+          <rect x="300" y="218" width="260" height="34" rx="6" transform="rotate(-0.4 430 235)" fill="#F1F8E6"/>
+          <rect x="300" y="268" width="260" height="68" rx="8" transform="rotate(-0.5 430 302)" fill="#CC0085" stroke="#7A0050"/>
+
+          <rect x="590" y="92" width="260" height="34" rx="6" transform="rotate(-0.3 720 109)" fill="#FDF0F8"/>
+          <rect x="590" y="134" width="260" height="34" rx="6" transform="rotate(0.3 720 151)" fill="#FDF0F8"/>
+          <rect x="590" y="176" width="260" height="34" rx="6" transform="rotate(-0.4 720 193)" fill="#FDF0F8"/>
+          <rect x="590" y="218" width="260" height="34" rx="6" transform="rotate(0.4 720 235)" fill="#FDF0F8"/>
+          <rect x="590" y="260" width="260" height="34" rx="6" transform="rotate(-0.3 720 277)" fill="#FDF0F8"/>
+          <rect x="590" y="302" width="260" height="34" rx="6" transform="rotate(0.3 720 319)" fill="#FDF0F8"/>
+
+          <path d="M430 340 L430 362 L720 362 L720 344" marker-end="url(#b2aAr)"/>
+        </g>
+
+        <text class="b2aH" x="44" y="42">~/Vaults/brain/</text>
+        <text class="b2aS" x="170" y="42">the vault: knowledge only, synced to every device; code lives in a separate system repo</text>
+
+        <text class="b2aA" x="30" y="80">ROOT: ENTRY FILES</text>
+        <text class="b2aA" x="300" y="80">OWNER WRITES (author: owner)</text>
+        <text class="b2aA" x="590" y="80">AGENT WRITES (author: agent)</text>
+
+        <text class="b2aL" x="42" y="113">SCHEMA.md</text>
+        <text class="b2aS" x="130" y="113">folder + field rules</text>
+        <text class="b2aL" x="42" y="155">index.md</text>
+        <text class="b2aS" x="130" y="155">map of every page</text>
+        <text class="b2aL" x="42" y="197">log.md</text>
+        <text class="b2aS" x="130" y="197">append-only diary</text>
+        <text class="b2aL" x="42" y="239">AGENTS.md</text>
+        <text class="b2aS" x="130" y="239">any AI reads first</text>
+        <text class="b2aL" x="42" y="281">POLICY.md</text>
+        <text class="b2aS" x="130" y="281">what may enter</text>
+        <text class="b2aL" x="42" y="323">home.md</text>
+        <text class="b2aS" x="130" y="323">your front door</text>
+
+        <text class="b2aL" x="312" y="113">context/</text>
+        <text class="b2aS" x="392" y="113">loaded first by agents</text>
+        <text class="b2aL" x="312" y="155">notes/</text>
+        <text class="b2aS" x="392" y="155">your own notes</text>
+        <text class="b2aL" x="312" y="197">writing/</text>
+        <text class="b2aS" x="392" y="197">your drafts</text>
+        <text class="b2aL" x="312" y="239">library/</text>
+        <text class="b2aS" x="392" y="239">books, courses, papers</text>
+        <text class="b2aW" x="314" y="292">raw/ - sources as received</text>
+        <text class="b2aW" x="314" y="309">never edited by anyone</text>
+        <text class="b2aW" x="314" y="326">one subfolder per source</text>
+
+        <text class="b2aL" x="602" y="113">concepts/</text>
+        <text class="b2aS" x="712" y="113">one idea per page</text>
+        <text class="b2aL" x="602" y="155">entities/</text>
+        <text class="b2aS" x="712" y="155">tools and products</text>
+        <text class="b2aL" x="602" y="197">comparisons/</text>
+        <text class="b2aS" x="712" y="197">X versus Y pages</text>
+        <text class="b2aL" x="602" y="239">queries/</text>
+        <text class="b2aS" x="712" y="239">saved answers</text>
+        <text class="b2aL" x="602" y="281">topics/</text>
+        <text class="b2aS" x="712" y="281">hub pages</text>
+        <text class="b2aL" x="602" y="323">agent/</text>
+        <text class="b2aS" x="712" y="323">merge queue, reports</text>
+
+        <text class="b2aB" x="446" y="381">the agent reads raw/ and writes only its own folders</text>
+        <text class="b2aN" x="30" y="402">Projects are a view (a tag or a saved search), never a folder. Folder names follow the LLM-wiki pattern.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - green is yours, pink is the agent's, and raw/ is the intake nobody ever edits</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>The folders and their one writer<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Folder or file</th><th>Writer</th><th>What lives there</th></tr>
+          <tr><td><code>context/</code></td><td>You</td><td>About you, what you are working on now, your preferences. Agents load it before anything else.</td></tr>
+          <tr><td><code>notes/</code>, <code>writing/</code></td><td>You</td><td>Your own thinking and your drafts. An agent may read them; it never edits your sentences.</td></tr>
+          <tr><td><code>raw/</code></td><td>The intake, then nobody</td><td>Sources exactly as received, one subfolder per source (a notes export, a chat export, a drive folder). Never edited, so every compiled page can be checked against its origin.</td></tr>
+          <tr><td><code>concepts/</code>, <code>entities/</code>, <code>comparisons/</code>, <code>queries/</code>, <code>topics/</code></td><td>The agent</td><td>Compiled wiki pages, each stamped <code>author: agent</code> with a <code>source</code> pointing back into <code>raw/</code> or your notes.</td></tr>
+          <tr><td><code>agent/</code></td><td>The agent</td><td>Its perspectives notes, the merge queue (proposals only) and its reports.</td></tr>
+          <tr><td><code>library/</code></td><td>You, with the agent</td><td>One note per book, course or paper: books/, courses/, papers/. Pointer notes for heavy originals live beside the source they came from (Part 3).</td></tr>
+          <tr><td>Root files</td><td>You, except <code>log.md</code></td><td>SCHEMA, index, AGENTS, POLICY, home. <code>log.md</code> is append-only: every writer adds a line, nobody rewrites one.</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why borrow the LLM-wiki layout instead of inventing one<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Karpathy's "LLM Wiki" gist describes the pattern: raw sources kept as they came, a compiled markdown wiki built from them, an <code>index.md</code> and a <code>log.md</code>, and an agent that maintains the whole thing. Several open wiki skills follow that shape. If your folder names match it, those skills run against your vault with no path patches, and when a better one appears next year you swap it in the same way.</p>
+        <p>A homemade layout feels more personal and costs you every time a tool assumes the common one. Keep your creativity for the notes, not for the folder names.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Projects are a view, and code is not knowledge<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Projects are a view.</strong> A note about sync belongs to the home-node project this month and to a talk you give next spring. If projects were folders, the note would have to move, and every link and every agent that remembered its path would break. So a project is a tag or a saved search over notes that stay put. The method side of this (projects, areas, the weekly review) is taught in depth in <a href="https://phoebefu6.github.io/learn-pkm-with-phoebe/">learn PKM with Phoebe</a>.</p>
+        <p><strong>Two repos, never one.</strong> The vault holds knowledge and is synced to every device. The scripts that tend it (scan, lint, nightly jobs) live in a separate system repo that is never inside the vault. Mixing them means a sync client carries half-written code to your phone, and an agent with write access to its own tooling can change its own rules.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The agent never edits your sentences.</strong> The case TRD sets a writer rule before any agent exists: the agent writes only its own files, stamped <code>author: agent</code>, plus one clearly marked "Related" block in a note, and never touches a sentence the owner wrote. The folder split is that rule made physical. A reviewer can tell who wrote any file from its path alone, before opening it. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the front matter contract</span>
+      <h2>Every field has a reader</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Front matter is the small YAML block at the top of a note. In this vault it is a contract: each field exists because a script or a gate reads it. A field nobody reads is clutter; a rule with no field to read is a wish.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One note's front matter on the left, written by an agent: id, type, domain, class personal, author agent, source pointing into raw, created, reviewed, publish false, tags, contested, contradictions. Arrows join fields to the rules that read them. The id line goes to lint, which requires id, type, class and author on every note and a source when the author is an agent. The class line goes to local-only routing: private never leaves the Pi, and untagged counts as personal. The reviewed line goes to the stale check: reviewed more than 180 days ago gets flagged. The publish line goes to the publish gate: true only when class is public. Missing never means open.">
+        <defs>
+          <filter id="b2bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b2bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b2bH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b2bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b2bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b2bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b2bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b2bB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <text class="b2bA" x="30" y="28">ONE NOTE'S FRONT MATTER</text>
+        <text class="b2bA" x="500" y="28">THE RULE THAT READS IT</text>
+
+        <g filter="url(#b2bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="40" width="330" height="320" rx="8" transform="rotate(-0.4 195 200)" fill="#FFFFFF"/>
+          <rect x="38" y="125" width="314" height="20" rx="4" transform="rotate(0.3 195 135)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="500" y="40" width="350" height="62" rx="6" transform="rotate(0.4 675 71)" fill="#FDF0F8"/>
+          <rect x="500" y="118" width="350" height="62" rx="6" transform="rotate(-0.4 675 149)" fill="#FDF0F8"/>
+          <rect x="500" y="196" width="350" height="62" rx="6" transform="rotate(0.3 675 227)" fill="#FDF0F8"/>
+          <rect x="500" y="274" width="350" height="62" rx="6" transform="rotate(-0.3 675 305)" fill="#FDF0F8"/>
+          <path d="M366 58 L494 71" marker-end="url(#b2bAr)"/>
+          <path d="M366 138 L494 149" marker-end="url(#b2bAr)"/>
+          <path d="M366 198 L494 227" marker-end="url(#b2bAr)"/>
+          <path d="M366 218 L494 305" marker-end="url(#b2bAr)"/>
+        </g>
+
+        <text class="b2bS" x="44" y="42">---</text>
+        <text class="b2bL" x="44" y="62">id: 2026-12-13-sync-is-a-pipe</text>
+        <text class="b2bL" x="44" y="82">type: concept</text>
+        <text class="b2bL" x="44" y="102">domain: knowledge-system</text>
+        <text class="b2bL" x="44" y="122">author: agent</text>
+        <text class="b2bW" x="44" y="141">class: personal</text>
+        <text class="b2bL" x="44" y="162">source: raw/notes-export/sync.md</text>
+        <text class="b2bL" x="44" y="182">created: 2026-12-13</text>
+        <text class="b2bL" x="44" y="202">reviewed: 2026-12-13</text>
+        <text class="b2bL" x="44" y="222">publish: false</text>
+        <text class="b2bL" x="44" y="242">tags: [sync, exit]</text>
+        <text class="b2bL" x="44" y="262">contested: false</text>
+        <text class="b2bL" x="44" y="282">contradictions: []</text>
+        <text class="b2bS" x="44" y="302">---</text>
+        <text class="b2bS" x="44" y="330">Constructed example; your fields will hold your own values.</text>
+
+        <text class="b2bH" x="514" y="60">Lint</text>
+        <text class="b2bS" x="514" y="77">id, type, class, author required on every note</text>
+        <text class="b2bS" x="514" y="92">source required when author is agent</text>
+        <text class="b2bH" x="514" y="138">Local-only routing</text>
+        <text class="b2bS" x="514" y="155">class: private never leaves the Pi</text>
+        <text class="b2bS" x="514" y="170">untagged counts as personal, never public</text>
+        <text class="b2bH" x="514" y="216">Stale check</text>
+        <text class="b2bS" x="514" y="233">reviewed more than 180 days ago: flagged</text>
+        <text class="b2bS" x="514" y="248">a flag for your weekly review, not a delete</text>
+        <text class="b2bH" x="514" y="294">Publish gate</text>
+        <text class="b2bS" x="514" y="311">publish: true only when class is public</text>
+        <text class="b2bS" x="514" y="326">anything else stays home</text>
+
+        <text class="b2bB" x="30" y="384">Missing never means open: a note with no class is read as personal, never as public.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the class line is the one that decides where a note may travel, so it is the one lint will never let you skip</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The contract, field by field<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Field</th><th>Rule</th><th>Who reads it</th></tr>
+          <tr><td><code>id</code></td><td>Date plus slug, set once, never changed, even if the title or file name changes</td><td>Links, the log, merge proposals</td></tr>
+          <tr><td><code>type</code></td><td>note, concept, entity, comparison, query, topic, source</td><td>Lint, index builder</td></tr>
+          <tr><td><code>domain</code></td><td>The area of life or work it belongs to</td><td>Hubs, views</td></tr>
+          <tr><td><code>class</code></td><td><code>private</code> | <code>personal</code> | <code>public</code>; untagged means personal</td><td>Local-only routing, publish gate</td></tr>
+          <tr><td><code>author</code></td><td><code>owner</code> | <code>agent</code></td><td>Writer rule, lint</td></tr>
+          <tr><td><code>source</code></td><td>Required when author is agent: the path it was compiled from</td><td>Lint, your spot checks</td></tr>
+          <tr><td><code>created</code>, <code>reviewed</code></td><td>Dates; stale when <code>reviewed</code> is more than 180 days old</td><td>Stale check</td></tr>
+          <tr><td><code>publish</code></td><td>true only when class is public</td><td>Publish gate</td></tr>
+          <tr><td><code>tags</code></td><td>Free, short, lower case; projects live here as a view</td><td>Search, views</td></tr>
+          <tr><td><code>contested</code>, <code>contradictions</code></td><td>Flags a claim that sources disagree on, and lists the notes that disagree</td><td>The weekly perspectives note</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Three classes, and what may enter at all<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <ul>
+          <li><strong>private</strong>: never leaves the Pi. No cloud model reads it, no sync to a work laptop. If a job needs a model to touch it, that job runs locally or not at all.</li>
+          <li><strong>personal</strong>: the default. Yours, synced to your own devices, sent to a cloud model only through the routes POLICY.md allows.</li>
+          <li><strong>public</strong>: safe to publish. Only here may <code>publish</code> be true.</li>
+        </ul>
+        <p>Before the classes comes the boundary: what may enter the vault at all. The case wrote it as all personal material plus the thinking, planning, strategy and learning side of work, and never business secrets or domain-specific data. Write your own version in POLICY.md tonight. Session 3 uses it when you triage your first laptop, and session 6 turns it into a screen that stops what should not come in.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Missing never means open<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Every rule here fails closed. A note without <code>class</code> is read as personal, never public. A note without <code>publish</code> is not published. An agent page without <code>source</code> fails lint and goes back to the queue. The reason is simple arithmetic about mistakes: forgetting a field should cost you a reminder, never a leak. Lint still flags the untagged note, so you tag it on purpose instead of relying on the default forever.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The class nobody had asked for.</strong> The case's first technical design had two data classes. The mentor-panel review asked where a note goes that must never reach any cloud model, not even through the owner's own account. TRD v0.2 added a third class, <code>private</code>, that never leaves the Pi. One field, one value, and a whole category of risk now has a place to sit. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers plain means portable</span>
+      <h2>Open it anywhere, lose nothing</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A vault is only portable if every note means the same thing in every viewer. That rules out a required plugin, a custom syntax, or a heavy file that only one app can open. Standard <code>[[wikilinks]]</code> and YAML front matter, nothing else.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 362" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same note shown in three viewers: Obsidian with community plugins off, a plain text editor, and an AI reading the file. All three show the same four lines: class personal, the heading Pipe-swap test, a sentence, and a wikilink to sync-is-a-pipe. All three are fed by one vault folder of plain markdown, YAML and wikilinks. Beside the vault, an archive outside the synced vault holds PDF originals, video and scans, reached by a small pointer note. A pass line: a fresh Obsidian install with community plugins off shows every note and link.">
+        <defs>
+          <filter id="b2cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="43" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b2cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b2cH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b2cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b2cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b2cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b2cB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b2cN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+          .b2cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+        </style>
+
+        <g filter="url(#b2cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="30" width="260" height="160" rx="8" transform="rotate(-0.5 160 110)" fill="#FFFFFF"/>
+          <rect x="310" y="30" width="260" height="160" rx="8" transform="rotate(0.4 440 110)" fill="#FFFFFF"/>
+          <rect x="590" y="30" width="260" height="160" rx="8" transform="rotate(-0.4 720 110)" fill="#FFFFFF"/>
+          <rect x="260" y="252" width="280" height="64" rx="8" transform="rotate(0.4 400 284)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="630" y="252" width="220" height="64" rx="8" transform="rotate(-0.4 740 284)" fill="#FDF0F8"/>
+          <rect x="30" y="252" width="200" height="64" rx="8" transform="rotate(0.5 130 284)" fill="#F1F8E6"/>
+          <path d="M330 250 L170 198" marker-end="url(#b2cAr)"/>
+          <path d="M400 250 L436 198" marker-end="url(#b2cAr)"/>
+          <path d="M470 250 L700 198" marker-end="url(#b2cAr)"/>
+          <path d="M544 296 L624 296" marker-end="url(#b2cAr)"/>
+        </g>
+
+        <text class="b2cH" x="44" y="54">Obsidian, plugins off</text>
+        <text class="b2cH" x="324" y="54">A plain text editor</text>
+        <text class="b2cH" x="604" y="54">An AI reading the file</text>
+
+        <text class="b2cS" x="44" y="84">class: personal</text>
+        <text class="b2cL" x="44" y="106"># Pipe-swap test</text>
+        <text class="b2cS" x="44" y="128">Sync carries the vault. See</text>
+        <text class="b2cL" x="44" y="148">[[sync-is-a-pipe]]</text>
+        <text class="b2cB" x="44" y="176">same note, nothing missing</text>
+
+        <text class="b2cS" x="324" y="84">class: personal</text>
+        <text class="b2cL" x="324" y="106"># Pipe-swap test</text>
+        <text class="b2cS" x="324" y="128">Sync carries the vault. See</text>
+        <text class="b2cL" x="324" y="148">[[sync-is-a-pipe]]</text>
+        <text class="b2cB" x="324" y="176">same note, nothing missing</text>
+
+        <text class="b2cS" x="604" y="84">class: personal</text>
+        <text class="b2cL" x="604" y="106"># Pipe-swap test</text>
+        <text class="b2cS" x="604" y="128">Sync carries the vault. See</text>
+        <text class="b2cL" x="604" y="148">[[sync-is-a-pipe]]</text>
+        <text class="b2cB" x="604" y="176">same note, nothing missing</text>
+
+        <text class="b2cW" x="276" y="279">~/Vaults/brain, synced</text>
+        <text class="b2cW" x="276" y="299">plain .md, YAML, [[wikilinks]]</text>
+
+        <text class="b2cA" x="556" y="286">pointer</text>
+        <text class="b2cL" x="644" y="276">Archive, outside the vault</text>
+        <text class="b2cS" x="644" y="293">PDF originals, video, scans</text>
+        <text class="b2cS" x="644" y="308">kept out of the synced vault</text>
+
+        <text class="b2cB" x="44" y="274">Pass line</text>
+        <text class="b2cS" x="44" y="291">fresh Obsidian install</text>
+        <text class="b2cS" x="44" y="306">community plugins off</text>
+
+        <text class="b2cN" x="30" y="346">If a note needs a plugin to make sense, the plugin owns that note. Plain files outlive every app.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one folder of plain files, three viewers, the same content in each; the heavy originals sit beside the vault, not in it</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The three-viewer test<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Open any note three ways. In Obsidian on a fresh install with community plugins off. In a plain text editor. And as a file handed to an AI with no special tooling. If all three show the same note, with the same links and the same front matter, the note is portable. If one viewer shows a blank block, a broken query or a code fence full of plugin syntax, that note depends on a tool, and the tool now owns part of your memory.</p>
+        <p>Plugins are fine as conveniences: a nicer view, a faster search. The rule is that no note may need one to be understood. How to get the most from the app itself is covered in <a href="https://phoebefu6.github.io/learn-obsidian-with-phoebe/">learn Obsidian with Phoebe</a>.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Heavy originals live beside the vault<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A scanned contract, a two-hour video, a folder of slide decks: these are sources, but they are big, binary and rarely read. Inside the vault they slow every sync, bloat the nightly git history (git keeps every version of a binary forever) and fill phones that only need the text.</p>
+        <p>So they live in an archive outside the synced vault, on the Pi's SSD or another disk you own, and the vault gets a small pointer note: what the file is, where it lives, its own front matter, and a markdown summary if one exists. Session 6 converts what can be converted to markdown; the original stays in the archive as the evidence.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The thing you could not leave.</strong> One line in the case pre-mortem reads: Obsidian Sync became the thing you could not leave. The case PRD answers it with a requirement: no required plugin, so the vault opens in any viewer. It also sets a pipe-swap test, still a requirement and not yet run: switch Sync off, carry the vault with Syncthing or plain git, and have every device back in step within an hour with no note lost. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>The skeleton, five files and one real note</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Everyone builds on the laptop tonight, Pi or no Pi. The same folder reaches the Pi in session 4 through sync, so nothing here is redone. The file contents below are starting points; replace the wording with your own as you go.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The skeleton after the build-along. Root files written tonight: SCHEMA.md, POLICY.md, index.md and log.md; AGENTS.md waits for session 5 and home.md for later. Owner folders: context/now.md written, notes/first-note.md written with full front matter, writing/, raw/ and library/ empty. Agent folders concepts/, entities/, comparisons/, queries/, topics/ and agent/ all empty. Six pass lines on the right: folders exist, four root files written, context/now.md in your words, one note with full front matter, it opens in a text editor, and in Obsidian with plugins off.">
+        <defs>
+          <filter id="b2dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="59" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .b2dH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b2dL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b2dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b2dW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b2dA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b2dB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b2dN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#b2dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="30" width="530" height="200" rx="8" transform="rotate(-0.3 295 130)" fill="#FFFFFF"/>
+          <rect x="212" y="110" width="160" height="22" rx="4" transform="rotate(0.4 292 121)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="590" y="30" width="260" height="200" rx="8" transform="rotate(0.4 720 130)" fill="#F1F8E6"/>
+        </g>
+
+        <text class="b2dH" x="44" y="52">~/Vaults/brain/ after tonight</text>
+
+        <text class="b2dA" x="44" y="78">ROOT FILES</text>
+        <text class="b2dL" x="44" y="100">SCHEMA.md</text>
+        <text class="b2dL" x="44" y="120">POLICY.md</text>
+        <text class="b2dL" x="44" y="140">index.md</text>
+        <text class="b2dL" x="44" y="160">log.md</text>
+        <text class="b2dS" x="44" y="180">AGENTS.md (session 5)</text>
+        <text class="b2dS" x="44" y="200">home.md (later)</text>
+
+        <text class="b2dA" x="218" y="78">OWNER FOLDERS</text>
+        <text class="b2dL" x="218" y="100">context/now.md</text>
+        <text class="b2dW" x="218" y="126">notes/first-note.md</text>
+        <text class="b2dS" x="218" y="150">writing/ (empty)</text>
+        <text class="b2dS" x="218" y="170">raw/ (empty)</text>
+        <text class="b2dS" x="218" y="190">library/ (empty)</text>
+
+        <text class="b2dA" x="400" y="78">AGENT FOLDERS</text>
+        <text class="b2dS" x="400" y="100">concepts/</text>
+        <text class="b2dS" x="400" y="120">entities/</text>
+        <text class="b2dS" x="400" y="140">comparisons/</text>
+        <text class="b2dS" x="400" y="160">queries/</text>
+        <text class="b2dS" x="400" y="180">topics/</text>
+        <text class="b2dS" x="400" y="200">agent/</text>
+
+        <text class="b2dB" x="604" y="56">Tonight's pass lines</text>
+        <text class="b2dS" x="604" y="82">1 every folder exists, empty is fine</text>
+        <text class="b2dS" x="604" y="104">2 SCHEMA, POLICY, index, log written</text>
+        <text class="b2dS" x="604" y="126">3 context/now.md in your own words</text>
+        <text class="b2dS" x="604" y="148">4 one note, every field filled</text>
+        <text class="b2dS" x="604" y="170">5 opens in a plain text editor</text>
+        <text class="b2dS" x="604" y="192">6 opens in Obsidian, plugins off</text>
+
+        <text class="b2dN" x="30" y="254">Empty agent folders are correct tonight: no agent writes anywhere until it has earned it.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the shape is the deliverable; one note is enough to prove the contract works</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Make every folder.</strong> If you made <code>~/Vaults/brain</code> in session 1, this fills it. Check first that it sits outside iCloud, Google Drive and Dropbox.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>cd ~/Vaults/brain
+mkdir -p context notes writing library raw/inbox \
+         concepts entities comparisons queries topics \
+         agent/perspectives agent/merge-queue agent/reports
+ls</div>
+      </div>
+      <div class="step">
+        <p><strong>Write SCHEMA.md.</strong> The rules of the vault in one page: who writes where, and the front matter contract.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>cat &gt; SCHEMA.md &lt;&lt;'EOF'
+# Schema
+
+## Who writes where
+- owner: context/ notes/ writing/ library/
+- agent: concepts/ entities/ comparisons/ queries/ topics/ agent/
+- raw/: sources as received, one subfolder per source, never edited
+- log.md: append-only, every writer adds a line, nobody rewrites one
+
+## Front matter (every note outside raw/)
+id, type, domain, class, author, source, created, reviewed,
+publish, tags, contested, contradictions
+- id: date + slug, permanent
+- class: private | personal | public (untagged = personal)
+- author: owner | agent; source required when author is agent
+- reviewed: stale after 180 days
+- publish: true only when class is public
+Missing never means open.
+EOF</div>
+      </div>
+      <div class="step">
+        <p><strong>Write POLICY.md.</strong> The three classes and what may enter at all. Use your own boundary; this one follows the shape of the case's.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>cat &gt; POLICY.md &lt;&lt;'EOF'
+# Policy
+
+## What may enter
+- yes: personal material; the thinking, planning, strategy
+  and learning side of work
+- never: business secrets, client data, domain-specific data
+- work folders are judged by name only at triage
+
+## Classes
+- private: never leaves the Pi; no cloud model reads it
+- personal: default; my own devices; cloud model only via allowed routes
+- public: may be published; the only class where publish: true
+EOF</div>
+      </div>
+      <div class="step">
+        <p><strong>Start index.md and log.md.</strong> The index is the map; the log only ever grows.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>printf '# Index\n\n- [[first-note]]\n' &gt; index.md
+printf '# Log\n\n' &gt; log.md
+echo "- $(date +%F) owner: created vault skeleton" &gt;&gt; log.md
+cat log.md</div>
+      </div>
+      <div class="step">
+        <p><strong>Write context/now.md in your own words.</strong> Three to five lines: what you are working on, what you are learning, what you want an AI to know before it helps you. Session 5 makes every agent load this first.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>cat &gt; context/now.md &lt;&lt;'EOF'
+---
+id: 2026-12-13-now
+type: note
+domain: me
+class: personal
+author: owner
+created: 2026-12-13
+reviewed: 2026-12-13
+publish: false
+tags: [context]
+---
+# Now
+- Building a plain-markdown vault that any AI can read.
+- Learning: Raspberry Pi 5, git, sync.
+EOF</div>
+      </div>
+      <div class="step">
+        <p><strong>Write one note with the full contract.</strong> Use today's date in the id. <code>source</code> stays empty because you wrote it; an agent page would point back to its origin.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>cat &gt; notes/first-note.md &lt;&lt;'EOF'
+---
+id: 2026-12-13-first-note
+type: note
+domain: knowledge-system
+class: personal
+author: owner
+source: ""
+created: 2026-12-13
+reviewed: 2026-12-13
+publish: false
+tags: [vault, setup]
+contested: false
+contradictions: []
+---
+# Files are the product
+The vault is plain files. Sync is a pipe, apps are viewers.
+See [[now]].
+EOF</div>
+      </div>
+      <div class="step">
+        <p><strong>Run the three-viewer test.</strong> Open the note in a plain text editor. Then open <code>~/Vaults/brain</code> as a vault in Obsidian and confirm community plugins are off (Settings, Community plugins; menu wording changes, check on screen). The note, its front matter and its link should look the same in both.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop (Mac)</span>open -e notes/first-note.md      # TextEdit, plain text
+cat notes/first-note.md          # the terminal is a viewer too</div>
+      </div>
+      <div class="step">
+        <p><strong>Optional: a tiny check that fails any note missing <code>class</code>.</strong> It only reads; it never changes a file. Your output will differ: it lists whichever of your notes lack the field, or prints nothing.</p>
+        <div class="prompt-box good"><span class="label">★ check_class.py, run with python3 check_class.py</span>import pathlib, re, sys
+
+vault = pathlib.Path.home() / "Vaults" / "brain"
+note_dirs = ["context", "notes", "writing", "concepts", "entities",
+             "comparisons", "queries", "topics"]
+pattern = re.compile(r"^class:\s*(private|personal|public)\s*$", re.M)
+missing = []
+for d in note_dirs:
+    for p in (vault / d).rglob("*.md"):
+        text = p.read_text(encoding="utf-8")
+        head = text.split("---")[1] if text.startswith("---") else ""
+        if not pattern.search(head):
+            missing.append(p.relative_to(vault))
+for p in missing:
+    print("missing class:", p)
+sys.exit(1 if missing else 0)</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The shortcut that costs you later</span>Folders named after this quarter's projects
+A dataview query as the only list of your notes
+PDFs and videos dropped straight into the vault
+No class field, "I'll remember which notes are sensitive"</div>
+
+    <div class="callout tip">
+      <p><strong>Resist filling it tonight.</strong> One note is enough. Session 3 scans what you already have before anything moves, and the case's own guard against a landfill is a 50-item sample first, not a bulk import.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 3</h2>
+      <span class="tag exercise">20 min</span>
+    </div>
+    <ol>
+      <li><strong>Write three more notes by hand</strong> with the full front matter, one of each class, so you feel what <code>private</code> and <code>public</code> cost you to decide.</li>
+      <li><strong>Rewrite POLICY.md in your own words:</strong> two lines on what may enter, two on what never may. Session 3 triages against it.</li>
+      <li><strong>List your heavy originals:</strong> where your PDFs, scans and videos live today, and where the archive outside the vault will be.</li>
+      <li><strong>Break the contract on purpose:</strong> delete <code>class</code> from one note and confirm the check (or your own eye) catches it, then put it back.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and builder session 2 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Which folder may an agent write in?</p>
+      <button class="qopt" type="button">A · <code>notes/</code>, so it can tidy your sentences</button>
+      <button class="qopt" type="button">B · <code>raw/</code>, so it can clean up sources as they arrive</button>
+      <button class="qopt" type="button">C · <code>concepts/</code>, with every page stamped author: agent and a source</button>
+      <button class="qopt" type="button">D · <code>context/</code>, so it can keep your profile current</button>
+      <p class="qwhy">The agent writes only its own folders. Your notes and context are yours, and raw/ is never edited by anyone, so every compiled page can be checked against what actually arrived.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · A note has no <code>class</code> field. How is it treated?</p>
+      <button class="qopt" type="button">A · As personal: missing never means open, and lint flags it so you tag it</button>
+      <button class="qopt" type="button">B · As public, because nothing says otherwise</button>
+      <button class="qopt" type="button">C · As private, and deleted at the next run</button>
+      <button class="qopt" type="button">D · It is ignored by every tool</button>
+      <p class="qwhy">Every rule fails closed. Forgetting a field should cost you a reminder, never a leak.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Why do heavy originals stay outside the synced vault?</p>
+      <button class="qopt" type="button">A · Obsidian cannot open a PDF</button>
+      <button class="qopt" type="button">B · They are less important than notes</button>
+      <button class="qopt" type="button">C · Git refuses binary files</button>
+      <button class="qopt" type="button">D · They slow every sync, bloat git history and fill phones; a small pointer note in the vault keeps them findable</button>
+      <p class="qwhy">The vault carries text to every device. The originals stay as evidence on a disk you own, one pointer away.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Raw sources, a compiled markdown wiki, index.md and log.md, an agent that maintains it</span><span class="note">Karpathy, "LLM Wiki" gist (github.com/karpathy, gist 442a6bf5...), read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Vault layout, writer rule, front matter contract, three data classes</span><span class="note">The case TRD v0.2, sections 3 and 4; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Data boundary, vault separate from the system repo, no required plugin, heavy originals outside the vault</span><span class="note">The case PRD v0.2, requirements A1 to A4, J5 and J7; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The pipe-swap test</span><span class="note">A requirement in the case PRD, not yet run</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">File contents, example note and check_class.py</span><span class="note">Constructed for teaching from the case documents</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Builder session 2 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>One writer per folder</b><span>You: context, notes, writing, library. Agent: concepts to topics, agent/. Nobody edits raw/.</span></div>
+      <div class="cheat-item"><b>Entry files</b><span>SCHEMA, POLICY, index, log (append-only), AGENTS, home.</span></div>
+      <div class="cheat-item"><b>Front matter</b><span>id, type, domain, class, author, source, created, reviewed, publish, tags, contested, contradictions.</span></div>
+      <div class="cheat-item"><b>Three classes</b><span>private never leaves the Pi; personal is the default; only public may publish.</span></div>
+      <div class="cheat-item"><b>Missing never means open</b><span>No class reads as personal; no source on an agent page fails lint.</span></div>
+      <div class="cheat-item"><b>Plain means portable</b><span>No required plugin; wikilinks and YAML only; heavy originals outside, one pointer note in.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The vault has a shape and one note. Session 3 looks at everything you already have before touching any of it: a read-only scan of a laptop folder, triage by folder rather than by file, your yes per batch, and work material judged by its name only.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Builder session 2 of 8 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="b1-pi-5-headless-setup.html">← Prev: A Pi 5 with no screen</a> &nbsp;·&nbsp; <a href="b3-scan-and-triage.html">Next: Scan before you touch →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

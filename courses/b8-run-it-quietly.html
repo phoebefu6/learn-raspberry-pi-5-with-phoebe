@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Builder session 8 of 8. Run the second brain quietly: one runner script on a nightly, weekly and monthly rhythm, a morning report written by a script, one tap a day, a PAUSE switch, budgets, a timed rebuild drill, and an optional small offline model that nothing depends on.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Run it quietly - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Builder session 8 of 8. Under 15 minutes a week and one tap a day: the runner, the script-written morning report, the stop switch, the rebuild drill, and an optional offline lookup.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/b8-run-it-quietly.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run it quietly - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Builder session 8 of 8. A second brain that never becomes a second job: one tap a day, ten minutes a week.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Builder session 8 · Run it quietly - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Builder session 8 of 8</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Builder track · Session 8 of 8</div>
+    <h1>Run it <span class="accent">quietly</span></h1>
+    <p class="sub">Seven evenings built a vault, a scan, a sync pipe, an agent handoff, a screened intake and a lock-in meter. None of it matters if keeping it alive eats your weekends. Tonight the whole system goes onto a rhythm: one runner script the Pi starts at night, a morning report written by code rather than by a model, one tap a day from you, a ten-minute review on Sunday, a stop switch you can pull from your phone, and a rebuild drill you time. The design target is under fifteen minutes a week. If it asks for more, the design is wrong, not you.</p>
+    <div class="chip-row">
+      <span class="chip level">🔴 Deep end</span>
+      <span class="chip audience">Builders, comfortable in a terminal</span>
+      <span class="chip audience">Pi 5, or a laptop on the manual path</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Rhythm, report, recovery</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: the runner</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>The second promise</h2>
+    </div>
+    <p class="lede">The first promise was ownership: plain files on a machine you own, every tool a pipe that can be unplugged. The second promise is minimal interruption. The failure it guards against has a name in the case pre-mortem, and you have probably lived it: a second brain that becomes a second job. Every choice tonight is judged by one question. Does this add a minute to your week, or remove one?</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A runner script with a lock file, a PAUSE check and one ledger line per step; a morning report that a script assembles from that ledger with one note for you to rate; a systemd timer that starts it at 01:00 (or a cron line as fallback); a tested stop switch; and your weekly review written into <code>context/review.md</code>. On the laptop path, the same runner run by hand.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the rhythm and the five tending jobs</span>
+      <h2>One entry point, run while you sleep</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Everything the Pi does on its own goes through one door: a runner script that takes one word, <code>nightly</code>, <code>weekly</code> or <code>monthly</code>. One door means one place to pause, one place to log, one place to look when something is odd. The agent runtime's scheduler knocks on that door; a systemd timer is the fallback when the runtime is down.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A night as eight steps. Row one, left to right: 1 start at 01:00 with a lock file so only one run happens and a PAUSE check that switches to report only; 2 snapshot, a git commit before any write, the restore point; 3 quiet window, wait until sync has been idle 10 minutes so your edit always wins; 4 the gate, script only, sensitivity screen and quarantine, no model touches it. Row two, right to left: 5 compile at most 25 raw items, the backlog drains over nights; 6 link, the agent's Related block only, never your sentences; 7 weekly extras on Sunday, merge proposals only, lint and hubs, viewpoints; 8 ledger and report, one JSON line per step, report built by a script. Below, any step that fails stops the run, restores the snapshot of the agent's folders, logs the line, and the report says why. Target: done in under 60 minutes at 25 items.">
+        <defs>
+          <filter id="b8aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="81" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b8aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b8aL { font: 600 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #24161F; }
+          .b8aS { font: 400 11px Inter, -apple-system, "Segoe UI", sans-serif; fill: #5E4D58; }
+          .b8aV { font: 800 16px Inter, -apple-system, "Segoe UI", sans-serif; fill: #7A0050; }
+          .b8aW { font: 800 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #FFFFFF; }
+          .b8aWV { font: 800 16px Inter, -apple-system, "Segoe UI", sans-serif; fill: #FFFFFF; }
+          .b8aA { font: 700 11px Inter, -apple-system, "Segoe UI", sans-serif; fill: #7A0050; }
+          .b8aR { font: 800 11px Inter, -apple-system, "Segoe UI", sans-serif; fill: #991B1B; }
+          .b8aN { font: 400 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="b8aA" x="30" y="28">A NIGHT, FROM 01:00</text>
+        <text class="b8aA" x="850" y="28" text-anchor="end">TARGET: DONE IN UNDER 60 MIN AT 25 ITEMS</text>
+
+        <g filter="url(#b8aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="46" width="190" height="80" rx="8" transform="rotate(-0.4 125 86)" fill="#FFFFFF"/>
+          <rect x="240" y="46" width="190" height="80" rx="8" transform="rotate(0.4 335 86)" fill="#FFFFFF"/>
+          <rect x="450" y="46" width="190" height="80" rx="8" transform="rotate(-0.3 545 86)" fill="#FFFFFF"/>
+          <rect x="660" y="46" width="190" height="80" rx="8" transform="rotate(0.4 755 86)" fill="#CC0085" stroke="#7A0050"/>
+          <path d="M224 86 L236 86" marker-end="url(#b8aAr)"/>
+          <path d="M434 86 L446 86" marker-end="url(#b8aAr)"/>
+          <path d="M644 86 L656 86" marker-end="url(#b8aAr)"/>
+          <path d="M755 130 L755 172" marker-end="url(#b8aAr)"/>
+          <rect x="660" y="176" width="190" height="80" rx="8" transform="rotate(-0.4 755 216)" fill="#FDF0F8"/>
+          <rect x="450" y="176" width="190" height="80" rx="8" transform="rotate(0.3 545 216)" fill="#FDF0F8"/>
+          <rect x="240" y="176" width="190" height="80" rx="8" transform="rotate(-0.4 335 216)" fill="#F1F8E6"/>
+          <rect x="30" y="176" width="190" height="80" rx="8" transform="rotate(0.4 125 216)" fill="#FFFFFF"/>
+          <path d="M656 216 L644 216" marker-end="url(#b8aAr)"/>
+          <path d="M446 216 L434 216" marker-end="url(#b8aAr)"/>
+          <path d="M236 216 L224 216" marker-end="url(#b8aAr)"/>
+          <path d="M125 260 L125 290" stroke="#991B1B" stroke-dasharray="5 5"/>
+          <path d="M335 260 L335 290" stroke="#991B1B" stroke-dasharray="5 5"/>
+          <path d="M545 260 L545 290" stroke="#991B1B" stroke-dasharray="5 5"/>
+          <path d="M755 260 L755 290" stroke="#991B1B" stroke-dasharray="5 5"/>
+          <rect x="30" y="294" width="820" height="40" rx="8" transform="rotate(-0.2 440 314)" fill="#FEF2F2" stroke="#991B1B"/>
+        </g>
+
+        <text class="b8aV" x="44" y="72">1</text>
+        <text class="b8aL" x="66" y="72">Start at 01:00</text>
+        <text class="b8aS" x="44" y="96">lock file: one run only</text>
+        <text class="b8aS" x="44" y="114">PAUSE file? report only</text>
+
+        <text class="b8aV" x="254" y="72">2</text>
+        <text class="b8aL" x="276" y="72">Snapshot</text>
+        <text class="b8aS" x="254" y="96">git commit before writes</text>
+        <text class="b8aS" x="254" y="114">the restore point</text>
+
+        <text class="b8aV" x="464" y="72">3</text>
+        <text class="b8aL" x="486" y="72">Quiet window</text>
+        <text class="b8aS" x="464" y="96">sync idle 10 min, or wait</text>
+        <text class="b8aS" x="464" y="114">your edit always wins</text>
+
+        <text class="b8aWV" x="674" y="72">4</text>
+        <text class="b8aW" x="696" y="72">Gate: script only</text>
+        <text class="b8aW" x="674" y="96">screen + quarantine</text>
+        <text class="b8aW" x="674" y="114">no model touches it</text>
+
+        <text class="b8aV" x="674" y="202">5</text>
+        <text class="b8aL" x="696" y="202">Compile</text>
+        <text class="b8aS" x="674" y="226">at most 25 raw items</text>
+        <text class="b8aS" x="674" y="244">backlog drains nightly</text>
+
+        <text class="b8aV" x="464" y="202">6</text>
+        <text class="b8aL" x="486" y="202">Link</text>
+        <text class="b8aS" x="464" y="226">agent's Related block</text>
+        <text class="b8aS" x="464" y="244">never your sentences</text>
+
+        <text class="b8aV" x="254" y="202">7</text>
+        <text class="b8aL" x="276" y="202">Sunday extras</text>
+        <text class="b8aS" x="254" y="226">merge: proposals only</text>
+        <text class="b8aS" x="254" y="244">lint, hubs, viewpoints</text>
+
+        <text class="b8aV" x="44" y="202">8</text>
+        <text class="b8aL" x="66" y="202">Ledger + report</text>
+        <text class="b8aS" x="44" y="226">one JSON line per step</text>
+        <text class="b8aS" x="44" y="244">report built by a script</text>
+
+        <text class="b8aR" x="44" y="319">Any step fails: stop, restore the agent's folders from the snapshot, log the line, the report says why.</text>
+
+        <text class="b8aN" x="30" y="356">Every step is idempotent: run the night twice and the second run changes nothing.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - step 4 is the gate: nothing reaches the vault until a script, not a model, has screened it</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Five tending jobs, three speeds<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>Job</th><th>When</th><th>What it may write</th></tr>
+          <tr><td>Compile</td><td>Nightly</td><td>New agent notes from raw items, at most 25 a night, each stamped <code>author: agent</code></td></tr>
+          <tr><td>Link</td><td>Nightly</td><td>The one marked Related block; never your sentences</td></tr>
+          <tr><td>Merge</td><td>Weekly</td><td>Proposals only, into a queue. Nothing merges without you</td></tr>
+          <tr><td>Structure</td><td>Weekly</td><td>A lint report and hub pages for topics that grew</td></tr>
+          <tr><td>Viewpoints</td><td>Weekly</td><td>One perspectives note, marked agent-written, so you never mistake it for your own thinking</td></tr>
+        </table>
+        <p>Monthly is not a job. It is the run that gathers numbers for your twenty-minute check: cost, scores, stale notes, conflict copies. The writer rule from builder session 2 still holds at every speed: the agent writes its own files and one marked block, and your sentences are yours.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Four habits that make a night boring<span class="mini">5 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Idempotent.</strong> A rerun changes nothing. If the Pi loses power at 01:20 and the timer fires again, the night finishes instead of doubling. The practical test: run the runner twice in a row and diff the vault; the second run should add only ledger lines.</p>
+        <p><strong>Fail closed.</strong> When a step cannot tell whether something is safe, it stops. A gate that crashes means no compile tonight, never a compile without the gate. You lose a night of tending, which costs nothing, instead of letting an unscreened item into the notes.</p>
+        <p><strong>Small batches.</strong> At most 25 items a night. A pile of a thousand items is not an emergency; it is forty nights of quiet work, and each night stays small enough to read in the ledger. The case sets the nightly target at under 60 minutes for those 25 items, a target, not a timing anyone has taken yet.</p>
+        <p><strong>A quiet window.</strong> The runner waits until sync has been idle for 10 minutes before it writes. If you are editing at 01:00 on a flight home, your edit wins and the agent waits. The case also sets a recovery point of 24 hours of agent work: at worst, a bad night is undone and redone.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Who pulls the trigger: the runtime or systemd<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In the case design the agent runtime's own scheduler starts the runner, because the runtime already knows which model, which skills and which budget to use. A systemd timer is the fallback: if the runtime is down or being upgraded, the timer still starts the same script with the same lock. Point both at one runner and the lock file makes a double start harmless; the second one writes a single "skipped" line and leaves. For agent design in general, see <a href="https://phoebefu6.github.io/learn-ai-agents-with-phoebe/">Learn AI agents with Phoebe ↗</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Twenty-five a night, whatever the pile.</strong> The first laptop scan in the case found about 25,000 document files in 140 folders. Most will never become notes, and the ones that do will not arrive at once. The case TRD caps compile at 25 items a night and sets the night at under 60 minutes, so a big release of material becomes a queue that drains over weeks rather than one heroic run that nobody can review. The pre-mortem line it answers: "It became a landfill." A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers what reaches you, budgets and the stop switch</span>
+      <h2>One tap a day, ten minutes a week</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Everything above happens unseen. What reaches you is one short morning report, assembled by a script from the ledger: counts, file names, scores. It carries exactly one agent note to rate, keep, fix or skip. That tap takes a few seconds, and it is also the label stream that later decides how much the agent is trusted.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your week drawn as minutes. Top row, what you see: Monday to Saturday, one tap, a few seconds each; Sunday, one tap plus a 10 minute review. Second row, the Pi, unseen: a 01:00 run every night that compiles, links and commits; on Sunday the run adds merge proposals, lint and viewpoints. Below, what reaches you each morning: the ledger with one JSON line a step, a script that counts with no model text, the morning report with counts and file names, your tap of keep, fix or skip, and your labels that feed the keep rate. Target under 15 minutes a week; a monthly 20 minute check sits on top. All minutes are case targets, not measurements.">
+        <defs>
+          <filter id="b8bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="83" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b8bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b8bL { font: 600 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #24161F; }
+          .b8bS { font: 400 11px Inter, -apple-system, "Segoe UI", sans-serif; fill: #5E4D58; }
+          .b8bW { font: 800 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #FFFFFF; }
+          .b8bA { font: 700 11px Inter, -apple-system, "Segoe UI", sans-serif; fill: #7A0050; }
+          .b8bN { font: 400 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="b8bA" x="30" y="26">YOUR WEEK, IN MINUTES</text>
+        <text class="b8bA" x="850" y="26" text-anchor="end">TARGET: UNDER 15 MIN A WEEK</text>
+        <text class="b8bS" x="172" y="48" text-anchor="middle">Mon</text>
+        <text class="b8bS" x="276" y="48" text-anchor="middle">Tue</text>
+        <text class="b8bS" x="380" y="48" text-anchor="middle">Wed</text>
+        <text class="b8bS" x="484" y="48" text-anchor="middle">Thu</text>
+        <text class="b8bS" x="588" y="48" text-anchor="middle">Fri</text>
+        <text class="b8bS" x="692" y="48" text-anchor="middle">Sat</text>
+        <text class="b8bS" x="796" y="48" text-anchor="middle">Sun</text>
+
+        <g filter="url(#b8bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="124" y="58" width="96" height="64" rx="6" transform="rotate(-0.5 172 90)" fill="#FFFFFF"/>
+          <rect x="228" y="58" width="96" height="64" rx="6" transform="rotate(0.5 276 90)" fill="#FFFFFF"/>
+          <rect x="332" y="58" width="96" height="64" rx="6" transform="rotate(-0.4 380 90)" fill="#FFFFFF"/>
+          <rect x="436" y="58" width="96" height="64" rx="6" transform="rotate(0.4 484 90)" fill="#FFFFFF"/>
+          <rect x="540" y="58" width="96" height="64" rx="6" transform="rotate(-0.5 588 90)" fill="#FFFFFF"/>
+          <rect x="644" y="58" width="96" height="64" rx="6" transform="rotate(0.5 692 90)" fill="#FFFFFF"/>
+          <rect x="748" y="58" width="96" height="64" rx="6" transform="rotate(-0.4 796 90)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="124" y="140" width="96" height="64" rx="6" transform="rotate(0.4 172 172)" fill="#FDF0F8"/>
+          <rect x="228" y="140" width="96" height="64" rx="6" transform="rotate(-0.4 276 172)" fill="#FDF0F8"/>
+          <rect x="332" y="140" width="96" height="64" rx="6" transform="rotate(0.5 380 172)" fill="#FDF0F8"/>
+          <rect x="436" y="140" width="96" height="64" rx="6" transform="rotate(-0.5 484 172)" fill="#FDF0F8"/>
+          <rect x="540" y="140" width="96" height="64" rx="6" transform="rotate(0.4 588 172)" fill="#FDF0F8"/>
+          <rect x="644" y="140" width="96" height="64" rx="6" transform="rotate(-0.4 692 172)" fill="#FDF0F8"/>
+          <rect x="748" y="140" width="96" height="64" rx="6" transform="rotate(0.5 796 172)" fill="#FDF0F8"/>
+          <rect x="30" y="248" width="150" height="50" rx="6" transform="rotate(-0.5 105 273)" fill="#FFFFFF"/>
+          <rect x="197" y="248" width="150" height="50" rx="6" transform="rotate(0.5 272 273)" fill="#F1F8E6"/>
+          <rect x="364" y="248" width="150" height="50" rx="6" transform="rotate(-0.4 439 273)" fill="#FFFFFF"/>
+          <rect x="531" y="248" width="150" height="50" rx="6" transform="rotate(0.4 606 273)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="698" y="248" width="150" height="50" rx="6" transform="rotate(-0.5 773 273)" fill="#FFFFFF"/>
+          <path d="M183 273 L193 273" marker-end="url(#b8bAr)"/>
+          <path d="M350 273 L360 273" marker-end="url(#b8bAr)"/>
+          <path d="M517 273 L527 273" marker-end="url(#b8bAr)"/>
+          <path d="M684 273 L694 273" marker-end="url(#b8bAr)"/>
+        </g>
+
+        <text class="b8bL" x="30" y="82">you</text>
+        <text class="b8bS" x="30" y="100">what you see</text>
+        <text class="b8bL" x="134" y="84">1 tap</text><text class="b8bS" x="134" y="102">few seconds</text>
+        <text class="b8bL" x="238" y="84">1 tap</text><text class="b8bS" x="238" y="102">few seconds</text>
+        <text class="b8bL" x="342" y="84">1 tap</text><text class="b8bS" x="342" y="102">few seconds</text>
+        <text class="b8bL" x="446" y="84">1 tap</text><text class="b8bS" x="446" y="102">few seconds</text>
+        <text class="b8bL" x="550" y="84">1 tap</text><text class="b8bS" x="550" y="102">few seconds</text>
+        <text class="b8bL" x="654" y="84">1 tap</text><text class="b8bS" x="654" y="102">few seconds</text>
+        <text class="b8bW" x="758" y="78">1 tap</text>
+        <text class="b8bW" x="758" y="94">+ 10 min</text>
+        <text class="b8bW" x="758" y="110">review</text>
+
+        <text class="b8bL" x="30" y="164">the Pi</text>
+        <text class="b8bS" x="30" y="182">unseen</text>
+        <text class="b8bL" x="134" y="162">01:00 run</text><text class="b8bS" x="134" y="180">compile, link</text><text class="b8bS" x="134" y="196">git commit</text>
+        <text class="b8bL" x="238" y="162">01:00 run</text><text class="b8bS" x="238" y="180">compile, link</text><text class="b8bS" x="238" y="196">git commit</text>
+        <text class="b8bL" x="342" y="162">01:00 run</text><text class="b8bS" x="342" y="180">compile, link</text><text class="b8bS" x="342" y="196">git commit</text>
+        <text class="b8bL" x="446" y="162">01:00 run</text><text class="b8bS" x="446" y="180">compile, link</text><text class="b8bS" x="446" y="196">git commit</text>
+        <text class="b8bL" x="550" y="162">01:00 run</text><text class="b8bS" x="550" y="180">compile, link</text><text class="b8bS" x="550" y="196">git commit</text>
+        <text class="b8bL" x="654" y="162">01:00 run</text><text class="b8bS" x="654" y="180">compile, link</text><text class="b8bS" x="654" y="196">git commit</text>
+        <text class="b8bL" x="758" y="162">01:00 run</text><text class="b8bS" x="758" y="180">+ merge, lint</text><text class="b8bS" x="758" y="196">+ viewpoints</text>
+
+        <text class="b8bA" x="30" y="236">WHAT REACHES YOU EACH MORNING</text>
+        <text class="b8bL" x="42" y="270">the ledger</text>
+        <text class="b8bS" x="42" y="288">one JSON line a step</text>
+        <text class="b8bL" x="209" y="270">a script counts</text>
+        <text class="b8bS" x="209" y="288">no model text</text>
+        <text class="b8bL" x="376" y="270">morning report</text>
+        <text class="b8bS" x="376" y="288">counts + file names</text>
+        <text class="b8bW" x="543" y="270">keep / fix / skip</text>
+        <text class="b8bW" x="543" y="288">one tap</text>
+        <text class="b8bL" x="710" y="270">your labels</text>
+        <text class="b8bS" x="710" y="288">feed the keep rate</text>
+
+        <text class="b8bN" x="30" y="320">Monthly: one 20 minute check on top. All minutes are case targets, not measurements.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the top row is all the Pi ever asks of you; the bottom row is why a poisoned source cannot message you</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why the report is written by a script<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A model that reads untrusted material and can also send you a message is a delivery route. Simon Willison calls the dangerous combination "the lethal trifecta": private data, untrusted content, and a way to send data out. The morning report is the one thing that leaves the Pi every day and lands on your phone, so it is the obvious way out for a poisoned web page or a booby-trapped PDF.</p>
+        <p>The fix is structural. The report is built by a script that reads the ledger and prints counts, file names and scores. No sentence in it was written by a model. A source that tricked the compile step can, at worst, produce a bad agent note in a folder you control and rate; it cannot write you a message, add a link, or ask you to do anything.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The weekly ten and the monthly twenty<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>When</th><th>Time</th><th>What you do</th></tr>
+          <tr><td>Daily</td><td>A few seconds</td><td>Rate the one note in the morning report: keep, fix or skip</td></tr>
+          <tr><td>Weekly</td><td>10 minutes</td><td>Update <code>context/now.md</code>, clear the merge queue, glance at the keep rate</td></tr>
+          <tr><td>Monthly</td><td>20 minutes</td><td>Cost against the cap, retrieval scores, stale notes, conflict copies, autonomy levels, the exit test</td></tr>
+        </table>
+        <p>The weekly review is the only running cost the method side adds, and the note-taking method behind it lives in <a href="https://phoebefu6.github.io/learn-pkm-with-phoebe/">Learn PKM with Phoebe ↗</a>. Here it is ten minutes with a checklist, nothing more.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Budgets and the stop switch<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Two caps.</strong> A per-night token cap stops a runaway compile at the step level: when it is reached, the step ends, logs the count it managed, and the rest waits for tomorrow. A per-month dollar cap stops the whole system from becoming a surprise bill. The case assumes a cloud model cap of USD 30 a month; that is an assumption written into the case TRD, not a price you will see, so set yours from your own provider's page and check it in the monthly review.</p>
+        <p><strong>The PAUSE file.</strong> Create an empty file called <code>PAUSE</code> at the top of the vault, from your phone. Sync carries it to the Pi. The next run sees it, writes one ledger line, sends the report, and does nothing else: no compile, no link, no model call. Delete the file and the following night runs as normal. It is the cheapest safety control in the system, and it works from a train with one bar of signal.</p>
+        <p>Keys and caps for agents in general belong to <a href="https://phoebefu6.github.io/learn-agent-secrets-access-with-phoebe/">Learn agent secrets and access with Phoebe ↗</a>; the only rule here is that no key ever sits in the vault.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Do the arithmetic honestly<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Seven taps of a few seconds is about a minute. Add a ten-minute review and a normal week is around eleven minutes. Spread the monthly twenty minutes across four weeks and the average creeps to about sixteen, just over the line. Constructed arithmetic, your numbers will differ. The lesson is the direction of the fix: when the sum drifts over fifteen, you trim the review, you do not add a meeting with yourself. The fifteen-minute figure is a target in the case TRD; nobody has measured it yet.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The report that stopped being written by the model.</strong> In TRD v0.1 the curator agent wrote a friendly morning summary. The mentor-panel review flagged it: the same agent that reads untrusted sources would be the one composing a message to the owner's phone. TRD v0.2 changed two things together: the curator may only talk to the model API, and the morning report is written by a script. The report got more boring and much safer. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers recovery drills and the optional offline model</span>
+      <h2>Rehearse the bad day, then decide on the extra</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A backup you have never restored is a hope. The design treats the Pi as disposable, so the proof is a drill: a blank Pi back in service from the git remote and your own notes, timed, once a month. After that, and only after that, comes the optional extra: a small model on the Pi that answers short questions from your notes when you are offline.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drills across one year: months 1 to 12 each carry a timed rebuild drill, and month 12 adds the pipe swap. A band below: yearly, or on any price change, the pipe-swap test and the exit test, every device back in step within one hour. Rebuild target: a blank Pi back in service from the git remote and your notes in under 2 hours. Below, drawn dashed as an optional add-on that nothing depends on, the offline lookup path: a short question from laptop or phone, llama.cpp on the Pi running a small 2B model at Q4, which reads the vault with private notes staying local, and answers with page paths. An unknown must answer: My memory doesn't cover that yet. Speed is contested, roughly 3 to 10 tokens per second in community benchmarks; measure with llama-bench.">
+        <defs>
+          <filter id="b8cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="87" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b8cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b8cL { font: 600 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #24161F; }
+          .b8cS { font: 400 11px Inter, -apple-system, "Segoe UI", sans-serif; fill: #5E4D58; }
+          .b8cW { font: 800 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #FFFFFF; }
+          .b8cA { font: 700 11px Inter, -apple-system, "Segoe UI", sans-serif; fill: #7A0050; }
+          .b8cB { font: 800 11px Inter, -apple-system, "Segoe UI", sans-serif; fill: #1F3300; }
+          .b8cN { font: 400 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="b8cA" x="30" y="26">DRILLS ACROSS ONE YEAR, MONTH BY MONTH</text>
+        <text class="b8cS" x="61" y="46" text-anchor="middle">1</text>
+        <text class="b8cS" x="129" y="46" text-anchor="middle">2</text>
+        <text class="b8cS" x="197" y="46" text-anchor="middle">3</text>
+        <text class="b8cS" x="265" y="46" text-anchor="middle">4</text>
+        <text class="b8cS" x="333" y="46" text-anchor="middle">5</text>
+        <text class="b8cS" x="401" y="46" text-anchor="middle">6</text>
+        <text class="b8cS" x="469" y="46" text-anchor="middle">7</text>
+        <text class="b8cS" x="537" y="46" text-anchor="middle">8</text>
+        <text class="b8cS" x="605" y="46" text-anchor="middle">9</text>
+        <text class="b8cS" x="673" y="46" text-anchor="middle">10</text>
+        <text class="b8cS" x="741" y="46" text-anchor="middle">11</text>
+        <text class="b8cS" x="809" y="46" text-anchor="middle">12</text>
+
+        <g filter="url(#b8cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="52" width="62" height="46" rx="6" transform="rotate(-0.6 61 75)" fill="#FDF0F8"/>
+          <rect x="98" y="52" width="62" height="46" rx="6" transform="rotate(0.6 129 75)" fill="#FDF0F8"/>
+          <rect x="166" y="52" width="62" height="46" rx="6" transform="rotate(-0.5 197 75)" fill="#FDF0F8"/>
+          <rect x="234" y="52" width="62" height="46" rx="6" transform="rotate(0.5 265 75)" fill="#FDF0F8"/>
+          <rect x="302" y="52" width="62" height="46" rx="6" transform="rotate(-0.6 333 75)" fill="#FDF0F8"/>
+          <rect x="370" y="52" width="62" height="46" rx="6" transform="rotate(0.6 401 75)" fill="#FDF0F8"/>
+          <rect x="438" y="52" width="62" height="46" rx="6" transform="rotate(-0.5 469 75)" fill="#FDF0F8"/>
+          <rect x="506" y="52" width="62" height="46" rx="6" transform="rotate(0.5 537 75)" fill="#FDF0F8"/>
+          <rect x="574" y="52" width="62" height="46" rx="6" transform="rotate(-0.6 605 75)" fill="#FDF0F8"/>
+          <rect x="642" y="52" width="62" height="46" rx="6" transform="rotate(0.6 673 75)" fill="#FDF0F8"/>
+          <rect x="710" y="52" width="62" height="46" rx="6" transform="rotate(-0.5 741 75)" fill="#FDF0F8"/>
+          <rect x="778" y="52" width="62" height="46" rx="6" transform="rotate(0.5 809 75)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="30" y="112" width="810" height="34" rx="6" transform="rotate(-0.2 435 129)" fill="#F1F8E6"/>
+          <rect x="30" y="216" width="190" height="60" rx="8" transform="rotate(-0.4 125 246)" fill="#FFFFFF" stroke-dasharray="7 5"/>
+          <rect x="240" y="216" width="190" height="60" rx="8" transform="rotate(0.4 335 246)" fill="#FFFFFF" stroke-dasharray="7 5"/>
+          <rect x="450" y="216" width="190" height="60" rx="8" transform="rotate(-0.3 545 246)" fill="#FFFFFF" stroke-dasharray="7 5"/>
+          <rect x="660" y="216" width="190" height="60" rx="8" transform="rotate(0.4 755 246)" fill="#FFFFFF" stroke-dasharray="7 5"/>
+          <path d="M224 246 L236 246" stroke-dasharray="3 3" marker-end="url(#b8cAr)"/>
+          <path d="M434 246 L446 246" stroke-dasharray="3 3" marker-end="url(#b8cAr)"/>
+          <path d="M644 246 L656 246" stroke-dasharray="3 3" marker-end="url(#b8cAr)"/>
+        </g>
+
+        <text class="b8cS" x="38" y="72">rebuild</text><text class="b8cS" x="38" y="88">timed</text>
+        <text class="b8cS" x="106" y="72">rebuild</text><text class="b8cS" x="106" y="88">timed</text>
+        <text class="b8cS" x="174" y="72">rebuild</text><text class="b8cS" x="174" y="88">timed</text>
+        <text class="b8cS" x="242" y="72">rebuild</text><text class="b8cS" x="242" y="88">timed</text>
+        <text class="b8cS" x="310" y="72">rebuild</text><text class="b8cS" x="310" y="88">timed</text>
+        <text class="b8cS" x="378" y="72">rebuild</text><text class="b8cS" x="378" y="88">timed</text>
+        <text class="b8cS" x="446" y="72">rebuild</text><text class="b8cS" x="446" y="88">timed</text>
+        <text class="b8cS" x="514" y="72">rebuild</text><text class="b8cS" x="514" y="88">timed</text>
+        <text class="b8cS" x="582" y="72">rebuild</text><text class="b8cS" x="582" y="88">timed</text>
+        <text class="b8cS" x="650" y="72">rebuild</text><text class="b8cS" x="650" y="88">timed</text>
+        <text class="b8cS" x="718" y="72">rebuild</text><text class="b8cS" x="718" y="88">timed</text>
+        <text class="b8cW" x="786" y="72">rebuild</text><text class="b8cW" x="786" y="88">+ swap</text>
+
+        <text class="b8cB" x="44" y="133">Yearly, or on any price change: pipe-swap test + exit test, every device back in step within 1 hour</text>
+        <text class="b8cA" x="30" y="170">REBUILD TARGET: A BLANK PI BACK IN SERVICE FROM THE GIT REMOTE AND YOUR NOTES IN UNDER 2 HOURS</text>
+
+        <text class="b8cA" x="30" y="204">OPTIONAL ADD-ON, DRAWN DASHED: OFFLINE LOOKUP. NOTHING DEPENDS ON IT.</text>
+        <text class="b8cL" x="44" y="240">a short question</text>
+        <text class="b8cS" x="44" y="260">from laptop or phone</text>
+        <text class="b8cL" x="254" y="240">llama.cpp on the Pi</text>
+        <text class="b8cS" x="254" y="260">small 2B model, Q4</text>
+        <text class="b8cL" x="464" y="240">reads the vault</text>
+        <text class="b8cS" x="464" y="260">private notes stay local</text>
+        <text class="b8cL" x="674" y="240">answer + page paths</text>
+        <text class="b8cS" x="674" y="260">cited, or it says so</text>
+
+        <text class="b8cB" x="30" y="300">Not in the notes? It must answer: "My memory doesn't cover that yet."</text>
+        <text class="b8cA" x="30" y="320">Speed is contested: roughly 3 to 10 tokens per second in community benchmarks. Measure yours with llama-bench.</text>
+        <text class="b8cN" x="30" y="342">The nightly jobs run on a capped cloud model. This local model is an extra, never the brain.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the solid boxes are the system; the dashed path can be removed tomorrow and nothing else changes</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The rebuild drill, timed<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Once a month, take a blank disk (or wipe a spare), and bring a Pi back into service using only two things: the private git remote and the rebuild notes you started writing in builder session 1. Start a timer. The case target is under two hours. Stop the timer when the morning report arrives from the rebuilt Pi.</p>
+        <p>Every time the drill snags, the fix goes into the notes, not into your memory. A step you had to remember is a step a tired future you will forget. After three or four drills the notes are boring, which is the point. The drill also tests something nobody likes to check: that the remote really holds what you think it holds.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The pipe swap and the exit test, rehearsed<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Builder session 4 named the pipe-swap test as a requirement: switch off the paid sync, carry the vault with Syncthing or plain git, and have every device back in step within one hour with no note lost. Builder session 7 measured what leaving each tool would cost. Here they become a habit: once a year, and also on any price change from any tool in the stack, you rehearse both for real. The case has not run either test yet; it is a requirement, not a result.</p>
+        <p>Why a price change triggers it: the meter in builder session 7 showed that a doubled price only hurts when it lands on the home role. If the rehearsal passes, a price rise is a shrug. If it fails, you learn it while you still have a choice.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Optional: a small model on the Pi, for offline lookups<span class="mini">5 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The video runbook the case started from installs llama.cpp on a Pi 5 with 8 GB and runs Gemma 4 E2B at Q4, a model small enough to fit. Its own runbook notes that the agent doing the real work runs on a cloud model, not on the Pi model. The case keeps that split. The local model has one narrow job: answer a short question from your notes when you have no connection, and cite the page path it used.</p>
+        <p><strong>Three rules if you add it.</strong></p>
+        <ul>
+          <li><strong>Private-class notes are only ever handled locally.</strong> The private class from builder session 2 never leaves the Pi; the local model is the one reader allowed near it.</li>
+          <li><strong>Unknown means unknown.</strong> If the answer is not in the notes, it must say "My memory doesn't cover that yet." A confident guess from a 2B model is worse than no answer.</li>
+          <li><strong>Nothing depends on it.</strong> Uninstall it tomorrow and every nightly job, every report and every drill still works.</li>
+        </ul>
+        <p><strong>Speed is contested.</strong> Community benchmarks for this class of model on a Pi 5 disagree, roughly 3 to 10 tokens per second, depending on the model build, the quantisation, the cooling and the prompt length. Nobody's number is yours. Run <code>llama-bench</code> on your own board and write down what you get.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What the local model is not<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>It is not a private AI assistant, not the brain, and not a reason to buy the Pi. The Pi earns its place by holding the always-on copy of plain files and their nightly git history. A local model as the main brain, fine-tuning, and semantic search over the whole archive are all outside the design, on purpose: each adds a project to maintain, and the second promise says no to projects.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Optional, written down as optional.</strong> The case pre-mortem opens with: "Nine products were started in one week and none finished." So the local model sits at the very end of the build order, after the skeleton, the first notes, the home node, sources, enrichment and the upgrade loop, with a note that the whole system must pass its drills without it. If it never gets installed, nothing in the plan is unfinished. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>A runner, a report, a timer and a stop switch</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">You write a minimal runner skeleton in bash with stub steps, a Python report that reads only the ledger, the systemd units that start it at 01:00, and a PAUSE test. The stubs print zero until you swap in the real steps from earlier sessions; the skeleton is what makes them safe to run unattended. Laptop path: everything works on a Mac except the timer, so run the runner by hand. Your output will differ.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 358" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A mock morning report on a phone. Lines: new raw items 12, notes compiled 12 with a cap of 25, quarantined 1, failed steps none, nightly run 41 minutes against a target under 60. Then rate one note: agent/notes/sample-compiled-note.md, with three buttons keep, fix and skip, one tap, a few seconds. Annotations on the right: every line is a count from the ledger made by a script with no model text; a poisoned source can reach a note but never your phone because the report carries file names only; your tap is a label that feeds the keep rate which later earns autonomy from L0 to L2. Constructed example, every count is a placeholder.">
+        <defs>
+          <filter id="b8dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="89" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b8dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b8dH { font: 800 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #24161F; }
+          .b8dL { font: 600 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #24161F; }
+          .b8dS { font: 400 11px Inter, -apple-system, "Segoe UI", sans-serif; fill: #5E4D58; }
+          .b8dW { font: 800 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #FFFFFF; }
+          .b8dA { font: 700 11px Inter, -apple-system, "Segoe UI", sans-serif; fill: #7A0050; }
+          .b8dN { font: 400 12px Inter, -apple-system, "Segoe UI", sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#b8dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="24" width="400" height="300" rx="16" transform="rotate(-0.4 240 174)" fill="#FFFFFF"/>
+          <path d="M60 204 L420 204" stroke="#D9C9D3"/>
+          <rect x="60" y="262" width="100" height="36" rx="8" transform="rotate(-0.6 110 280)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="176" y="262" width="100" height="36" rx="8" transform="rotate(0.6 226 280)" fill="#FFFFFF"/>
+          <rect x="292" y="262" width="100" height="36" rx="8" transform="rotate(-0.5 342 280)" fill="#FFFFFF"/>
+          <path d="M484 112 L448 112" marker-end="url(#b8dAr)"/>
+          <path d="M484 198 L448 198" marker-end="url(#b8dAr)"/>
+          <path d="M484 278 L448 278" marker-end="url(#b8dAr)"/>
+        </g>
+
+        <text class="b8dH" x="60" y="52">Morning report</text>
+        <text class="b8dS" x="60" y="70">agent/reports/, written by report.py</text>
+        <text class="b8dL" x="60" y="98">new raw items: 12</text>
+        <text class="b8dL" x="60" y="120">notes compiled: 12 (cap 25)</text>
+        <text class="b8dL" x="60" y="142">quarantined: 1</text>
+        <text class="b8dL" x="60" y="164">failed steps: none</text>
+        <text class="b8dL" x="60" y="186">nightly run: 41 min (target under 60)</text>
+        <text class="b8dH" x="60" y="228">Rate one note</text>
+        <text class="b8dS" x="60" y="248">agent/notes/sample-compiled-note.md</text>
+        <text class="b8dW" x="110" y="285" text-anchor="middle">keep</text>
+        <text class="b8dL" x="226" y="285" text-anchor="middle">fix</text>
+        <text class="b8dL" x="342" y="285" text-anchor="middle">skip</text>
+        <text class="b8dS" x="60" y="316">one tap, a few seconds</text>
+
+        <text class="b8dH" x="490" y="104">Counted, never written</text>
+        <text class="b8dS" x="490" y="122">every line is a count from the ledger</text>
+        <text class="b8dS" x="490" y="138">made by a script, no model text</text>
+        <text class="b8dH" x="490" y="190">A poisoned source stays mute</text>
+        <text class="b8dS" x="490" y="208">it can reach a note, never your phone</text>
+        <text class="b8dS" x="490" y="224">the report carries file names only</text>
+        <text class="b8dH" x="490" y="270">Your tap is a label</text>
+        <text class="b8dS" x="490" y="288">keep / fix / skip feeds the keep rate</text>
+        <text class="b8dS" x="490" y="304">that later earns autonomy, L0 to L2</text>
+
+        <text class="b8dN" x="40" y="348">Constructed example: every count is a placeholder. Your numbers will differ.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the only thing on this screen that asks for you is one tap; everything else is a count</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Make a home for the runner, outside the vault.</strong> Scripts and state live next to the vault, never inside it, so sync never carries code or the ledger to your phone. Laptop path: the same commands on the Mac; make the vault a git repository if session 4 has not.</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi (or the laptop)</span>mkdir -p ~/brain-runner ~/.brain-runner
+cd ~/brain-runner
+git -C ~/Vaults/brain status || git -C ~/Vaults/brain init</div>
+      </div>
+      <div class="step">
+        <p><strong>Write the runner.</strong> One entry point, three modes. The lock is a directory, because <code>mkdir</code> is atomic on both Linux and macOS. Every step goes through <code>run_step</code>, which writes one JSON line and, on failure, restores only the agent's own folder from the snapshot and stops. The stubs are placeholders for your gate (builder session 6) and your compile and link jobs.</p>
+        <div class="prompt-box good"><span class="label">★ ~/brain-runner/runner.sh</span>#!/usr/bin/env bash
+# runner.sh - one entry point: nightly | weekly | monthly
+set -euo pipefail
+VAULT="$HOME/Vaults/brain"
+STATE="$HOME/.brain-runner"
+LEDGER="$STATE/ledger.jsonl"
+LOCK="$STATE/run.lock"
+MODE="${1:-nightly}"
+RUN="$(date +%Y%m%d%H%M%S)-$$"   # one id per run, so the report reads only the latest run
+HERE="$(cd "$(dirname "$0")" &amp;&amp; pwd)"
+mkdir -p "$STATE"
+
+log() {   # one JSON line per step: time, run, mode, step, status, count
+  printf '{"ts":"%s","run":"%s","mode":"%s","step":"%s","status":"%s","count":%s}\n' \
+    "$(date +%FT%T)" "$RUN" "$MODE" "$1" "$2" "${3:-0}" &gt;&gt; "$LEDGER"
+}
+
+# 1. one run at a time
+if ! mkdir "$LOCK" 2&gt;/dev/null; then log lock skipped; exit 0; fi
+trap 'rmdir "$LOCK"' EXIT
+
+# 2. the stop switch: report only
+if [ -f "$VAULT/PAUSE" ]; then
+  log pause report-only
+  python3 "$HERE/report.py"; exit 0
+fi
+
+# 3. quiet window: wait until none of YOUR files changed for 10 minutes (up to 6 tries)
+#    the agent's own folder is skipped, so its last report never blocks the next run
+for try in 1 2 3 4 5 6; do
+  busy=$(find "$VAULT" \( -path "$VAULT/.git" -o -path "$VAULT/agent" \) -prune \
+         -o -type f -mmin -10 -print | head -n 1)
+  [ -z "$busy" ] &amp;&amp; break
+  [ "$try" -eq 6 ] &amp;&amp; { log quiet-window skipped-busy; exit 0; }
+  sleep 600
+done
+
+# 4. snapshot: the restore point
+git -C "$VAULT" add -A
+git -C "$VAULT" commit -qm "snapshot before $MODE run" &gt;/dev/null || true
+SNAP=$(git -C "$VAULT" rev-parse HEAD)
+
+restore() {   # the agent's own folder only, never your notes
+  git -C "$VAULT" checkout -q "$SNAP" -- agent/ 2&gt;/dev/null || true
+  git -C "$VAULT" clean -fdq -- agent/
+}
+
+run_step() {  # run_step NAME FUNCTION: one ledger line, fail closed
+  local name="$1" n
+  if n=$("$2"); then log "$name" ok "${n:-0}"
+  else log "$name" failed 0; restore; python3 "$HERE/report.py"; exit 1; fi
+}
+
+# stubs: each prints a count. Replace with your real steps.
+step_intake()      { [ -d "$VAULT/raw/inbox" ] || { echo 0; return; }
+                     find "$VAULT/raw/inbox" -type f | wc -l | tr -d ' '; }
+step_quarantine()  { echo 0; }   # your screen from builder session 6
+step_compile()     { echo 0; }   # at most 25 items, the rest wait
+step_link()        { echo 0; }   # the Related block only
+step_merge()       { echo 0; }   # proposals into a queue, never applied
+step_lint()        { echo 0; }   # lint report + hub pages
+step_viewpoints()  { echo 0; }   # one note, author: agent
+step_numbers()     { echo 0; }   # cost, scores, stale notes, conflict copies
+
+case "$MODE" in
+  nightly) run_step intake step_intake; run_step quarantine step_quarantine
+           run_step compile step_compile; run_step link step_link ;;
+  weekly)  run_step merge step_merge; run_step lint step_lint
+           run_step viewpoints step_viewpoints ;;
+  monthly) run_step numbers step_numbers ;;
+  *) echo "usage: runner.sh nightly|weekly|monthly"; exit 2 ;;
+esac
+
+git -C "$VAULT" add -A
+git -C "$VAULT" commit -qm "$MODE run" &gt;/dev/null || true
+log commit ok 1
+python3 "$HERE/report.py"</div>
+      </div>
+      <div class="step">
+        <p><strong>Write the report, from the ledger only.</strong> No model call, no model text. It counts the latest run's lines, lists failed steps, and picks the newest agent note as the one to rate. The tick boxes are the tap: tick one on your phone and sync carries it back, where a later script can read it into your labels.</p>
+        <div class="prompt-box good"><span class="label">★ ~/brain-runner/report.py</span>#!/usr/bin/env python3
+"""Morning report built from the ledger by code. No model call, no model text."""
+import datetime, json, pathlib
+
+state = pathlib.Path.home() / ".brain-runner"
+vault = pathlib.Path.home() / "Vaults" / "brain"
+today = datetime.date.today().isoformat()
+
+ledger = state / "ledger.jsonl"
+rows = [json.loads(l) for l in ledger.read_text().splitlines() if l.strip()] if ledger.exists() else []
+last_run = rows[-1]["run"] if rows else None
+rows = [r for r in rows if r.get("run") == last_run]   # the latest run only
+
+def count(step: str) -&gt; int:
+    return sum(r["count"] for r in rows if r["step"] == step and r["status"] == "ok")
+
+failed = sorted({r["step"] for r in rows if r["status"] == "failed"})
+paused = any(r["step"] == "pause" for r in rows)
+notes = [p for p in (vault / "agent").rglob("*.md") if "reports" not in p.parts]
+notes.sort(key=lambda p: p.stat().st_mtime)
+to_rate = notes[-1].relative_to(vault) if notes else "none yet"
+
+lines = [
+    f"# Morning report {today}" + ("  (PAUSED: report only)" if paused else ""),
+    f"- new raw items: {count('intake')}",
+    f"- notes compiled: {count('compile')} (cap 25)",
+    f"- quarantined: {count('quarantine')}",
+    f"- failed steps: {', '.join(failed) or 'none'}",
+    "",
+    f"Rate one note: {to_rate}",
+    "- [ ] keep",
+    "- [ ] fix",
+    "- [ ] skip",
+]
+out = vault / "agent" / "reports" / f"{today}.md"
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text("\n".join(lines) + "\n")
+print("\n".join(lines))</div>
+        <div class="prompt-box good"><span class="label">★ Run it once by hand (the laptop path stops here)</span>chmod +x ~/brain-runner/runner.sh ~/brain-runner/report.py
+~/brain-runner/runner.sh nightly
+tail -n 6 ~/.brain-runner/ledger.jsonl
+~/brain-runner/runner.sh nightly     # twice: the second run should only add ledger lines</div>
+      </div>
+      <div class="step">
+        <p><strong>Schedule it at 01:00 with a systemd timer.</strong> A oneshot service runs the script; the timer starts the service. <code>Persistent=true</code> means a night missed during a power cut runs at the next boot. Replace <code>YOUR_PI_USER</code> with your user name.</p>
+        <div class="prompt-box good"><span class="label">★ /etc/systemd/system/brain-runner.service</span>[Unit]
+Description=Second brain nightly runner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=YOUR_PI_USER
+ExecStart=/home/YOUR_PI_USER/brain-runner/runner.sh nightly
+TimeoutStartSec=90min</div>
+        <div class="prompt-box good"><span class="label">★ /etc/systemd/system/brain-runner.timer</span>[Unit]
+Description=Start the second brain runner at 01:00
+
+[Timer]
+OnCalendar=*-*-* 01:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target</div>
+        <div class="prompt-box good"><span class="label">★ On the Pi</span>sudo systemctl daemon-reload
+sudo systemctl enable --now brain-runner.timer
+systemctl list-timers | grep brain-runner     # shows the next 01:00
+journalctl -u brain-runner.service -n 20      # after the first night</div>
+        <div class="prompt-box good"><span class="label">★ Fallback: cron (crontab -e), if you do not use systemd</span>0 1 * * *  $HOME/brain-runner/runner.sh nightly
+0 3 * * 0  $HOME/brain-runner/runner.sh weekly
+0 4 1 * *  $HOME/brain-runner/runner.sh monthly</div>
+        <p>If your agent runtime has its own scheduler, point it at the same <code>runner.sh</code> and keep the timer as the fallback. The lock makes a double start harmless.</p>
+      </div>
+      <div class="step">
+        <p><strong>Test the stop switch.</strong> On the Pi this simulates the file your phone would create; for the real test, create <code>PAUSE</code> from your phone and wait for sync.</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi (or the laptop)</span>touch ~/Vaults/brain/PAUSE
+~/brain-runner/runner.sh nightly
+tail -n 1 ~/.brain-runner/ledger.jsonl     # step "pause", status "report-only"
+rm ~/Vaults/brain/PAUSE</div>
+        <p>A pass: the report prints with "PAUSED: report only", the ledger has one pause line, and no compile line appears for that run. Nothing else is a pass.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write your weekly review into the vault.</strong> A checklist you open on Sunday, ten minutes, done.</p>
+        <div class="prompt-box good"><span class="label">★ context/review.md</span># Weekly review (10 minutes, Sunday)
+- [ ] Update context/now.md: what I am working on, in three lines
+- [ ] Clear the merge queue: accept or reject each proposal
+- [ ] Glance at the keep rate for the week
+- [ ] Quarantine: release or discard anything waiting
+
+# Monthly check (20 minutes, first Sunday)
+- [ ] Cost against the monthly cap
+- [ ] Retrieval scores on the golden questions
+- [ ] Stale notes and sync conflict copies
+- [ ] Autonomy levels: promote, hold or demote
+- [ ] Exit test: could I leave any one tool this month?
+- [ ] Rebuild drill: timed, notes updated</div>
+      </div>
+      <div class="step">
+        <p><strong>Optional: measure the local model on your board.</strong> Only if you want the offline lookup. Build llama.cpp, download a small 2B model in Q4 GGUF form from a source you trust (check its licence), and benchmark. Results differ between boards, cooling and builds; write yours down instead of trusting anyone's.</p>
+        <div class="prompt-box good"><span class="label">★ On the Pi, optional</span>sudo apt install -y git cmake build-essential
+git clone https://github.com/ggml-org/llama.cpp
+cd llama.cpp &amp;&amp; cmake -B build &amp;&amp; cmake --build build -j4
+./build/bin/llama-bench -m ~/models/YOUR_2B_MODEL_Q4.gguf</div>
+        <div class="prompt-box good"><span class="label">★ The rule for its prompt, if you wire it up</span>Answer only from the notes provided below. Cite the page path for every claim.
+If the notes do not contain the answer, reply exactly: My memory doesn't cover that yet.</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The version that becomes a second job</span>Agent writes a chatty morning summary and sends it to your phone
+No lock, no PAUSE, no ledger: "it usually works"
+Compile everything new every night, however big the pile
+Review the whole vault every Sunday for an hour</div>
+
+    <div class="callout tip">
+      <p><strong>Boring is the pass mark.</strong> A good week with this system is one you barely notice: seven taps, one checklist, a ledger nobody reads unless something is odd. If you find yourself opening the Pi to tinker, that is the pre-mortem line "the Pi became a hobby" coming true. Close the terminal and rate today's note.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Your first quiet fortnight</h2>
+      <span class="tag exercise">20 min</span>
+    </div>
+    <ol>
+      <li><strong>Let the timer run for seven nights</strong> without touching the Pi. Each morning, open the report and tick one box. Count your real minutes for the week and write the number down next to the 15-minute target.</li>
+      <li><strong>Pull the stop switch from your phone</strong> one evening: create <code>PAUSE</code>, check the next report says "report only", then delete the file.</li>
+      <li><strong>Run your first timed rebuild drill</strong> on a spare disk or card. Write the time and every snag into your rebuild notes.</li>
+      <li><strong>Replace one stub with a real step</strong> from an earlier session, run the night twice, and confirm the second run changes nothing but the ledger.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and builder session 8 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Why is the morning report written by a script rather than by the model?</p>
+      <button class="qopt" type="button">A · Scripts write friendlier summaries</button>
+      <button class="qopt" type="button">B · The model is too slow to write it before breakfast</button>
+      <button class="qopt" type="button">C · It is the one message that reaches your phone daily, so no model text goes in it: a poisoned source can then never write to you</button>
+      <button class="qopt" type="button">D · Reports written by a model cost more than USD 30 a month</button>
+      <p class="qwhy">A model that reads untrusted sources and can also message you is a route out. Counts, file names and scores from the ledger carry no instructions, so the route is closed by design.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · You create a file called PAUSE in the vault from your phone. What happens at the next run?</p>
+      <button class="qopt" type="button">A · The run writes one ledger line and sends the report, and does nothing else: no compile, no link, no model call</button>
+      <button class="qopt" type="button">B · The Pi shuts down</button>
+      <button class="qopt" type="button">C · The run finishes tonight's batch and then stops for good</button>
+      <button class="qopt" type="button">D · Sync is switched off on every device</button>
+      <p class="qwhy">PAUSE turns the runner into a reporter. Delete the file and the following night runs as usual. It is the cheapest safety control in the system.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · What is the optional local model on the Pi for, and what is it not?</p>
+      <button class="qopt" type="button">A · It replaces the cloud model for all nightly jobs, to save money</button>
+      <button class="qopt" type="button">B · It is your private AI assistant and the main reason to own the Pi</button>
+      <button class="qopt" type="button">C · It runs the morning report, since it never leaves the Pi</button>
+      <button class="qopt" type="button">D · It answers short questions from your notes offline, citing page paths, and says "My memory doesn't cover that yet." when it does not know. Nothing depends on it</button>
+      <p class="qwhy">The Pi earns its place by holding the files and their history. The local model is a removable extra for offline lookups, and its speed on a Pi 5 is contested, so you measure your own.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">One runner, nightly / weekly / monthly; idempotent, fail closed, 25 items a night, quiet window; five tending jobs; budgets and the PAUSE switch</span><span class="note">The case TRD v0.2, sections 6 and 13; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Morning report written by a script; one note to rate; weekly 10 and monthly 20 minute reviews</span><span class="note">The case PRD v0.2, requirements K1 to K7, J6 and J8; the case TRD v0.2 mentor-review changes</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Private data, untrusted content and a way out as the risk the report design closes</span><span class="note">Simon Willison, "The lethal trifecta for AI agents", simonwillison.net, June 2025</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Scheduling, the rebuild drill and the optional llama.cpp install on the Pi</span><span class="note">The case setup guide, section 7; Tina Huang, "Local AI In 19 Minutes", YouTube, 2026-12-07; Lonely Octopus, "Pi Brain Runbook"</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Under 60 minutes a night, under 2 hours to rebuild, under 15 minutes a week, pipe swap within 1 hour, USD 30 model cap</span><span class="note">Targets and assumptions in the case TRD, not measured results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Pi 5 speed for a small local model, roughly 3 to 10 tokens per second</span><span class="note">Reported: community benchmarks disagree; measure with llama-bench</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The runner, report and unit files, the report mock and the weekly arithmetic</span><span class="note">Constructed for teaching from the case TRD; your numbers will differ</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Builder session 8 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>One door</b><span>runner.sh nightly | weekly | monthly; the runtime triggers it, systemd is the fallback.</span></div>
+      <div class="cheat-item"><b>Boring nights</b><span>Lock, snapshot, quiet window, gate, 25 items, one ledger line per step, fail closed.</span></div>
+      <div class="cheat-item"><b>Script-written report</b><span>Counts, file names, scores. No model text, so a poisoned source cannot message you.</span></div>
+      <div class="cheat-item"><b>Your time</b><span>One tap a day, 10 minutes weekly, 20 minutes monthly. Target under 15 a week.</span></div>
+      <div class="cheat-item"><b>Stop switch</b><span>A PAUSE file from your phone: the next run only reports.</span></div>
+      <div class="cheat-item"><b>Drills</b><span>Rebuild monthly, under 2 hours; pipe swap and exit test yearly or on any price change.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>That is the builder track, done. You own the files, every tool is a pipe, and keeping it alive asks for one tap a day. There is no session 9; there is a rhythm. Each quarter, re-run <a href="b7-the-lock-in-meter.html">the lock-in meter from builder session 7</a> with your real tools and prices, and use <a href="a6-improve-the-skills.html">leader session 6, Skills that improve themselves</a> for the upgrade loop that turns your daily taps into earned autonomy. More from the same shelf: <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a>.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Builder session 8 of 8 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="b7-the-lock-in-meter.html">← Prev: The lock-in meter</a> &nbsp;·&nbsp; <a href="../index.html">Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

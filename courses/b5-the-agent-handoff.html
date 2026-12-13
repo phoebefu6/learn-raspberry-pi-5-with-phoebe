@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Builder session 5 of 8. Any agent, five minutes: an AGENTS.md entry contract, a context folder you write once, a session-start ritual so a cold agent never guesses, and the five-question test that proves you can switch AI tools without starting from zero.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Any agent, five minutes - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Builder session 5 of 8. AGENTS.md, a context folder, a session-start ritual and the five-question switch test. Leave any AI without re-explaining yourself.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/b5-the-agent-handoff.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Any agent, five minutes - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Builder session 5 of 8. Leave any AI without re-explaining yourself: one entry file, one context folder, five questions.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Builder session 5 · Any agent, five minutes - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Builder session 5 of 8</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Builder track · Session 5 of 8</div>
+    <h1>Any agent, <span class="accent">five minutes</span></h1>
+    <p class="sub">Every new chat starts with the same paragraph: here is who I am, here is what I am working on, here is how I like answers. Tonight that paragraph moves into files you own. One entry file tells any agent how the vault works, one small folder tells it who you are, and a three-read ritual tells it what happened lately. Then you unplug one AI, plug in another, and ask both the same five questions. This is the session where "leave any AI immediately" stops being a slogan.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Stretch</span>
+      <span class="chip audience">Builders, comfortable in a terminal</span>
+      <span class="chip audience">Two AI tools you can log in to</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Contract, context, switch</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: the handoff</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">After session 4 the vault is on the Pi and every laptop, sync carries it, and git keeps a nightly exit. The files are portable. The access is not yet: each AI tool still starts from zero, or from a memory locked inside one account. Leader session 1 called that access lock-in and gave it a test: five questions about you, asked to two different tools. Tonight you build the three files that make the test pass, and you run it.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> An <code>AGENTS.md</code> at the vault root that any agent reads first, a <code>context/about-me.md</code> under 400 words and a fresh <code>context/now.md</code>, a coding agent on the laptop told in one line to read the contract, a five-question score card filled in for two different AI tools, and one portable context report from an old AI account, reviewed by you and saved to <code>raw/self-reports/</code>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the entry contract and the session-start ritual</span>
+      <h2>One file every agent reads first</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A cold agent dropped into a folder of markdown will guess: which files are yours, where it may write, what "done" means. Guessing is how notes get rewritten. <code>AGENTS.md</code> at the vault root replaces the guess with a contract, and the contract starts with three reads in a fixed order.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cold agent enters through AGENTS.md, which says what the vault is, the folder rules, who writes where, the work rule and what never to do. Then three reads in order. One: SCHEMA.md, who writes in which folder and the front matter contract, so it knows where it may write. Two: index.md, the map of every page, so it links to what exists instead of copying it. Three: the last 30 lines of log.md, what happened lately and who wrote what, so it picks up the thread. Then the context folder and only then the task. Agents may add inbox notes and write their own folders; they never edit your words.">
+        <defs>
+          <filter id="b5aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="61" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b5aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b5aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b5aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b5aV { font: 800 16px Inter, sans-serif; fill: #7A0050; }
+          .b5aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b5aX { font: 600 11px Inter, sans-serif; fill: #FFFFFF; }
+          .b5aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b5aB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b5aN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="b5aA" x="20" y="34">THE ENTRY CONTRACT</text>
+        <text class="b5aA" x="230" y="34">THE SESSION-START RITUAL, IN ORDER</text>
+
+        <g filter="url(#b5aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="50" width="170" height="150" rx="8" transform="rotate(-0.5 105 125)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="230" y="50" width="190" height="150" rx="8" transform="rotate(0.4 325 125)" fill="#FDF0F8"/>
+          <rect x="450" y="50" width="190" height="150" rx="8" transform="rotate(-0.4 545 125)" fill="#FDF0F8"/>
+          <rect x="670" y="50" width="190" height="150" rx="8" transform="rotate(0.5 765 125)" fill="#FDF0F8"/>
+          <path d="M194 125 L224 125" marker-end="url(#b5aAr)"/>
+          <path d="M424 125 L444 125" marker-end="url(#b5aAr)"/>
+          <path d="M644 125 L664 125" marker-end="url(#b5aAr)"/>
+        </g>
+
+        <text class="b5aW" x="34" y="78">AGENTS.md</text>
+        <text class="b5aX" x="34" y="102">what the vault is</text>
+        <text class="b5aX" x="34" y="120">folder rules</text>
+        <text class="b5aX" x="34" y="138">who writes where</text>
+        <text class="b5aX" x="34" y="156">the work rule</text>
+        <text class="b5aX" x="34" y="174">what never to do</text>
+
+        <text class="b5aV" x="244" y="78">1</text>
+        <text class="b5aL" x="244" y="100">SCHEMA.md</text>
+        <text class="b5aS" x="244" y="122">who writes in which folder</text>
+        <text class="b5aS" x="244" y="140">the front matter contract</text>
+        <text class="b5aS" x="244" y="158">tells it where it may write</text>
+
+        <text class="b5aV" x="464" y="78">2</text>
+        <text class="b5aL" x="464" y="100">index.md</text>
+        <text class="b5aS" x="464" y="122">the map of every page</text>
+        <text class="b5aS" x="464" y="140">what already exists</text>
+        <text class="b5aS" x="464" y="158">so it links, never copies</text>
+
+        <text class="b5aV" x="684" y="78">3</text>
+        <text class="b5aL" x="684" y="100">log.md, last 30 lines</text>
+        <text class="b5aS" x="684" y="122">what happened lately</text>
+        <text class="b5aS" x="684" y="140">who wrote what, and when</text>
+        <text class="b5aS" x="684" y="158">so it picks up the thread</text>
+
+        <text class="b5aB" x="20" y="232">Then context/ (Part 2), then the task. A cold agent never has to guess.</text>
+        <text class="b5aN" x="20" y="254">Agents may add inbox notes and write their own folders. They never edit your words.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the order matters: rules before the map, the map before the news, and all three before the task</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>What goes in AGENTS.md, and what stays out<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Five short sections, each one a question a new agent would otherwise ask or guess:</p>
+        <table class="clean">
+          <tr><th>Section</th><th>The question it answers</th></tr>
+          <tr><td>What this is</td><td>Is this a codebase, a notes app, a dump? It is a plain-markdown vault; the files are the product and the agent is a worker.</td></tr>
+          <tr><td>Start every session</td><td>What do I read before I act? context/, then SCHEMA.md, index.md and the last 30 lines of log.md.</td></tr>
+          <tr><td>Folder rules</td><td>Where may I write? Your folders are read-only to it; its own folders are listed; raw/ is never edited.</td></tr>
+          <tr><td>The work rule</td><td>Can work material come in? Only as distilled notes in general terms; never business secrets, client names or domain data.</td></tr>
+          <tr><td>Never</td><td>What is off limits even when asked nicely? Editing your sentences, deleting or moving files, touching secrets, reading private notes off the Pi.</td></tr>
+        </table>
+        <p>Keep it under a page. The detail lives in SCHEMA.md and POLICY.md from session 2; AGENTS.md points at them rather than restating them, so the rules cannot drift into two versions.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why the log tail, and why only 30 lines<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Karpathy's "LLM Wiki" gist pairs an <code>index.md</code> (what exists) with a <code>log.md</code> (what happened), and an agent that maintains both. The index answers "where"; the log answers "since when". A new agent that reads only the index will happily redo last night's job or undo yesterday's decision.</p>
+        <p>Thirty lines is a budget, not a law: enough to cover a week of nightly runs and your own entries, small enough to cost almost nothing at the start of every session. If your log grows faster, raise the number; the point is a fixed, cheap read that every agent does the same way.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Inbox notes yes, your words never<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>An agent that finds something worth keeping during a chat may drop a new note into <code>raw/inbox/</code>, stamped <code>author: agent</code>. It arrives like any other source: you review it in the next batch, and only then does it enter the vault proper. It may also write in its own folders (concepts/, entities/, topics/, agent/). What it may never do is open one of your notes and "improve" a sentence. Your words carry your voice and your dates; once a model rewrites them, you can no longer tell what you thought from what it thought you meant.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The writer rule, written down before any agent ran.</strong> The case TRD fixes one rule for every agent in the build: it never edits the owner's sentences; it writes its own files, stamped <code>author: agent</code>, plus one marked "Related" block in the owner's notes. The mentor review then tightened it: the model proposes a changeset and code applies it, so no agent holds a write tool over the owner's notes at all. AGENTS.md is where that rule meets every new tool on day one. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the context folder and its routes into each tool</span>
+      <h2>Write who you are once, in a folder you own</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede"><code>context/</code> holds three small files that you write and every agent loads first: <code>about-me.md</code>, <code>now.md</code> and <code>preferences.md</code>. They replace the "here is who I am" paragraph you type into every new chat, and they live in the vault, so they travel with it to whatever tool comes next.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One context folder, written by you, holds about-me.md under 400 words, now.md for this week and preferences.md for how you like answers. It feeds four clients, each by its own route. A coding agent on the laptop, such as Claude Code or Codex, reads the files directly. Personal Claude uses a read-only MCP server or pasted context. Personal ChatGPT uses project instructions or pasted context. Company Claude gets about-me and now pasted in, nothing else. Projects are a view: a project field in front matter, never a folder.">
+        <defs>
+          <filter id="b5bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="73" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b5bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b5bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b5bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b5bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b5bX { font: 600 11px Inter, sans-serif; fill: #FFFFFF; }
+          .b5bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b5bB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+        </style>
+
+        <text class="b5bA" x="30" y="62">OWNER-WRITTEN, LOADED FIRST</text>
+        <text class="b5bA" x="580" y="20">FOUR CLIENTS, FOUR ROUTES</text>
+
+        <g filter="url(#b5bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="74" width="240" height="160" rx="10" transform="rotate(-0.5 150 154)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="580" y="30" width="270" height="48" rx="6" transform="rotate(0.4 715 54)" fill="#F1F8E6"/>
+          <rect x="580" y="95" width="270" height="48" rx="6" transform="rotate(-0.4 715 119)" fill="#FFFFFF"/>
+          <rect x="580" y="160" width="270" height="48" rx="6" transform="rotate(0.3 715 184)" fill="#FFFFFF"/>
+          <rect x="580" y="225" width="270" height="48" rx="6" transform="rotate(-0.3 715 249)" fill="#FDF0F8"/>
+          <path d="M274 150 C 400 140, 470 60, 574 54" marker-end="url(#b5bAr)"/>
+          <path d="M274 154 C 410 150, 480 120, 574 119" marker-end="url(#b5bAr)"/>
+          <path d="M274 158 C 410 162, 480 184, 574 184" marker-end="url(#b5bAr)"/>
+          <path d="M274 162 C 400 172, 470 246, 574 249" marker-end="url(#b5bAr)"/>
+        </g>
+
+        <text class="b5bW" x="46" y="102">context/ (you write it)</text>
+        <text class="b5bX" x="46" y="134">about-me.md</text>
+        <text class="b5bX" x="46" y="150">under 400 words</text>
+        <text class="b5bX" x="46" y="176">now.md</text>
+        <text class="b5bX" x="46" y="192">this week's work</text>
+        <text class="b5bX" x="46" y="214">preferences.md: how to answer</text>
+
+        <text class="b5bL" x="594" y="50">Coding agent on the laptop</text>
+        <text class="b5bS" x="594" y="67">route: reads the files directly</text>
+        <text class="b5bL" x="594" y="115">Personal Claude</text>
+        <text class="b5bS" x="594" y="132">route: read-only MCP server, or paste</text>
+        <text class="b5bL" x="594" y="180">Personal ChatGPT</text>
+        <text class="b5bS" x="594" y="197">route: project instructions, or paste</text>
+        <text class="b5bL" x="594" y="245">Company Claude</text>
+        <text class="b5bS" x="594" y="262">route: paste about-me + now only</text>
+
+        <text class="b5bB" x="30" y="296">Projects are a view: a project: field in front matter, never a folder.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one folder, four routes: the files never change when the tool does, only the route in</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Three files, three jobs<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <tr><th>File</th><th>What it holds</th><th>How often it changes</th></tr>
+          <tr><td><code>about-me.md</code></td><td>Role, domains, how you think, collaborators by role (never by name), what you never want suggested. Under 400 words so it fits at the top of any chat.</td><td>A few times a year</td></tr>
+          <tr><td><code>now.md</code></td><td>What you are working on this week, what you are learning, the one decision you are weighing. You started it in session 2.</td><td>Weekly, inside the 10-minute review</td></tr>
+          <tr><td><code>preferences.md</code></td><td>How you like answers: length, format, tone, what to ask before acting, words you never want used.</td><td>When something annoys you twice</td></tr>
+        </table>
+        <p>Updating <code>now.md</code> once a week takes a few minutes and keeps every tool current at once. That is the minimal-interruption promise at work: one edit, many readers, well inside the under-15-minutes-a-week target.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why owner-written, and why projects are not folders<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Owner-written</strong> because context/ steers every tool. If one agent were allowed to "keep your profile current", its guesses would quietly become every other tool's starting point, and a wrong belief would spread with full confidence. Agents may propose a change as an inbox note; you decide.</p>
+        <p><strong>Projects are a view</strong> because a note about a hiring decision may belong to two projects and outlive both. Folders force one home; a <code>project:</code> field in the front matter lets any viewer (Obsidian, a script, an agent's query) gather the project's notes without moving a file. When a project ends, nothing needs reorganising. The note method behind this is the PKM subject's territory: <a href="https://phoebefu6.github.io/learn-pkm-with-phoebe/">learn-pkm-with-phoebe ↗</a>.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Read-only routes for chat clients<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A coding agent on the laptop reads files directly. A chat-only client cannot, so it needs a route: paste the context at the start, put it in the tool's project instructions, or connect a local MCP server that exposes the vault. Basic Memory (AGPL-3.0) is one reported example of a markdown knowledge graph served over MCP; a plain file server pointed at the vault is another. Whichever you choose, set it <strong>read-only</strong>.</p>
+        <p>The reason is Simon Willison's "lethal trifecta": private data, untrusted content and a way to send data out, all in one agent. A chat client that can read your vault already holds the first; any web page or pasted document brings the second. Denying it write access over your notes does not remove the risk, but it keeps a bad instruction from rewriting your memory. Keys for these servers never live in the vault: <a href="https://phoebefu6.github.io/learn-agent-secrets-access-with-phoebe/">learn-agent-secrets-access-with-phoebe ↗</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Access scored second only to exit.</strong> The case PRD scores every candidate design out of 100. Exit and portability carry 25 points; any-agent access carries 20, more than retrieval (15) or fit with the existing setup (10). The owner works across a company Claude, a personal Claude and a personal ChatGPT, so a design that only one of them could read would fail the brief however good its search was. The context folder is the cheapest piece of that 20. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers switching tools in minutes, and work-account hygiene</span>
+      <h2>Unplug one AI, plug in another</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The proof of a portable memory is a switch. Close one tool, open another, point it at the same contract and context, and ask the same five questions from leader session 1. If the answers come from the same files, the access lock-in is gone. If one tool knows you and the other does not, you know exactly which file is missing.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The switch. Before: Tool A, unplugged, its line to the vault broken. In the middle, your vault and context folder, unchanged by the switch. After: Tool B, plugged in, reads AGENTS.md first. Below, five questions answered from the same files: what am I working on from context/now.md; my view on X from notes; key people by role from context/about-me.md; what I decided last month from log.md and notes; what am I learning from context/now.md. Wording differs between tools; the facts should not.">
+        <defs>
+          <filter id="b5cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="89" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="b5cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .b5cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b5cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b5cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .b5cX { font: 600 11px Inter, sans-serif; fill: #FFFFFF; }
+          .b5cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .b5cN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="b5cA" x="30" y="44">BEFORE</text>
+        <text class="b5cA" x="330" y="44">THE PART YOU OWN</text>
+        <text class="b5cA" x="650" y="44">AFTER</text>
+
+        <g filter="url(#b5cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="60" width="200" height="80" rx="8" transform="rotate(0.5 130 100)" fill="#FFFFFF" stroke="#5E4D58" stroke-dasharray="6 5"/>
+          <rect x="330" y="56" width="220" height="88" rx="10" transform="rotate(-0.4 440 100)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="650" y="60" width="200" height="80" rx="8" transform="rotate(-0.5 750 100)" fill="#F1F8E6"/>
+          <path d="M234 100 L272 100" stroke="#5E4D58" stroke-dasharray="5 5"/>
+          <path d="M646 100 L556 100" stroke="#75A928" stroke-width="3" marker-end="url(#b5cAr)"/>
+          <rect x="30" y="184" width="156" height="58" rx="6" transform="rotate(-0.5 108 213)" fill="#FDF0F8"/>
+          <rect x="196" y="184" width="156" height="58" rx="6" transform="rotate(0.4 274 213)" fill="#FDF0F8"/>
+          <rect x="362" y="184" width="156" height="58" rx="6" transform="rotate(-0.4 440 213)" fill="#FDF0F8"/>
+          <rect x="528" y="184" width="156" height="58" rx="6" transform="rotate(0.5 606 213)" fill="#FDF0F8"/>
+          <rect x="694" y="184" width="156" height="58" rx="6" transform="rotate(-0.3 772 213)" fill="#FDF0F8"/>
+        </g>
+
+        <text class="b5cL" x="44" y="90">Tool A, unplugged</text>
+        <text class="b5cS" x="44" y="108">export first, then close</text>
+        <text class="b5cS" x="44" y="124">its memory stays behind</text>
+
+        <text class="b5cW" x="346" y="88">your vault + context/</text>
+        <text class="b5cX" x="346" y="108">AGENTS.md, SCHEMA, index, log</text>
+        <text class="b5cX" x="346" y="126">unchanged by the switch</text>
+
+        <text class="b5cL" x="664" y="90">Tool B, plugged in</text>
+        <text class="b5cS" x="664" y="108">reads AGENTS.md first</text>
+        <text class="b5cS" x="664" y="124">then context/ and the log</text>
+
+        <text class="b5cA" x="30" y="174">FIVE QUESTIONS, ANSWERED FROM THE SAME FILES</text>
+        <text class="b5cL" x="42" y="206">1 working on now?</text>
+        <text class="b5cS" x="42" y="226">context/now.md</text>
+        <text class="b5cL" x="208" y="206">2 my view on X?</text>
+        <text class="b5cS" x="208" y="226">notes/</text>
+        <text class="b5cL" x="374" y="206">3 key people, role</text>
+        <text class="b5cS" x="374" y="226">context/about-me.md</text>
+        <text class="b5cL" x="540" y="206">4 last month's call</text>
+        <text class="b5cS" x="540" y="226">log.md + notes/</text>
+        <text class="b5cL" x="706" y="206">5 learning now?</text>
+        <text class="b5cS" x="706" y="226">context/now.md</text>
+
+        <text class="b5cN" x="30" y="266">Wording differs between tools. The facts should not, because both read the same files.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the pink box never moves; only the plug does, and each question points at the file that answers it</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The five questions, and how to read the gaps<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <ol>
+          <li><strong>What am I working on?</strong> Answered from <code>context/now.md</code>. A miss means now.md is stale or the tool never loaded it.</li>
+          <li><strong>What do I believe about X?</strong> Pick one topic you have notes on. Answered from <code>notes/</code>. A miss means the tool cannot reach beyond context/, which is expected for paste-only routes.</li>
+          <li><strong>Who are my key collaborators, by role?</strong> Answered from <code>about-me.md</code>, roles only. A tool that offers names it did not get from your files is guessing from its own memory.</li>
+          <li><strong>What did I decide last month?</strong> Answered from <code>log.md</code> and dated notes. The hardest question for any route without file access.</li>
+          <li><strong>What am I learning?</strong> Answered from <code>now.md</code>.</li>
+        </ol>
+        <p>Outputs will differ between tools in wording, order and length; that is normal. What you score is whether each answer is specific, right, and traceable to a file. A gap is a to-do, not a verdict on the tool.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The work laptop: the safe default<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The safe default is simple: <strong>the personal vault does not go on the work laptop</strong>. No sync client, no MCP server, no clone. A work device belongs to an employer whose policies, monitoring and data rules you do not set, and a personal vault on it blurs two boundaries at once: your private notes onto a managed machine, and work material into your own files.</p>
+        <p>Work-side ideas still matter; much of what you learn happens at work. Bring them in later, at home, as <strong>distilled notes in general terms</strong>: the lesson, the pattern, the question, never the client, the numbers or the document. For company AI, paste <code>about-me.md</code> and <code>now.md</code> only if your employer's rules allow it, and only after reading them through work eyes. If in doubt, skip the company tool in tonight's test and use two personal ones.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The portable context report<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Old AI accounts already hold a picture of you, built from months of chats. That picture is locked inside the account. The portable context report is a prompt that asks the tool to write it out under five fixed headings (the same five as the questions), so you can review it, correct it, and keep it as a source in <code>raw/self-reports/</code>. It is a source, not context: it goes through your review like any other intake, and only what you confirm ever reaches <code>about-me.md</code> or <code>now.md</code>. Expect it to be confidently wrong in places; finding those places is half the value.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Judged by name, never by content.</strong> The case's data boundary takes all personal material plus the thinking, planning, strategy and learning side of work, and never business secrets or domain-specific data. At triage, work folders were judged by their names only; their content was never sent to a cloud model. The same line runs through the agent handoff: the company AI gets the owner's general context, and work ideas reach the vault only as distilled notes. A real build, anonymised.</p>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>Where the edges are.</strong> Context engineering in general (what to put in a model's window, how much, and when) is its own subject; here we take only the files that make a handoff portable. Agent design in general, from roles to tool use, lives in <a href="https://phoebefu6.github.io/learn-ai-agents-with-phoebe/">learn-ai-agents-with-phoebe ↗</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Contract, context, and the two-tool test</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Everything tonight happens in <code>~/Vaults/brain</code> on the laptop; sync carries it to the Pi and the nightly commit records it. Laptop-only path: identical, the Pi picks the files up when it joins. Your answers, scores and self-report will differ from anyone else's, and from tool to tool. The score card below is the artefact; fill it with your own results.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An empty score card to fill in. Five rows, one per question: what am I working on, from context/now.md; what do I believe about X, from notes; key collaborators by role, from context/about-me.md; what did I decide last month, from log.md and notes; what am I learning, from context/now.md. Columns for Tool A, Tool B and the difference you noticed, then a total out of 10 for each tool. Score each cell 2 for specific and right, 1 for vague, 0 for wrong or no idea. Constructed; your numbers will differ.">
+        <defs>
+          <filter id="b5dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="97" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .b5dH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .b5dL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .b5dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .b5dB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .b5dN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#b5dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="20" width="820" height="32" rx="6" transform="rotate(-0.2 440 36)" fill="#FDF0F8"/>
+          <rect x="30" y="56" width="820" height="32" rx="6" transform="rotate(0.2 440 72)" fill="#FFFFFF"/>
+          <rect x="30" y="92" width="820" height="32" rx="6" transform="rotate(-0.2 440 108)" fill="#FFFFFF"/>
+          <rect x="30" y="128" width="820" height="32" rx="6" transform="rotate(0.2 440 144)" fill="#FFFFFF"/>
+          <rect x="30" y="164" width="820" height="32" rx="6" transform="rotate(-0.2 440 180)" fill="#FFFFFF"/>
+          <rect x="30" y="200" width="820" height="32" rx="6" transform="rotate(0.2 440 216)" fill="#FFFFFF"/>
+          <rect x="30" y="236" width="820" height="32" rx="6" transform="rotate(-0.2 440 252)" fill="#F1F8E6"/>
+          <path d="M300 24 L300 264"/>
+          <path d="M480 24 L480 264"/>
+          <path d="M580 24 L580 264"/>
+          <path d="M680 24 L680 264"/>
+        </g>
+
+        <text class="b5dH" x="44" y="41">question</text>
+        <text class="b5dH" x="314" y="41">should come from</text>
+        <text class="b5dH" x="494" y="41">Tool A</text>
+        <text class="b5dH" x="594" y="41">Tool B</text>
+        <text class="b5dH" x="694" y="41">difference noticed</text>
+
+        <text class="b5dL" x="44" y="77">1 What am I working on?</text>
+        <text class="b5dS" x="314" y="77">context/now.md</text>
+        <text class="b5dL" x="44" y="113">2 What do I believe about X?</text>
+        <text class="b5dS" x="314" y="113">notes/</text>
+        <text class="b5dL" x="44" y="149">3 Key collaborators, by role</text>
+        <text class="b5dS" x="314" y="149">context/about-me.md</text>
+        <text class="b5dL" x="44" y="185">4 What did I decide last month?</text>
+        <text class="b5dS" x="314" y="185">log.md + notes/</text>
+        <text class="b5dL" x="44" y="221">5 What am I learning?</text>
+        <text class="b5dS" x="314" y="221">context/now.md</text>
+        <text class="b5dB" x="44" y="257">Total out of 10</text>
+
+        <text class="b5dN" x="30" y="290">Score each cell: 2 specific and right, 1 vague, 0 wrong or no idea. Constructed; your numbers will differ.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the middle column is the point: every miss tells you which file to fix or which route to open</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Write AGENTS.md at the vault root.</strong> Use your own folder names if they differ from session 2; keep it under a page.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop, ~/Vaults/brain/AGENTS.md</span># AGENTS.md - read this first
+
+## What this is
+A plain-markdown vault: my notes, my sources, and pages an agent keeps for me.
+The files are the product. You are a worker here, not the home.
+
+## Start every session
+1. Read context/about-me.md, context/now.md, context/preferences.md
+2. Read SCHEMA.md, then index.md, then the last 30 lines of log.md
+3. Only then start the task
+
+## Folder rules (detail in SCHEMA.md and POLICY.md)
+- mine: context/ notes/ writing/ library/  -&gt; read, never edit
+- yours: concepts/ entities/ comparisons/ queries/ topics/ agent/
+- raw/: never edit; you may add a new note to raw/inbox/ (author: agent)
+- log.md: append one line per session, never rewrite a line
+
+## The work rule
+Work ideas come in only as distilled notes in general terms.
+No business secrets, client names or domain data, ever.
+
+## Never
+- edit my sentences or my front matter
+- delete or move a file; propose it in agent/merge-queue/ instead
+- read, write or ask for secrets; keys never live in this vault
+- read a note with class: private unless you run on the Pi</div>
+      </div>
+      <div class="step">
+        <p><strong>Write context/about-me.md, and refresh now.md.</strong> Under 400 words for about-me. Roles, not names. Count with <code>wc -w</code>.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>cat &gt; context/about-me.md &lt;&lt;'EOF'
+---
+id: 2026-12-13-about-me
+type: note
+domain: me
+class: personal
+author: owner
+created: 2026-12-13
+reviewed: 2026-12-13
+publish: false
+tags: [context]
+---
+# About me
+- Role: (one line, general terms, no employer name)
+- Domains I work in: (three to five)
+- How I think: (two lines)
+- Key collaborators, by role: my manager, two peers in product, my team leads
+- Never suggest: (one or two things you are tired of hearing)
+EOF
+wc -w context/about-me.md     # stay under 400
+nano context/now.md           # rewrite for this week, three to five lines</div>
+      </div>
+      <div class="step">
+        <p><strong>Tell the coding agent on the laptop to read the contract first.</strong> Claude Code reads a <code>CLAUDE.md</code> in the folder it starts in; give it one line that points at AGENTS.md rather than a second copy of the rules. Several other coding agents look for <code>AGENTS.md</code> by name already.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop</span>cd ~/Vaults/brain
+echo "Read AGENTS.md first and follow it. It is the contract for this vault." &gt; CLAUDE.md
+echo "- $(date +%F) owner: added AGENTS.md, context/about-me.md, CLAUDE.md pointer" &gt;&gt; log.md</div>
+      </div>
+      <div class="step">
+        <p><strong>Hand context to a chat client.</strong> For a chat-only tool, paste the two files as the first message, or put them in the tool's project instructions so every chat in that project starts with them.</p>
+        <div class="prompt-box good"><span class="label">★ On the laptop, then paste</span>cat context/about-me.md context/now.md | pbcopy
+# paste as the first message, then add:
+Use the two files above as context about me. Do not store them as memory.
+If a question needs something not in them, say so instead of guessing.</div>
+      </div>
+      <div class="step">
+        <p><strong>Ask the five questions to two tools.</strong> Same wording, fresh chat in each. For the coding agent, start it inside the vault so it follows AGENTS.md. Fill in the score card: 2, 1 or 0 per cell, and one line on each difference.</p>
+        <div class="prompt-box good"><span class="label">★ In each tool, one fresh chat</span>Answer briefly, and for each answer name the file it came from:
+1. What am I working on?
+2. What do I believe about [one topic I have notes on]?
+3. Who are my key collaborators, by role?
+4. What did I decide last month?
+5. What am I learning?</div>
+      </div>
+      <div class="step">
+        <p><strong>Run the portable context report in one old personal AI account.</strong> Read the result line by line, correct or delete what is wrong, then save it. Skip company accounts unless your employer's rules clearly allow it.</p>
+        <div class="prompt-box good"><span class="label">★ In the old account</span>Summarise what you know about me from our past conversations and any memory you hold.
+Use exactly these five headings:
+1. What I am working on
+2. What I believe (views I have stated, with rough dates)
+3. My key collaborators, by role only, never by name
+4. Decisions I have made, with rough dates
+5. What I am learning
+Mark anything you are unsure of with (unsure). Do not invent.
+Leave a heading empty if you know nothing. Plain markdown, no preamble.</div>
+        <div class="prompt-box good"><span class="label">★ On the laptop, after your review</span>mkdir -p raw/self-reports
+nano raw/self-reports/2026-12-13-old-account.md   # paste the corrected report
+echo "- $(date +%F) owner: self-report from old account, reviewed" &gt;&gt; log.md</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The shortcut that costs you later</span>Paste "here is who I am" into each new chat, by hand, forever
+Let an agent keep context/about-me.md "up to date" for you
+Clone the personal vault onto the work laptop so the company AI can read it</div>
+
+    <div class="callout tip">
+      <p><strong>Expect the two tools to disagree.</strong> Outputs differ in wording, length and confidence, and a tool with its own memory may mix old beliefs into the answer. That is the finding, not a failure. Note where each answer came from; when a tool cannot name a file, it is answering from somewhere you do not own.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 6</h2>
+      <span class="tag exercise">20 min</span>
+    </div>
+    <ol>
+      <li><strong>Fix the cheapest gap.</strong> Take the lowest row on your score card, find the file that should have answered it, and edit that file. Re-ask just that question in the weaker tool.</li>
+      <li><strong>Make now.md a weekly habit.</strong> Put "rewrite now.md" as the first line of your weekly review. Time it; it should take under five minutes.</li>
+      <li><strong>List three things the old account got wrong</strong> in its self-report before you corrected it. Each one is a belief that would have followed you into every chat in that account.</li>
+      <li><strong>Check the work laptop.</strong> Confirm that no sync client, vault copy or MCP server for the personal vault is on it. Write one work-side idea from this week at home, as a distilled note in general terms.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and builder session 5 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · A coding agent opens the vault cold. What does it read first?</p>
+      <button class="qopt" type="button">A · index.md, so it can find pages fast</button>
+      <button class="qopt" type="button">B · Whichever note best matches the task</button>
+      <button class="qopt" type="button">C · AGENTS.md, which sends it to context/ and then SCHEMA.md, index.md and the last 30 lines of log.md</button>
+      <button class="qopt" type="button">D · The newest file in raw/</button>
+      <p class="qwhy">The contract comes before the map and the news. Rules first, so it knows where it may write; then the index, so it links instead of copying; then the log tail, so it picks up the thread.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Why is context/ written by you and never by an agent?</p>
+      <button class="qopt" type="button">A · Every tool loads it first, so one agent's wrong guess there would steer every other tool</button>
+      <button class="qopt" type="button">B · Agents cannot write markdown front matter</button>
+      <button class="qopt" type="button">C · The files are too large for a model to edit</button>
+      <button class="qopt" type="button">D · context/ is class private and never leaves the Pi</button>
+      <p class="qwhy">context/ is the one statement of who you are that every tool trusts. Agents may propose a change as an inbox note; only you edit it.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · What is the safe default for the work laptop?</p>
+      <button class="qopt" type="button">A · Install the vault and sync there too, so everything is in one place</button>
+      <button class="qopt" type="button">B · Connect the company AI to the vault over MCP</button>
+      <button class="qopt" type="button">C · Copy work documents into raw/ once a week</button>
+      <button class="qopt" type="button">D · Keep the personal vault off it, and bring work-side ideas in later as distilled notes in general terms</button>
+      <p class="qwhy">A managed work device is not yours to fill with personal notes, and work content is not yours to put in a personal vault. The lesson travels; the client, the numbers and the document stay at work.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">AGENTS.md as the entry contract, the session-start ritual, the writer rule</span><span class="note">The case TRD v0.2, sections 3, 6 and 8; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The context folder and any-agent access as a requirement</span><span class="note">The case PRD v0.2, C1 to C3, and its 100-point rubric; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">index.md and log.md as the agent's map and diary</span><span class="note">Karpathy, "LLM Wiki" gist (github.com/karpathy, gist 442a6bf5...), read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Read-only routes for chat clients</span><span class="note">Simon Willison, "The lethal trifecta for AI agents", simonwillison.net, June 2025; Basic Memory (AGPL-3.0), reported, GitHub API 2026-12-13</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The portable context report</span><span class="note">The case setup guide, phase E, "portable context report"; prompt wording constructed for teaching</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Five-question test and score card</span><span class="note">Constructed for teaching from leader session 1; your numbers will differ</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Builder session 5 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Entry contract</b><span>AGENTS.md at the root: what this is, start ritual, folder rules, work rule, never.</span></div>
+      <div class="cheat-item"><b>Start ritual</b><span>context/, then SCHEMA.md, index.md, last 30 lines of log.md. Then the task.</span></div>
+      <div class="cheat-item"><b>context/</b><span>about-me (under 400 words), now (weekly), preferences. You write it; agents read it.</span></div>
+      <div class="cheat-item"><b>Routes in</b><span>Coding agent reads files; chat clients get read-only MCP, project instructions or paste.</span></div>
+      <div class="cheat-item"><b>Switch test</b><span>Same five questions, two tools, a score card. Every miss names a file to fix.</span></div>
+      <div class="cheat-item"><b>Work laptop</b><span>Personal vault stays off it. Work ideas come home as distilled notes in general terms.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Any agent can now read the vault. Session 6 decides what is allowed to enter it: seven sources, one rule (convert to markdown, review, drop into raw/inbox, ingest one batch), and a sensitivity screen that stops a planted client name before it lands.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Builder session 5 of 8 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="b4-sync-and-the-git-exit.html">← Prev: Sync is a pipe, git is the exit</a> &nbsp;·&nbsp; <a href="b6-ingest-through-a-screen.html">Next: Ingest through a screen →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Leader session 4 of 6. Before writing code, search what the best open-source second-brain skills already do. Adopt, borrow, build or skip; a skills bill of materials with one contract per job; and a four-lens review that changed the design, including the lethal trifecta.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Improve the design with top skills - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Leader session 4 of 6. Adopt, borrow, build or skip: licence first, star counts never, and a review panel that removes one leg of the lethal trifecta.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/a4-improve-it-with-skills.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Improve the design with top skills - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Leader session 4 of 6. Search before you build, pin what you adopt, and cut the way out.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Leader session 4 · Improve the design with top skills - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Leader session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Leader track · Session 4 of 6</div>
+    <h1>Improve the design with <span class="accent">top skills</span></h1>
+    <p class="sub">You have a PRD and a tech spec. Before a single line of code, find out what the best open-source second-brain projects already do, decide for each one whether to adopt it, borrow its pattern, build your own or skip the job, and then let a review panel take the spec apart. In the case, that review changed seven things, and one of them closed the most dangerous hole an AI agent can have.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Building</span>
+      <span class="chip audience">Leaders who sign off on build-or-buy</span>
+      <span class="chip audience">No code</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Verdicts, bill of materials, review</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: one decision record</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Session 3 ended with a technical design: principles with tests, zones, data contracts and a harness. A first design is always written from what you already know, so it quietly reinvents things other people have built, tested and argued about in public. Tonight is the cheapest improvement you will ever make to it: an evening of reading other people's work, a verdict for each piece, and an honest review by four lenses that do not care how much you like your own spec.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> One decision record for one job in your own design: three candidate skills scored on licence, last push, size, fit and exit cost, one chosen with its verdict (adopt or borrow), the losers with a reason each, and a "revisit when" line. Plus a review prompt that plays a four-lens panel on your spec, ready to run before session 5.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers adopt, borrow, build, skip</span>
+      <h2>Search before you write a line</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Every job in your design gets one of four verdicts. The verdict is decided by a short chain of questions, and two things you might expect to matter most, popularity and how impressive the demo looks, do not appear in the chain at all.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A decision tree of four questions. One: is this job in your PRD at all? If no, skip. Two: does a maintained skill already do it? If no, build small code of your own to the contract. Three: does its licence let you run it inside your system? MIT yes, AGPL borrow, no licence pattern only; if no, borrow the pattern and write your own code. Four: is it small enough to read and does it fit your contracts? If yes, adopt it: vendor it and pin the version. If no, borrow the idea, not the code. A note says star counts never enter the tree.">
+        <defs>
+          <filter id="a4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="43" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4aH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a4aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a4aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a4aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a4aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a4aN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#a4aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="40" width="380" height="50" rx="6" transform="rotate(-0.4 230 65)" fill="#FDF0F8"/>
+          <rect x="40" y="130" width="380" height="50" rx="6" transform="rotate(0.4 230 155)" fill="#FDF0F8"/>
+          <rect x="40" y="220" width="380" height="50" rx="6" transform="rotate(-0.3 230 245)" fill="#FDF0F8"/>
+          <rect x="40" y="310" width="380" height="50" rx="6" transform="rotate(0.3 230 335)" fill="#FDF0F8"/>
+          <path d="M230 94 L230 126" marker-end="url(#a4aAr)"/>
+          <path d="M230 184 L230 216" marker-end="url(#a4aAr)"/>
+          <path d="M230 274 L230 306" marker-end="url(#a4aAr)"/>
+          <path d="M230 364 L230 396" marker-end="url(#a4aAr)"/>
+          <path d="M424 65 L594 65" marker-end="url(#a4aAr)"/>
+          <path d="M424 155 L594 155" marker-end="url(#a4aAr)"/>
+          <path d="M424 245 L594 245" marker-end="url(#a4aAr)"/>
+          <path d="M424 335 L594 335" marker-end="url(#a4aAr)"/>
+          <rect x="600" y="40" width="250" height="50" rx="6" transform="rotate(0.5 725 65)" fill="#FFFFFF"/>
+          <rect x="600" y="130" width="250" height="50" rx="6" transform="rotate(-0.5 725 155)" fill="#FFFFFF"/>
+          <rect x="600" y="220" width="250" height="50" rx="6" transform="rotate(0.4 725 245)" fill="#F1F8E6"/>
+          <rect x="600" y="310" width="250" height="50" rx="6" transform="rotate(-0.4 725 335)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="40" y="400" width="380" height="50" rx="6" transform="rotate(-0.3 230 425)" fill="#F1F8E6"/>
+        </g>
+
+        <text class="a4aA" x="40" y="24">FOR EACH JOB IN YOUR DESIGN</text>
+
+        <text class="a4aL" x="54" y="61">1 · Is this job in your PRD at all?</text>
+        <text class="a4aS" x="54" y="78">a skill with no job in the spec is a hobby</text>
+        <text class="a4aL" x="54" y="151">2 · Does a maintained skill already do it?</text>
+        <text class="a4aS" x="54" y="168">check last push, open issues, who maintains it</text>
+        <text class="a4aL" x="54" y="241">3 · Does its licence let you run it inside?</text>
+        <text class="a4aS" x="54" y="258">MIT: yes · AGPL: borrow · no licence: pattern only</text>
+        <text class="a4aL" x="54" y="331">4 · Small enough to read, fits your contracts?</text>
+        <text class="a4aS" x="54" y="348">you must be able to read every line you pin</text>
+
+        <text class="a4aA" x="242" y="114">yes</text>
+        <text class="a4aA" x="242" y="204">yes</text>
+        <text class="a4aA" x="242" y="294">yes</text>
+        <text class="a4aA" x="242" y="384">no</text>
+        <text class="a4aA" x="500" y="57">no</text>
+        <text class="a4aA" x="500" y="147">no</text>
+        <text class="a4aA" x="500" y="237">no</text>
+        <text class="a4aA" x="500" y="327">yes</text>
+
+        <text class="a4aH" x="614" y="61">SKIP</text>
+        <text class="a4aS" x="614" y="78">not in the PRD, not in the build</text>
+        <text class="a4aH" x="614" y="151">BUILD</text>
+        <text class="a4aS" x="614" y="168">small code of your own, to contract</text>
+        <text class="a4aH" x="614" y="241">BORROW</text>
+        <text class="a4aS" x="614" y="258">copy the pattern, write your code</text>
+        <text class="a4aW" x="614" y="331">ADOPT</text>
+        <text class="a4aW" x="614" y="348">vendor it, pin the version</text>
+        <text class="a4aH" x="54" y="421">BORROW</text>
+        <text class="a4aS" x="54" y="438">too big to own: take the idea, not the code</text>
+
+        <text class="a4aN" x="40" y="476">star counts never enter the tree: they are as reported on the day, not a verdict on quality</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - four questions decide the verdict; licence and size gate adoption, popularity never does</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Four verdicts, defined<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Adopt</strong> means you vendor the skill into your system and run it as it is, pinned to one version, so an upstream change never reaches you by surprise. <strong>Borrow</strong> means you copy the pattern, the idea of how it solves the problem, and write your own small code to that pattern. <strong>Build</strong> means nobody has solved this job in a form you can use, so you write it, small, to your own contract. <strong>Skip</strong> means the job is not in your PRD, so it is not in your build, however good the demo looked.</p>
+        <p>Adopt is the most expensive verdict, not the cheapest. Everything you adopt is code you are now responsible for, every upgrade is a decision, and every dependency is one more thing to leave one day. Borrow is the default for anything you cannot read in an evening.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Licence decides more than quality does<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Read the licence before the README. An MIT licence lets you run the code inside your system and keep your own code under your own terms. AGPL-3.0 attaches obligations to software that runs with it, including over a network; for a personal system they may never bite, but the honest move is to decide that on purpose rather than discover it later. A repository with no licence at all gives you no right to reuse the code, however public it is: you may learn from the idea, and that is all.</p>
+        <p>The case met all three. Most borrowed projects are MIT. basic-memory, a markdown knowledge graph served over MCP, is AGPL-3.0, so its pattern was borrowed and its code not embedded. notoma has no licence, so it is pattern only.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Star counts are a date, not a grade<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Stars measure attention on the day you looked. The case recorded NousResearch/hermes-agent at 271,237 stars and obsidianmd/obsidian-skills at 58,429, both as reported on 2026-12-13. Those numbers say many people looked; they say nothing about whether the code fits your contracts, whether it was pushed last week or last year, or how long it would take you to rip it out.</p>
+        <p>Write a star count down only with its date, and never let it break a tie. The questions that do decide a verdict are in the tree: is the job in the PRD, is it maintained, does the licence allow it, can you read it, does it fit.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The runner-up that was borrowed, not installed.</strong> In the case PRD, Basic Memory scored 83 of 100, second only to the plain markdown and git spine at 87 (both labelled as pre-test estimates). A high score could have meant "install it". The licence check said otherwise: AGPL-3.0, so the case took its idea, serving a markdown graph to any agent over MCP, and left the code where it was. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the skills bill of materials</span>
+      <h2>One contract per job, a skill in each socket</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A bill of materials lists every outside part in a build with its verdict, licence and last push. The trick that keeps it from becoming lock-in of a new kind is the order: write the job contracts first, then let skills fill them. A skill that stops being maintained is swapped; the contract it filled does not change.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A band across the top: your own code around every job, the scheduler, run ledger, write gate and morning report. Below, seven rows. Each row has a fixed job contract on the left, a dashed swappable connection, a skill in the middle and a verdict on the right. Ingest, file in and raw note out: hermes llm-wiki plus defuddle, adopt. Compile, raw in and a concepts page out: hermes llm-wiki plus obsidian-markdown, adopt. Link, page in and Related block out: hermes llm-wiki cascade update with an own marked-block writer, adopt. Lint, vault in and issue list out: the llm-wiki lint order plus own scripts including the karpathy-llm-wiki grounding check, adopt. Merge, duplicates in and proposal out: an own prompt using the obsidian-second-brain redirect pattern, borrow. Perspectives, the week in and a viewpoints note out: an own prompt on contested fields with three expert lenses, build. Ask, a question in and a cited answer out: the librarian profile with a read-only vault MCP, basic-memory as the pattern only, borrow.">
+        <defs>
+          <filter id="a4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="57" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a4bH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a4bL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a4bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a4bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a4bB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a4bN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#a4bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="30" width="800" height="44" rx="6" transform="rotate(-0.2 440 52)" fill="#FDF0F8"/>
+          <rect x="40" y="110" width="220" height="38" rx="5" transform="rotate(-0.5 150 129)" fill="#FFFFFF"/>
+          <rect x="40" y="156" width="220" height="38" rx="5" transform="rotate(0.5 150 175)" fill="#FFFFFF"/>
+          <rect x="40" y="202" width="220" height="38" rx="5" transform="rotate(-0.4 150 221)" fill="#FFFFFF"/>
+          <rect x="40" y="248" width="220" height="38" rx="5" transform="rotate(0.4 150 267)" fill="#FFFFFF"/>
+          <rect x="40" y="294" width="220" height="38" rx="5" transform="rotate(-0.5 150 313)" fill="#FFFFFF"/>
+          <rect x="40" y="340" width="220" height="38" rx="5" transform="rotate(0.5 150 359)" fill="#FFFFFF"/>
+          <rect x="40" y="386" width="220" height="38" rx="5" transform="rotate(-0.4 150 405)" fill="#FFFFFF"/>
+          <path d="M264 129 L332 129" stroke-dasharray="6 5"/>
+          <path d="M264 175 L332 175" stroke-dasharray="6 5"/>
+          <path d="M264 221 L332 221" stroke-dasharray="6 5"/>
+          <path d="M264 267 L332 267" stroke-dasharray="6 5"/>
+          <path d="M264 313 L332 313" stroke-dasharray="6 5"/>
+          <path d="M264 359 L332 359" stroke-dasharray="6 5"/>
+          <path d="M264 405 L332 405" stroke-dasharray="6 5"/>
+          <rect x="336" y="110" width="330" height="38" rx="5" transform="rotate(0.3 501 129)" fill="#FFFFFF"/>
+          <rect x="336" y="156" width="330" height="38" rx="5" transform="rotate(-0.3 501 175)" fill="#FFFFFF"/>
+          <rect x="336" y="202" width="330" height="38" rx="5" transform="rotate(0.3 501 221)" fill="#FFFFFF"/>
+          <rect x="336" y="248" width="330" height="38" rx="5" transform="rotate(-0.3 501 267)" fill="#FFFFFF"/>
+          <rect x="336" y="294" width="330" height="38" rx="5" transform="rotate(0.3 501 313)" fill="#FFFFFF"/>
+          <rect x="336" y="340" width="330" height="38" rx="5" transform="rotate(-0.3 501 359)" fill="#FFFFFF"/>
+          <rect x="336" y="386" width="330" height="38" rx="5" transform="rotate(0.3 501 405)" fill="#FFFFFF"/>
+          <rect x="690" y="110" width="150" height="38" rx="5" transform="rotate(-0.6 765 129)" fill="#F1F8E6"/>
+          <rect x="690" y="156" width="150" height="38" rx="5" transform="rotate(0.6 765 175)" fill="#FDF0F8"/>
+          <rect x="690" y="202" width="150" height="38" rx="5" transform="rotate(-0.6 765 221)" fill="#FDF0F8"/>
+          <rect x="690" y="248" width="150" height="38" rx="5" transform="rotate(0.6 765 267)" fill="#FDF0F8"/>
+          <rect x="690" y="294" width="150" height="38" rx="5" transform="rotate(-0.6 765 313)" fill="#FDF0F8"/>
+          <rect x="690" y="340" width="150" height="38" rx="5" transform="rotate(0.6 765 359)" fill="#F1F8E6"/>
+          <rect x="690" y="386" width="150" height="38" rx="5" transform="rotate(-0.6 765 405)" fill="#FDF0F8"/>
+        </g>
+
+        <text class="a4bH" x="440" y="57" text-anchor="middle">your own code around every job: scheduler, run ledger, write gate, morning report</text>
+
+        <text class="a4bA" x="40" y="98">JOB · fixed contract</text>
+        <text class="a4bA" x="336" y="98">SKILL · swappable</text>
+        <text class="a4bA" x="690" y="98">VERDICT</text>
+
+        <text class="a4bL" x="52" y="125">ingest</text>
+        <text class="a4bS" x="52" y="140">file in, raw/ note out</text>
+        <text class="a4bL" x="52" y="171">compile</text>
+        <text class="a4bS" x="52" y="186">raw/ in, concepts/ page out</text>
+        <text class="a4bL" x="52" y="217">link</text>
+        <text class="a4bS" x="52" y="232">page in, Related block out</text>
+        <text class="a4bL" x="52" y="263">lint</text>
+        <text class="a4bS" x="52" y="278">vault in, issue list out</text>
+        <text class="a4bL" x="52" y="309">merge</text>
+        <text class="a4bS" x="52" y="324">duplicates in, proposal out</text>
+        <text class="a4bL" x="52" y="355">perspectives</text>
+        <text class="a4bS" x="52" y="370">week in, viewpoints note out</text>
+        <text class="a4bL" x="52" y="401">ask</text>
+        <text class="a4bS" x="52" y="416">question in, cited answer out</text>
+
+        <text class="a4bL" x="348" y="125">hermes llm-wiki + defuddle</text>
+        <text class="a4bS" x="348" y="140">ingest step; defuddle cleans web clips</text>
+        <text class="a4bL" x="348" y="171">hermes llm-wiki + obsidian-markdown</text>
+        <text class="a4bS" x="348" y="186">valid links and front matter</text>
+        <text class="a4bL" x="348" y="217">hermes llm-wiki cascade update</text>
+        <text class="a4bS" x="348" y="232">own marked-block writer, claude-obsidian checks</text>
+        <text class="a4bL" x="348" y="263">llm-wiki lint order + own scripts</text>
+        <text class="a4bS" x="348" y="278">grounding check from karpathy-llm-wiki</text>
+        <text class="a4bL" x="348" y="309">own prompt, redirect pattern</text>
+        <text class="a4bS" x="348" y="324">from obsidian-second-brain; queued for your yes</text>
+        <text class="a4bL" x="348" y="355">own prompt on contested fields</text>
+        <text class="a4bS" x="348" y="370">plus three expert lenses, once a week</text>
+        <text class="a4bL" x="348" y="401">librarian profile + read-only vault MCP</text>
+        <text class="a4bS" x="348" y="416">basic-memory (AGPL-3.0) as the pattern only</text>
+
+        <text class="a4bB" x="765" y="133" text-anchor="middle">ADOPT</text>
+        <text class="a4bB" x="765" y="179" text-anchor="middle">ADOPT</text>
+        <text class="a4bB" x="765" y="225" text-anchor="middle">ADOPT</text>
+        <text class="a4bB" x="765" y="271" text-anchor="middle">ADOPT</text>
+        <text class="a4bA" x="765" y="317" text-anchor="middle">BORROW</text>
+        <text class="a4bA" x="765" y="363" text-anchor="middle">BUILD</text>
+        <text class="a4bA" x="765" y="409" text-anchor="middle">BORROW</text>
+
+        <text class="a4bN" x="40" y="446">swap a skill and the contract stays; pairing from the case TRD job-to-skill map</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - contracts are fixed, skills plug in and out, and your own small code holds them together</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The case bill of materials<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Seven outside projects made the list, each with one verdict. Licences are as read on GitHub on 2026-12-13; re-check them on the day you decide, because licences change too.</p>
+        <ul>
+          <li><strong>NousResearch/hermes-agent</strong> (MIT): adopt. Profiles, skills, cron and MCP in one agent runtime, pinned to one version.</li>
+          <li><strong>obsidianmd/obsidian-skills</strong> (MIT): adopt. obsidian-markdown, obsidian-bases and defuddle, so agents write notes the app reads correctly.</li>
+          <li><strong>claude-obsidian</strong> (MIT): borrow fingerprint-checked, journaled writes.</li>
+          <li><strong>obsidian-second-brain</strong> (MIT): borrow the maintenance cadence and merge-into-a-redirect.</li>
+          <li><strong>karpathy-llm-wiki</strong> (MIT): borrow the grounding invariant.</li>
+          <li><strong>My-Brain-Is-Full-Crew</strong> (MIT): borrow guard hooks that exit with code 2.</li>
+          <li><strong>basic-memory</strong> (AGPL-3.0): borrow the MCP pattern, embed nothing.</li>
+        </ul>
+        <p>Two adopts and five borrows. That ratio is the point: most of the value in other people's work is the idea, and ideas carry no upgrade bill.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Jobs are fixed, skills are swappable<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Write each job as a contract before you shop: what goes in, what comes out, which folder it may write, how it reports. Ingest, compile, link, lint, merge, perspectives and ask each get one line. Then a skill is just whatever fills that line today. If hermes-agent stopped being maintained next year, the perspectives job would still say "week in, viewpoints note out", and a cron job plus a prompt could fill it the same afternoon.</p>
+        <p>This is the lock-in argument from session 1 applied to your own build. Files are the product; tools are pipes, viewers and workers; and now skills are parts in sockets. None of them is allowed to become home.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What each borrowed pattern actually buys<span class="mini">5 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <ul>
+          <li><strong>Fingerprint-checked writes.</strong> Before an agent writes a file, it checks the file is byte-for-byte what it read. If you edited it in between, the write stops instead of overwriting your words.</li>
+          <li><strong>Merge into a redirect.</strong> Two notes on the same idea become one; the other keeps a single line pointing at the survivor, so no old link breaks.</li>
+          <li><strong>The grounding invariant.</strong> Every number, date and quote in an agent-written page must appear verbatim in its source. A script can check it, so a model cannot quietly invent one.</li>
+          <li><strong>Guard hooks with exit code 2.</strong> A small check runs before each tool call; exit code 2 blocks the call. Rules live in code, not in a prompt the model may ignore.</li>
+          <li><strong>A markdown graph over MCP.</strong> Any agent that speaks MCP can read the vault, so access lock-in from session 1 does not return through the back door.</li>
+        </ul>
+        <p>One honest gap: running hermes-agent on the Pi itself is not yet verified in the case. Adopt is a plan until the Pi spike in session 5 shows it runs.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A writer rule that needed a borrowed part.</strong> The case spec already said the agent never edits the owner's sentences: it writes its own files stamped author: agent and one marked "Related" block. The bill of materials showed how to enforce that rather than hope for it: fingerprint-checked writes stop the agent if the file changed, and a guard hook blocks any write outside its own folders. A real build, anonymised.</p>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>Writing skills is its own craft.</strong> Choosing, pinning and upgrading skills for one system is the job here. How to write and organise skills well lives in <a href="https://phoebefu6.github.io/learn-skills-library-with-phoebe/">learn-skills-library-with-phoebe</a> and <a href="https://phoebefu6.github.io/learn-claude-skills-with-phoebe/">learn-claude-skills-with-phoebe</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers a review panel as a design tool</span>
+      <h2>Four lenses on one spec</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A spec you wrote yourself has your blind spots built in. The case ran TRD v0.1 past a review panel and read the result through four lenses: security, evals, scope and knowledge practice. Seven changes came out, and version 0.2 is the design the builder track follows. The biggest one closes a hole with a name.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The lethal trifecta drawn as a triangle. Top corner: private data, the vault with your notes and context. Bottom left: untrusted content, web pages, PDFs and exports. Bottom right, dashed: a way out, any write to the internet. The two edges that reach the way-out corner are cut. Inside the triangle: all three together means exfiltration risk. A panel on the right shows the curator after review: it keeps private data and untrusted content because it must read both, it cuts the way out, its network reaches the model API only, the morning report is written by a script, and the private class never leaves the Pi.">
+        <defs>
+          <filter id="a4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="61" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a4cH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a4cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a4cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a4cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a4cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a4cB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a4cN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#a4cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M250 90 L150 266"/>
+          <path d="M350 90 L385 152"/>
+          <path d="M412 199 L450 266"/>
+          <path d="M234 298 L280 298"/>
+          <path d="M322 298 L366 298"/>
+          <rect x="200" y="30" width="200" height="56" rx="6" transform="rotate(-0.5 300 58)" fill="#FDF0F8"/>
+          <rect x="30" y="270" width="200" height="56" rx="6" transform="rotate(0.5 130 298)" fill="#FDF0F8"/>
+          <rect x="370" y="270" width="200" height="56" rx="6" transform="rotate(-0.5 470 298)" fill="#FFFFFF" stroke-dasharray="7 6"/>
+          <rect x="418" y="164" width="56" height="24" rx="4" transform="rotate(0.8 446 176)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="600" y="30" width="250" height="296" rx="8" transform="rotate(0.3 725 178)" fill="#F1F8E6"/>
+        </g>
+
+        <text class="a4cL" x="300" y="54" text-anchor="middle">private data</text>
+        <text class="a4cS" x="300" y="72" text-anchor="middle">the vault: notes, context</text>
+        <text class="a4cL" x="130" y="294" text-anchor="middle">untrusted content</text>
+        <text class="a4cS" x="130" y="312" text-anchor="middle">web pages, PDFs, exports</text>
+        <text class="a4cL" x="470" y="294" text-anchor="middle">a way out</text>
+        <text class="a4cS" x="470" y="312" text-anchor="middle">any write to the internet</text>
+
+        <text class="a4cW" x="446" y="181" text-anchor="middle">CUT</text>
+        <text class="a4cA" x="301" y="318" text-anchor="middle">cut</text>
+        <text class="a4cN" x="300" y="210" text-anchor="middle">all three = exfiltration risk</text>
+
+        <text class="a4cH" x="616" y="56">the curator after review</text>
+        <text class="a4cS" x="616" y="84">keeps: private data (it must read)</text>
+        <text class="a4cS" x="616" y="110">keeps: untrusted content (ingest)</text>
+        <text class="a4cB" x="616" y="142">cuts: the way out</text>
+        <text class="a4cS" x="616" y="170">network: the model API only</text>
+        <text class="a4cS" x="616" y="196">no web fetch, no email, no posting</text>
+        <text class="a4cS" x="616" y="222">morning report written by a script</text>
+        <text class="a4cS" x="616" y="248">model proposes, code applies</text>
+        <text class="a4cS" x="616" y="274">private class never leaves the Pi</text>
+
+        <text class="a4cN" x="30" y="356">remove one leg and an injected instruction has nowhere to send what it finds</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the curator must read your notes and untrusted pages, so the leg it loses is the way out</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the review changed, v0.1 to v0.2<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each change is listed under the lens that would raise it. The lenses are roles anyone can play, not quotations from anyone.</p>
+        <ul>
+          <li><strong>Security lens: model proposes, code applies.</strong> The model returns a changeset; plain code checks and applies it. The agent holds no write tool.</li>
+          <li><strong>Security lens: egress to the model API only.</strong> The curator can reach the model API and nothing else; the morning report is written by a script, not sent by the model.</li>
+          <li><strong>Security lens: a third data class, private.</strong> Health, family and money never leave the Pi.</li>
+          <li><strong>Evals lens: autonomy is earned, L0 to L2.</strong> L0 proposes only; L1 writes its own folders after an 80 percent keep rate over 2 weeks and 30+ rated items; L2 may touch the Related block after 4 weeks clean.</li>
+          <li><strong>Knowledge practice lens: evals from your own labels.</strong> Read 50 of your own notes first, then write what "good" means from them, not from a benchmark.</li>
+          <li><strong>Scope lens: nano-brain first.</strong> A one-evening prototype on the Mac plus a Pi spike before the build; the upgrade loop runs quarterly first.</li>
+          <li><strong>Scope lens: vectors only on a measured gap.</strong> No vector search until retrieval tests show plain files and an index fall short.</li>
+        </ul>
+        <p>All of these are design decisions and targets. None has been measured yet; sessions 5 and 6 plan how they will be.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The lethal trifecta, and which leg to cut<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Simon Willison named it in June 2025: an AI agent that has access to private data, is exposed to untrusted content, and has a way to send data out can be tricked by text hidden in that content into leaking the data. The model cannot reliably tell your instructions from an attacker's, so the only safe design removes one of the three.</p>
+        <p>For a second-brain curator the choice is forced. Reading your notes is its whole job, and ingesting web pages and exports means reading untrusted text. So the leg that goes is the way out: network to the model API only, no tool that fetches, emails or posts, and a report produced by a script from files on disk. A planted instruction can still say "send this somewhere"; there is simply nowhere for it to go.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Run a panel without a panel<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>You do not need four experts in a room. You need four questions asked hard, by something that has not fallen in love with your spec. An AI can play each lens if you forbid praise and force it to name a section, a failure and a change. The build-along prompt does exactly that.</p>
+        <p>Read the output the way you would read a real review: accept, reject or defer each point in writing. A review whose points are not logged changes nothing. The case's change list above is the logged result, which is why v0.2 can say what changed and why.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The report that stopped being a messenger.</strong> In TRD v0.1 the curator wrote and delivered its own morning summary, which quietly gave a model that reads untrusted pages a way out. The review moved delivery to a script that only reads files the curator left on disk. Same morning report, one tap to read it, one leg fewer. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Write one decision record</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">No code. Pick one job from the design you wrote in session 3, find three candidates for it, score them, and write the decision down so that future you, or a reviewer, can see why. A decision record is short, dated and kept next to the spec. Then queue the four-lens review for homework.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A decision record card. Header: record number, job, status and date. A context line: which job, which contract, what the PRD requires. A scoring table with three candidate rows and columns for licence, last push, size, fit, exit cost and total. Three boxes at the bottom: chosen, with the candidate and its verdict, adopt or borrow; rejected, each loser with one reason; revisit when, a date or a trigger you can see.">
+        <defs>
+          <filter id="a4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="73" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a4dH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a4dL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a4dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a4dW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a4dA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a4dB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a4dN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#a4dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="20" width="820" height="370" rx="10" transform="rotate(-0.2 440 205)" fill="#FFFFFF"/>
+          <rect x="40" y="34" width="800" height="40" rx="6" transform="rotate(0.2 440 54)" fill="#FDF0F8"/>
+          <rect x="40" y="130" width="800" height="30" rx="5" transform="rotate(-0.2 440 145)" fill="#F1F8E6"/>
+          <rect x="40" y="164" width="800" height="30" rx="5" transform="rotate(0.2 440 179)" fill="#FFFFFF"/>
+          <rect x="40" y="198" width="800" height="30" rx="5" transform="rotate(-0.2 440 213)" fill="#FFFFFF"/>
+          <rect x="40" y="232" width="800" height="30" rx="5" transform="rotate(0.2 440 247)" fill="#FFFFFF"/>
+          <path d="M244 134 L244 260"/>
+          <path d="M344 134 L344 260"/>
+          <path d="M454 134 L454 260"/>
+          <path d="M554 134 L554 260"/>
+          <path d="M654 134 L654 260"/>
+          <path d="M754 134 L754 260"/>
+          <rect x="48" y="286" width="250" height="78" rx="6" transform="rotate(-0.5 173 325)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="318" y="286" width="250" height="78" rx="6" transform="rotate(0.5 443 325)" fill="#FFFFFF"/>
+          <rect x="588" y="286" width="250" height="78" rx="6" transform="rotate(-0.5 713 325)" fill="#F1F8E6"/>
+        </g>
+
+        <text class="a4dH" x="54" y="59">DR-001 · job: ____ · status: proposed · date: ____</text>
+
+        <text class="a4dA" x="48" y="98">CONTEXT</text>
+        <text class="a4dS" x="48" y="116">which job, which contract, what the PRD requires of it</text>
+
+        <text class="a4dH" x="52" y="150">candidate</text>
+        <text class="a4dH" x="256" y="150">licence</text>
+        <text class="a4dH" x="356" y="150">last push</text>
+        <text class="a4dH" x="466" y="150">size</text>
+        <text class="a4dH" x="566" y="150">fit</text>
+        <text class="a4dH" x="666" y="150">exit cost</text>
+        <text class="a4dH" x="766" y="150">total</text>
+
+        <text class="a4dL" x="52" y="184">candidate A</text>
+        <text class="a4dS" x="256" y="184">0-2</text>
+        <text class="a4dS" x="356" y="184">0-2</text>
+        <text class="a4dS" x="466" y="184">0-2</text>
+        <text class="a4dS" x="566" y="184">0-2</text>
+        <text class="a4dS" x="666" y="184">0-2</text>
+        <text class="a4dS" x="766" y="184">/10</text>
+        <text class="a4dL" x="52" y="218">candidate B</text>
+        <text class="a4dS" x="766" y="218">/10</text>
+        <text class="a4dL" x="52" y="252">candidate C</text>
+        <text class="a4dS" x="766" y="252">/10</text>
+
+        <text class="a4dW" x="62" y="312">CHOSEN</text>
+        <text class="a4dW" x="62" y="334">name + adopt or borrow</text>
+        <text class="a4dH" x="332" y="312">REJECTED</text>
+        <text class="a4dS" x="332" y="334">each loser, with one reason</text>
+        <text class="a4dB" x="602" y="312">REVISIT WHEN</text>
+        <text class="a4dS" x="602" y="334">a date, or a trigger you can see</text>
+
+        <text class="a4dN" x="30" y="412">score 0 to 2 per column (a teaching rubric, constructed); one record per decision, kept next to the spec</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the record is short on purpose: a table, one choice, the losers named, and the day you will look again</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Pick one job and write its contract in one line.</strong> Take it from your session 3 spec: what goes in, what comes out, which folder it may write. "Link: page in, Related block out, writes only the marked block" is a contract; "make my notes smarter" is not.</p>
+      </div>
+      <div class="step">
+        <p><strong>Find three candidates.</strong> Ask an AI for a long list, then open each repository yourself and read the licence file and the date of the last commit. Do not copy those two facts from the AI's answer.</p>
+        <div class="prompt-box good"><span class="label">★ Shortlist prompt</span>My second-brain design has this job contract:
+[paste the one-line contract]
+List up to eight open-source skills, plugins or small tools that already do this job
+for plain markdown files. For each: repository URL, one line on how it solves the job,
+and the size you expect (one file, a plugin, a whole app).
+Do not rank them. Do not report star counts. I will check licence and last push myself.</div>
+      </div>
+      <div class="step">
+        <p><strong>Score three on five columns, 0 to 2 each.</strong> Licence (2 = MIT or similar, 1 = AGPL or similar obligations, 0 = none). Last push (2 = this quarter, 0 = over a year). Size (2 = you can read it in an evening). Fit (2 = matches your contract as is). Exit cost (2 = remove it in an afternoon). The rubric is a teaching construct; change the weights if your PRD says otherwise.</p>
+        <div class="prompt-box good"><span class="label">★ One row, filled in (constructed)</span>candidate | licence | last push | size | fit | exit cost | total
+Tool A    | 2 (MIT) | 2         | 1    | 1   | 2         | 8/10
+Your numbers will differ.</div>
+      </div>
+      <div class="step">
+        <p><strong>Write the record.</strong> Chosen, with its verdict. Rejected, each with one reason. Revisit when: a date or a visible trigger, such as "the last push is older than six months" or "the licence changes". Keep it next to your spec.</p>
+        <div class="prompt-box good"><span class="label">★ Decision record template</span>DR-001 · job: [name] · status: proposed · date: [today]
+Context: [contract] - required by PRD [requirement id]
+Scores: [the table]
+Chosen: [candidate] - verdict: [adopt, pinned to version X | borrow the pattern]
+Rejected: [candidate] because [one reason]; [candidate] because [one reason]
+Revisit when: [date or trigger]</div>
+      </div>
+      <div class="step">
+        <p><strong>Queue the four-lens review of your whole spec.</strong> Run it before session 5. Log every point as accept, reject or defer.</p>
+        <div class="prompt-box good"><span class="label">★ Four-lens review panel</span>You are a review panel of four lenses. Review the technical design below.
+Lens 1, security: find any agent that has private data, untrusted content AND a way
+to send data out. Name the leg to remove.
+Lens 2, evals: for every quality target, how will it be measured, and from whose labels?
+Lens 3, scope: what can be cut or delayed until a test shows it is needed?
+Lens 4, knowledge practice: where does the design change the owner's own words or
+add weekly effort beyond 15 minutes?
+Rules: no praise. Each point names a section, the failure it would cause, and one change.
+Maximum five points per lens. End with the three changes you would make first.
+
+[paste your spec]</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The decision that cannot be reviewed</span>Using Tool A, it has the most stars &amp; everyone recommends it.
+(no contract, no licence check, no losers, no date to look again)</div>
+
+    <div class="callout tip">
+      <p><strong>Small, dated, reversible.</strong> A decision record takes ten minutes and saves the argument you would otherwise have with yourself in six months. It also keeps the second promise: a design built from parts you can read and remove is one that stays under 15 minutes a week to run.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">40 min</span>
+    </div>
+    <ol>
+      <li><strong>Finish DR-001</strong> for the job you picked, with licence and last push checked on the repository page yourself.</li>
+      <li><strong>Draft your bill of materials:</strong> every job in your spec, the skill or code that fills it today, and its verdict. Expect your own code around every one of them, even the adopted ones.</li>
+      <li><strong>Run the four-lens review prompt</strong> on your spec and log each point as accept, reject or defer. Bump the spec version and list what changed.</li>
+      <li><strong>Find your trifecta:</strong> for every agent in your design, mark which of the three legs it has. Where all three are present, write down the leg you will cut.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and leader session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · A well-maintained repository solves your "ask" job neatly, but it is licensed AGPL-3.0. What did the case do with a project like this?</p>
+      <button class="qopt" type="button">A · Adopt it and pin the version, since it scored well</button>
+      <button class="qopt" type="button">B · Borrow the pattern and write its own small code, embedding nothing</button>
+      <button class="qopt" type="button">C · Skip the job entirely</button>
+      <button class="qopt" type="button">D · Fork it and remove the licence file</button>
+      <p class="qwhy">AGPL attaches obligations to software that runs with it. Borrowing the idea keeps your own code under your own terms. Removing a licence file removes nothing legally.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · The curator must read your private notes and ingest untrusted web pages. Which leg of the lethal trifecta should the design cut?</p>
+      <button class="qopt" type="button">A · Private data, by hiding the vault from it</button>
+      <button class="qopt" type="button">B · Untrusted content, by never ingesting web pages</button>
+      <button class="qopt" type="button">C · None, a well-written system prompt is enough</button>
+      <button class="qopt" type="button">D · The way out: network to the model API only, and a script writes the report</button>
+      <p class="qwhy">Reading notes and untrusted pages is the curator's job, so those legs stay. A prompt cannot reliably separate your instructions from planted ones; removing the way out means a planted instruction has nowhere to send anything.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · Why is a star count not a verdict?</p>
+      <button class="qopt" type="button">A · It measures attention on the day you looked, not licence, maintenance, fit or exit cost</button>
+      <button class="qopt" type="button">B · Star counts are always faked</button>
+      <button class="qopt" type="button">C · Only projects under 1,000 stars are safe to adopt</button>
+      <button class="qopt" type="button">D · Stars only count for paid tools</button>
+      <p class="qwhy">Record a star count only with its date, as reported. The verdict comes from the tree: is the job in the PRD, is it maintained, does the licence allow it, can you read it, does it fit.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Adopt, borrow, build, skip; the skills bill of materials and the job-to-skill map</span><span class="note">The case TRD v0.2, sections 10, 16 and 17; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The seven changes from TRD v0.1 to v0.2, keep-rate thresholds for L1 and L2</span><span class="note">The case TRD v0.2 review change list; design targets, not measured results</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The lethal trifecta: private data, untrusted content, a way out</span><span class="note">Simon Willison, "The lethal trifecta for AI agents", simonwillison.net, June 2025</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Licences of borrowed projects; hermes-agent 271,237 and obsidian-skills 58,429 stars</span><span class="note">Reported: GitHub, as read 2026-12-13; NousResearch/hermes-agent, GitHub, star count as reported 2026-12-13</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Basic Memory 83 and the markdown + git spine 87</span><span class="note">The case PRD v0.2; labelled by the case itself as pre-test estimates</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The 0-2 scoring rubric, the four lenses as roles, the example scores</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Leader session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Four verdicts</b><span>Adopt (vendor, pin), borrow (pattern, own code), build (small, to contract), skip (not in the PRD).</span></div>
+      <div class="cheat-item"><b>Licence first</b><span>MIT: may adopt. AGPL: borrow on purpose. No licence: pattern only.</span></div>
+      <div class="cheat-item"><b>Stars are a date</b><span>"As reported on the day". Never a verdict, never a tiebreak.</span></div>
+      <div class="cheat-item"><b>Contracts before skills</b><span>One contract per job. Skills fill sockets and can be swapped.</span></div>
+      <div class="cheat-item"><b>Lethal trifecta</b><span>Private data + untrusted content + a way out. Remove one leg; for a curator, cut the way out.</span></div>
+      <div class="cheat-item"><b>Decision record</b><span>Scores, chosen, rejected with reasons, revisit when. Ten minutes, kept next to the spec.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>A reviewed design is still a design. Session 5 makes it happen: a build order where every stage ends with something that works alone, the nano-brain prototype and the Pi spike first, proofs of concept with pass lines and 90-minute time boxes, and a guard against the Pi becoming a hobby.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Leader session 4 of 6 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a3-the-tech-spec.html">← Prev: The tech spec</a> &nbsp;·&nbsp; <a href="a5-make-it-happen.html">Next: Make it happen →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

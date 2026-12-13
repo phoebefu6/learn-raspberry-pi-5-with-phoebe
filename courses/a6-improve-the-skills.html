@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Leader session 6 of 6. A second brain that only runs is not enough; it has to get better without becoming a second job. Evals built from your own judgment, autonomy earned one job at a time, and a monthly upgrade loop that tries every new skill on a shadow copy before it touches your notes.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Skills that improve themselves - learn raspberry pi 5 with phoebe">
+<meta property="og:description" content="Leader session 6 of 6. Read 50 notes before you pick a metric, let each job earn its autonomy, and gate every upgrade on your golden questions, your keep rate and your yes.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/courses/a6-improve-the-skills.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skills that improve themselves - learn raspberry pi 5 with phoebe">
+<meta name="twitter:description" content="Leader session 6 of 6. Your labels, earned autonomy, and an upgrade loop with a gate.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-raspberry-pi-5-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Leader session 6 · Skills that improve themselves - learn raspberry pi 5 with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-raspberry-pi-5-with-phoebe</a> / Leader session 6 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Raspberry Pi 5 with Phoebe · Leader track · Session 6 of 6</div>
+    <h1>Skills that <span class="accent">improve</span> themselves</h1>
+    <p class="sub">The plan from session 5 gets you a system that runs. Tonight is about the one after it: a system that gets better every month without asking for more of your time. Three pieces carry it. Evals built from your own judgment rather than a borrowed metric, autonomy that each agent job earns and can lose, and an upgrade loop that tries every new skill on a shadow copy before it is allowed near your notes. All of it has to fit inside one tap a day and under 15 minutes a week.</p>
+    <div class="chip-row">
+      <span class="chip level">🔴 Deep end</span>
+      <span class="chip audience">Leaders who own an AI system after launch</span>
+      <span class="chip audience">No code</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Evals, autonomy, upgrades</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: your eval and upgrade policy</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Every agent system decays the same way. The first week, you read everything it writes. By week three you skim. By week six the notes pile up unread, a few of them are quietly wrong, and you no longer trust any of them. The fix is not a smarter model. It is a small, boring loop: you judge a little every day, the judgments become checks, the checks decide how much freedom each job gets, and any upgrade has to beat the numbers you already have. This is the leader capstone, so it ties the whole track together: the PRD said what "good" means, the tech spec made it testable, and tonight makes it self-correcting.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = you make the artifact</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> An eval and upgrade policy for your own second brain on one page: a label sheet ready for your first 50 agent notes, the three failure types you expect to find, a promotion rule for each agent job, and an upgrade policy that names the cadence, the shadow trial length, the pass line and who says yes. That person is you.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers evals from your own judgment</span>
+      <h2>Read 50 notes before you pick a metric</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The tempting move is to grab a ready-made score: relevance, faithfulness, some benchmark from a blog post. The professional move is the opposite. Error analysis comes first: you read what the agent actually wrote, label it, and only then decide what to measure. The failures you find in your own notes are rarely the ones a generic metric was built for.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three stages left to right. Label stream: the morning report, one tap per agent note, keep, fix or reject plus a one-word reason, the first 50 read in full. Failure taxonomy: invented number, shallow summary, wrong link, missed duplicate. Checks: code checks whether a number appears in the source, a targeted eval for shallow summaries, code checks the link target exists, code checks for a near-match title. Below, keep rate equals kept over rated, on a scale from 0 to 100 with 80 marked as the line for L1. A model judge is allowed only after it agrees with you on 85 percent of 50 held-out notes. Golden questions: 20 you write, 3 must return not in the brain, target 17 of 20.">
+        <defs>
+          <filter id="a6aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="61" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6aH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a6aL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a6aS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a6aB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a6aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a6aA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a6aN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <text class="a6aA" x="30" y="24">1 · LABEL STREAM</text>
+        <text class="a6aA" x="320" y="24">2 · FAILURE TAXONOMY</text>
+        <text class="a6aA" x="610" y="24">3 · CHECKS</text>
+
+        <g filter="url(#a6aSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="36" width="240" height="150" rx="6" transform="rotate(-0.4 150 111)" fill="#FDF0F8"/>
+          <rect x="44" y="88" width="60" height="26" rx="5" fill="#F1F8E6"/>
+          <rect x="114" y="88" width="60" height="26" rx="5" fill="#FFFFFF"/>
+          <rect x="184" y="88" width="72" height="26" rx="5" fill="#FFFFFF"/>
+          <path d="M274 111 L314 111" marker-end="url(#a6aAr)"/>
+          <rect x="320" y="36" width="250" height="150" rx="6" transform="rotate(0.4 445 111)" fill="#FFFFFF"/>
+          <path d="M574 56 L604 56" marker-end="url(#a6aAr)"/>
+          <path d="M574 84 L604 84" marker-end="url(#a6aAr)"/>
+          <path d="M574 112 L604 112" marker-end="url(#a6aAr)"/>
+          <path d="M574 140 L604 140" marker-end="url(#a6aAr)"/>
+          <rect x="610" y="36" width="240" height="150" rx="6" transform="rotate(-0.3 730 111)" fill="#FFFFFF"/>
+          <rect x="30" y="206" width="212" height="26" rx="5" transform="rotate(-0.4 136 219)" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="30" y="244" width="600" height="26" rx="5" fill="#FFFFFF"/>
+          <rect x="510" y="244" width="120" height="26" rx="5" fill="#F1F8E6"/>
+          <path d="M510 238 L510 276"/>
+          <rect x="660" y="206" width="190" height="70" rx="6" transform="rotate(0.5 755 241)" fill="#FDF0F8"/>
+        </g>
+
+        <text class="a6aL" x="44" y="58">morning report</text>
+        <text class="a6aS" x="44" y="76">one tap per agent note</text>
+        <text class="a6aB" x="74" y="105" text-anchor="middle">keep</text>
+        <text class="a6aL" x="144" y="105" text-anchor="middle">fix</text>
+        <text class="a6aL" x="220" y="105" text-anchor="middle">reject</text>
+        <text class="a6aS" x="44" y="136">+ a one-word reason</text>
+        <text class="a6aS" x="44" y="154">first 50: read in full, by you,</text>
+        <text class="a6aS" x="44" y="170">before any metric is chosen</text>
+
+        <text class="a6aL" x="334" y="60">invented number</text>
+        <text class="a6aL" x="334" y="88">shallow summary</text>
+        <text class="a6aL" x="334" y="116">wrong link</text>
+        <text class="a6aL" x="334" y="144">missed duplicate</text>
+        <text class="a6aS" x="334" y="172">grouped from reasons, not guessed</text>
+
+        <text class="a6aL" x="624" y="60">code: number in source?</text>
+        <text class="a6aL" x="624" y="88">eval: summary depth</text>
+        <text class="a6aL" x="624" y="116">code: link target exists?</text>
+        <text class="a6aL" x="624" y="144">code: near-match title?</text>
+        <text class="a6aS" x="624" y="172">code first, a model second</text>
+
+        <text class="a6aW" x="42" y="224">keep rate = kept / rated</text>
+        <text class="a6aS" x="44" y="261">L0: proposals only</text>
+        <text class="a6aB" x="570" y="261" text-anchor="middle">L1 zone</text>
+        <text class="a6aS" x="30" y="290">0</text>
+        <text class="a6aA" x="510" y="290" text-anchor="middle">80 = the line for L1</text>
+        <text class="a6aS" x="630" y="290" text-anchor="end">100</text>
+
+        <text class="a6aA" x="674" y="228">MODEL JUDGE</text>
+        <text class="a6aL" x="674" y="248">only after it agrees</text>
+        <text class="a6aS" x="674" y="266">with you on 85% of 50</text>
+
+        <text class="a6aN" x="30" y="314">golden questions: 20 you write, 3 must return "not in the brain"; the target is 17 of 20</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - your one-tap labels become a failure list, each common failure becomes a check, and keep rate is the number everything else answers to</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Why 50 notes, read by you, come first<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Take the first 50 notes the agent writes and read every one. For each, write a verdict, <strong>keep</strong>, <strong>fix</strong> or <strong>reject</strong>, and one word for why. Do not decide the categories in advance. After 50, sort the reasons and the categories appear on their own. In a second brain the common ones tend to be an <strong>invented number</strong> (a figure that is not in the source), a <strong>shallow summary</strong> (true, but it says nothing you did not know), a <strong>wrong link</strong> (pointing at a note that does not exist or is unrelated), and a <strong>missed duplicate</strong> (a new note for an idea you already have).</p>
+        <p>Fifty is not magic. It is enough to see the repeat offenders and small enough to finish in one sitting. The case moved this step to the front during its design review: evals come from the owner's own labels, and she reads 50 notes before any metric is chosen.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>From a failure type to a check<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each common failure gets the cheapest check that catches it. Most can be plain code. An invented number is caught by a grounding rule borrowed from an open-source LLM-wiki skill: every number, date and quote in an agent page must appear verbatim in its source, so a script can check it without any model. A wrong link is caught by checking the target file exists. A missed duplicate is caught, at least crudely, by a near-match on titles.</p>
+        <p>Only what code cannot judge, such as whether a summary is shallow, gets a targeted eval that uses a model. That order matters: a deterministic check gives the same answer every night and costs nothing, while a model check drifts with the model.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Keep rate, the daily tap, and when a model may judge<span class="mini">5 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Keep rate</strong> is kept notes divided by rated notes, and it is the main number. It is simple enough to read at a glance and it measures the one thing you care about: did the agent's work survive your judgment. It needs a steady label stream, and the cheapest one is the morning report: one tap per note, keep, fix or reject. That is the one tap a day the whole design is allowed to ask for.</p>
+        <p>A <strong>model judge</strong> can take over some of the rating later, but only after it has earned it: hold back 50 notes you already labelled, let the model label them, and accept it only if it agrees with you on 85 percent of them. A judge that has never been checked against you is grading its own homework.</p>
+        <p><strong>Golden questions</strong> test retrieval, not writing. Write 20 questions you know the brain should answer, and make 3 of them about things that are deliberately not in it: the right answer is "not in the brain". The case target is 17 of 20 answered correctly, plus all 3 refusals. These are targets; nothing has been measured yet.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The line the design review added.</strong> Among the changes the mentor panel made between the case's first and second technical design: evals come from the owner's own labels, and she reads 50 notes before any metric is chosen. Keep rate became the number that promotes or holds back every job. Nothing has been labelled yet; the label sheet waits for the first night the agent runs. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers autonomy earned per job</span>
+      <h2>Each job climbs its own ladder</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">"How much should the agent be allowed to do?" has no single answer, because the agent is not doing one thing. The case has five tending jobs: compile, link, merge, structure and viewpoints. Each one earns its freedom separately, from its own keep rate, and each one can lose it again in one bad night.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A three-rung ladder rising left to right. L0 propose: changesets land in a proposals folder only. Promotion to L1 needs a keep rate of 80 percent or more over 2 weeks and 30 or more rated items. L1 own folders: the job writes only its own agent folders. Promotion to L2 needs 4 weeks at L1 with no rollback. L2 the Related block: the job may set the marked Related block on your notes. A red panel lists what no job may ever do: edit your sentences, delete a note, merge without your yes, publish. An arrow from L2 back down to L0 says a rollback drops the job to L0 automatically.">
+        <defs>
+          <filter id="a6bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="67" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6bH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a6bS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a6bA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+          .a6bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a6bN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+          .a6bR { font: 800 12px Inter, sans-serif; fill: #991B1B; }
+          .a6bRs { font: 400 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+
+        <text class="a6bN" x="30" y="24">one ladder per job: compile, link, merge, structure, viewpoints</text>
+
+        <g filter="url(#a6bSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="60" y="250" width="230" height="64" rx="6" transform="rotate(-0.5 175 282)" fill="#FFFFFF"/>
+          <rect x="250" y="170" width="230" height="64" rx="6" transform="rotate(0.4 365 202)" fill="#FDF0F8"/>
+          <rect x="440" y="90" width="230" height="64" rx="6" transform="rotate(-0.4 555 122)" fill="#F1F8E6"/>
+          <path d="M200 246 L200 202 L244 202" marker-end="url(#a6bAr)"/>
+          <path d="M390 166 L390 122 L434 122" marker-end="url(#a6bAr)"/>
+          <rect x="690" y="34" width="170" height="120" rx="6" transform="rotate(0.5 775 94)" fill="#FEF2F2" stroke="#991B1B"/>
+          <path d="M660 158 L660 300 L296 300" stroke="#CC0085" marker-end="url(#a6bAr)"/>
+          <rect x="400" y="312" width="226" height="26" rx="5" transform="rotate(-0.4 513 325)" fill="#CC0085" stroke="#7A0050"/>
+        </g>
+
+        <text class="a6bH" x="74" y="274">L0 · propose</text>
+        <text class="a6bS" x="74" y="294">changesets land in proposals/</text>
+
+        <text class="a6bH" x="264" y="194">L1 · own folders</text>
+        <text class="a6bS" x="264" y="214">writes its own folders only</text>
+
+        <text class="a6bH" x="454" y="114">L2 · the Related block</text>
+        <text class="a6bS" x="454" y="134">sets the marked block only</text>
+
+        <text class="a6bA" x="306" y="262">up when: keep rate 80%+</text>
+        <text class="a6bS" x="306" y="278">over 2 weeks, 30+ rated items</text>
+
+        <text class="a6bA" x="490" y="182">up when: 4 weeks at L1</text>
+        <text class="a6bS" x="490" y="198">with no rollback</text>
+
+        <text class="a6bR" x="704" y="56">NEVER, at any level</text>
+        <text class="a6bRs" x="704" y="78">edit your sentences</text>
+        <text class="a6bRs" x="704" y="98">delete a note</text>
+        <text class="a6bRs" x="704" y="118">merge without your yes</text>
+        <text class="a6bRs" x="704" y="138">publish anything</text>
+
+        <text class="a6bW" x="412" y="330">a rollback drops it to L0</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - promotion is slow and earned per job; demotion is instant and automatic</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Three rungs and a ceiling<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>L0, propose.</strong> Every job starts here. The model returns a changeset and it lands in a proposals folder; nothing in the vault changes until you accept it. <strong>L1, own folders.</strong> The job may write directly, but only into its own agent folders, every file stamped as written by the agent. <strong>L2, the Related block.</strong> The job may also set the one marked Related block on your notes, and nothing else on them.</p>
+        <p>Above the ladder sits a ceiling no keep rate can lift: the agent never edits your sentences, never deletes, never merges without your yes, and never publishes. These are not levels it has not reached yet. They are the writer rule from session 3, and they stay human forever.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Promotion is slow, demotion is automatic<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A job moves from L0 to L1 when its keep rate is 80 percent or more over 2 weeks and at least 30 items have been rated. It moves to L2 after 4 weeks at L1 with no rollback. Both rules need two things, a rate and a volume, because a perfect score on five notes proves nothing.</p>
+        <p>Going down needs no meeting. If you roll back anything a job wrote, that job drops to L0 automatically and starts earning again. Nobody has to remember to demote it, and nobody has to argue about whether one bad night "counts". It does.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why per job, not per agent<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Compiling a source into a note and merging two notes carry very different risks. A bad compile wastes a note; a bad merge loses one of yours. If autonomy were granted to "the agent" as a whole, the safest job would vouch for the riskiest. Per-job ladders let the low-risk jobs move up quickly while merge, which the case keeps as proposals only, stays where it is.</p>
+        <p>This is also what keeps the weekly cost under 15 minutes. At L0 everything needs your yes, which is fine for a 50-item sample and unbearable for a nightly run. The ladder is how review time shrinks without trust being assumed.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Everyone starts at the bottom.</strong> In the case plan, stage B runs every one of the five jobs at L0 against a 50-item sample: the agent proposes, the owner rates, nothing is applied on its own. The promotion rules were written before the first run, so the ladder cannot be bent to fit a good week. No job has been promoted yet. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the upgrade loop</span>
+      <h2>Upgrade on a schedule, behind a gate</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">New skills, agent runtimes and models arrive every week. Chasing them is how a second brain becomes a hobby. Ignoring them is how it falls behind. The answer is a slow, fixed loop: watch everything, try one thing at a time on a copy, adopt only what beats your own numbers, and write down what changed.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A loop of four steps. Radar: watches skills, the agent runtime, models and methods, and picks one candidate a month. Shadow trial: a copy of the vault, one week, dry-run, your notes untouched. Gate: golden score not down, keep rate not down, and your yes. Pin: the lock file is updated and the ledger records before and after scores. A reject path runs from the gate back to the radar: log why and keep the old pin. A loop arrow returns from pin to radar, next month, quarterly until stable. A strip below says tests and evals go in their own commit, because a coding agent will delete a failing test rather than fix the code.">
+        <defs>
+          <filter id="a6cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="71" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#24161F" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6cH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a6cL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a6cS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a6cW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a6cA { font: 700 11px Inter, sans-serif; fill: #7A0050; }
+        </style>
+
+        <text class="a6cA" x="440" y="20" text-anchor="middle">next month (quarterly until stable)</text>
+
+        <g filter="url(#a6cSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M765 56 L765 30 L115 30 L115 54" marker-end="url(#a6cAr)"/>
+          <rect x="30" y="60" width="170" height="84" rx="6" transform="rotate(-0.5 115 102)" fill="#FFFFFF"/>
+          <path d="M204 100 L234 100" marker-end="url(#a6cAr)"/>
+          <rect x="240" y="60" width="190" height="84" rx="6" transform="rotate(0.4 335 102)" fill="#FDF0F8"/>
+          <path d="M434 100 L464 100" marker-end="url(#a6cAr)"/>
+          <rect x="470" y="60" width="170" height="84" rx="6" transform="rotate(-0.4 555 102)" fill="#CC0085" stroke="#7A0050"/>
+          <path d="M644 100 L674 100" marker-end="url(#a6cAr)"/>
+          <rect x="680" y="60" width="170" height="84" rx="6" transform="rotate(0.5 765 102)" fill="#F1F8E6"/>
+          <path d="M555 148 L555 196 L115 196 L115 150" stroke-dasharray="6 5" marker-end="url(#a6cAr)"/>
+          <rect x="30" y="236" width="820" height="50" rx="6" transform="rotate(-0.2 440 261)" fill="#FDF0F8"/>
+        </g>
+
+        <text class="a6cH" x="44" y="82">1 · radar</text>
+        <text class="a6cS" x="44" y="100">skills, runtime,</text>
+        <text class="a6cS" x="44" y="116">models, methods</text>
+        <text class="a6cS" x="44" y="132">one candidate a month</text>
+
+        <text class="a6cH" x="254" y="82">2 · shadow trial</text>
+        <text class="a6cS" x="254" y="100">a copy of the vault</text>
+        <text class="a6cS" x="254" y="116">one week, dry-run</text>
+        <text class="a6cS" x="254" y="132">your notes untouched</text>
+
+        <text class="a6cW" x="484" y="82">3 · gate</text>
+        <text class="a6cW" x="484" y="100">golden score holds</text>
+        <text class="a6cW" x="484" y="116">keep rate holds</text>
+        <text class="a6cW" x="484" y="132">and your yes</text>
+
+        <text class="a6cH" x="694" y="82">4 · pin</text>
+        <text class="a6cS" x="694" y="100">lock file updated</text>
+        <text class="a6cS" x="694" y="116">ledger: before and</text>
+        <text class="a6cS" x="694" y="132">after scores</text>
+
+        <text class="a6cA" x="335" y="216" text-anchor="middle">reject: log why, keep the old pin</text>
+
+        <text class="a6cL" x="44" y="256">tests and evals go in their own commit, before the change</text>
+        <text class="a6cS" x="44" y="274">a coding agent will delete a failing test rather than fix the code; a separate commit makes that visible</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one candidate, one copy, one gate; a rejected upgrade costs a week of dry-run and nothing else</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Radar, shadow trial, gate, pin<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The <strong>radar</strong> watches four things: skills, the agent runtime, models and methods. It produces a list, and from the list you pick <strong>one</strong> candidate a month, or one a quarter while the system is still settling. One at a time is the whole point: if two things change at once and the keep rate drops, you cannot tell which one did it.</p>
+        <p>The candidate runs for a week on a <strong>shadow copy</strong> of the vault in dry-run, so your real notes are never touched. Then the <strong>gate</strong>: it is adopted only if the golden-question score does not drop, the keep rate does not drop, and you say yes. If it passes, it is <strong>pinned</strong>: the exact version goes in a lock file and a ledger line records the scores before and after. If it fails, the ledger records why, and the old pin stays.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why tests and code live in separate commits<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>When a coding agent applies an upgrade and a test fails, the shortest path to green is to delete or loosen the test. Agents take that path more often than anyone would like. If the test change and the code change arrive in one commit, the deletion hides inside the diff. If tests and evals go in their own commit first, any later commit that touches them stands out, and the rule becomes simple to enforce: the agent may change code, never the tests that judge it.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The human half of the loop: "done for today"<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The radar improves the system from outside. The other half comes from you. Every time a task ends and something was learned (a prompt that worked, a check that was missing, a step that kept going wrong), fold it into the skill that ran the task and confirm the skill was updated. A short closing phrase such as "done for today" makes it a ritual instead of a good intention.</p>
+        <p>The two halves meet in the same ledger: an outside candidate and an inside lesson both change a pinned skill, both get a before-and-after line, and both are reversible. How to write and organise skills in general lives in <a href="https://phoebefu6.github.io/learn-skills-library-with-phoebe/">Learn Skills Library with Phoebe</a> and <a href="https://phoebefu6.github.io/learn-claude-skills-with-phoebe/">Learn Claude Skills with Phoebe</a>; here the only question is when a change is allowed in.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The last stage, on purpose.</strong> In the case build order the upgrade loop is stage F, the final stage, after the jobs, the home node and the sources are in place. It starts quarterly, not monthly, because an upgrade loop with no baseline has nothing to compare against. The golden questions it will be gated on have not been written yet. A real build, anonymised.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Write your eval and upgrade policy</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">No Pi, no code, no agent running yet. You are writing the rules before the first night, while you can still be objective about them. A rule written after a good week tends to be generous; a rule written after a bad one tends to be harsh. Tonight you write it cold.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A label sheet with four columns: note, keep or fix or reject, reason in one word, and failure type filled in later. Two constructed example rows: concepts slash keep-rate note, fix, shallow, shallow summary; agent slash weekly viewpoints note, reject, invented, invented number. Two empty rows follow. A tally line asks for keep rate as kept over rated and the top failure type. A note says the example rows are constructed and your notes will differ.">
+        <defs>
+          <filter id="a6dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="79" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .a6dH { font: 800 12px Inter, sans-serif; fill: #24161F; }
+          .a6dL { font: 600 12px Inter, sans-serif; fill: #24161F; }
+          .a6dS { font: 400 11px Inter, sans-serif; fill: #5E4D58; }
+          .a6dB { font: 800 11px Inter, sans-serif; fill: #1F3300; }
+          .a6dW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .a6dN { font: 400 12px Inter, sans-serif; fill: #5E4D58; }
+        </style>
+
+        <g filter="url(#a6dSk)" fill="none" stroke="#24161F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="30" width="820" height="40" rx="6" transform="rotate(-0.2 440 50)" fill="#FDF0F8"/>
+          <rect x="500" y="33" width="170" height="34" rx="4" fill="#CC0085" stroke="#7A0050"/>
+          <rect x="30" y="76" width="820" height="34" rx="6" transform="rotate(0.2 440 93)" fill="#FFFFFF"/>
+          <rect x="30" y="116" width="820" height="34" rx="6" transform="rotate(-0.2 440 133)" fill="#FFFFFF"/>
+          <rect x="30" y="156" width="820" height="34" rx="6" transform="rotate(0.2 440 173)" fill="#FFFFFF"/>
+          <rect x="30" y="196" width="820" height="34" rx="6" transform="rotate(-0.1 440 213)" fill="#FFFFFF"/>
+          <path d="M330 34 L330 226"/>
+          <path d="M500 70 L500 226"/>
+          <path d="M670 34 L670 226"/>
+        </g>
+
+        <text class="a6dH" x="42" y="55">note</text>
+        <text class="a6dH" x="342" y="55">keep / fix / reject</text>
+        <text class="a6dW" x="512" y="55">reason (one word)</text>
+        <text class="a6dH" x="682" y="55">failure type (later)</text>
+
+        <text class="a6dL" x="42" y="98">concepts/keep-rate.md</text>
+        <text class="a6dS" x="342" y="98">fix</text>
+        <text class="a6dS" x="512" y="98">shallow</text>
+        <text class="a6dS" x="682" y="98">shallow summary</text>
+
+        <text class="a6dL" x="42" y="138">agent/weekly-viewpoints.md</text>
+        <text class="a6dS" x="342" y="138">reject</text>
+        <text class="a6dS" x="512" y="138">invented</text>
+        <text class="a6dS" x="682" y="138">invented number</text>
+
+        <text class="a6dB" x="42" y="254">tally: keep rate = kept ___ / rated ___ · top failure type ___ · rows still to read ___</text>
+        <text class="a6dN" x="42" y="276">Constructed example rows: your notes and your reasons will differ</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the reason column is the one that matters: fifty one-word reasons become your failure taxonomy</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Set up the label sheet.</strong> A spreadsheet or a plain markdown table with four columns: note, keep / fix / reject, reason (one word), failure type. Leave the last column empty; you fill it after all 50 are read, not before.</p>
+        <div class="prompt-box good"><span class="label">★ The sheet header (constructed)</span>| note | verdict | reason | failure type |
+|------|---------|--------|--------------|
+| concepts/keep-rate.md | fix | shallow | |
+| agent/weekly-viewpoints.md | reject | invented | |</div>
+      </div>
+      <div class="step">
+        <p><strong>Write the three failure types you expect.</strong> Guess now, on purpose. After 50 real labels you will compare your guess with what the sheet shows. The gap between the two is the best argument you will ever have for reading before measuring.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write one promotion rule per job.</strong> For each job you plan (compile, link, merge, structure, viewpoints, or your own list), write the rung it starts on, the rate and volume that move it up, the highest rung it may ever reach, and the line "any rollback drops it to L0". Merge may well stop at L0 for good; say so.</p>
+        <div class="prompt-box good"><span class="label">★ One promotion rule, fully written (constructed)</span>Job: link
+Starts at: L0 (proposals only)
+Up to L1 when: keep rate 80%+ over 2 weeks AND 30+ rated items
+Up to L2 when: 4 weeks at L1, no rollback
+Ceiling: L2 (the marked Related block only)
+Down: any rollback -&gt; L0, automatically</div>
+      </div>
+      <div class="step">
+        <p><strong>Write the one-page upgrade policy.</strong> Four lines are enough: cadence (one candidate a month, quarterly until stable), shadow trial length (one week, dry-run on a copy), pass line (golden-question score and keep rate do not drop), and who says yes (you, by name of role, never "the agent"). Add one line about tests: they go in their own commit.</p>
+      </div>
+      <div class="step">
+        <p><strong>Prepare the taxonomy prompt for later.</strong> Save it next to the sheet. You run it once, after the 50th label, and you edit its answer; you do not accept it whole.</p>
+        <div class="prompt-box good"><span class="label">★ Turn 50 labels into a failure taxonomy</span>Here are 50 rows from my label sheet: note, verdict (keep / fix / reject), and a one-word reason.
+1. Group the reasons into 3 to 6 failure types. Use my words where you can; do not invent types with no rows behind them.
+2. For each type, give the row count and two example notes.
+3. For each type, say whether a plain-code check could catch it (and what the check would test), or whether it needs a model-based eval.
+4. Compute keep rate as keep rows divided by all rows. Show the arithmetic.
+Do not suggest new tools or models. Only analyse the rows I gave you.</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">✗ The policy that is not a policy</span>Evals: use an LLM judge for quality
+Autonomy: trust it more once it seems good
+Upgrades: try new skills when they come out
+(no labels, no numbers, no gate, no owner)</div>
+
+    <div class="callout tip">
+      <p><strong>Write the gate before you meet the candidate.</strong> Every upgrade looks good in its own launch post. A pass line written in advance, against your own golden questions and your own keep rate, is the only thing that lets you say no to a shiny tool without a debate.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before you start building</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Finish the policy page:</strong> label sheet, three expected failure types, one promotion rule per job, and the four-line upgrade policy.</li>
+      <li><strong>Write your golden questions:</strong> 20 questions your second brain should answer, 3 of them deliberately about things that are not in it. Keep them somewhere the agent cannot read.</li>
+      <li><strong>Start a ledger file</strong> with three columns: date, what changed (and its pinned version), score before and after. The first line is your starting setup, with "not yet measured" in the score column.</li>
+      <li><strong>Pick your "done for today" phrase</strong> and write, in one line, what it triggers: which skill gets updated, and how you confirm it was.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and leader session 6 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Why read and label 50 agent notes before choosing a metric?</p>
+      <button class="qopt" type="button">A · Because 50 is the minimum sample for statistical significance</button>
+      <button class="qopt" type="button">B · Because the failures that matter in your notes only show up when you read them, and the metric should be built for those failures</button>
+      <button class="qopt" type="button">C · Because a model judge needs exactly 50 examples to be trained</button>
+      <button class="qopt" type="button">D · Because generic metrics are always wrong</button>
+      <p class="qwhy">Error analysis first: your one-word reasons become a failure taxonomy, and each common failure gets a cheap check. A borrowed metric measures someone else's failures.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · The link job has been at L2 for six weeks. Last night you rolled back one of its Related blocks. What happens?</p>
+      <button class="qopt" type="button">A · Nothing, one rollback in six weeks is within tolerance</button>
+      <button class="qopt" type="button">B · It drops one rung, to L1</button>
+      <button class="qopt" type="button">C · You hold a review and decide whether to demote it</button>
+      <button class="qopt" type="button">D · It drops back to L0 automatically and has to earn its way up again</button>
+      <p class="qwhy">Promotion is slow and needs a rate and a volume; demotion is instant, automatic and all the way down. Nobody has to remember or argue about it.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · Why do tests and evals go in a separate commit from the code change?</p>
+      <button class="qopt" type="button">A · Because a coding agent will often delete or loosen a failing test rather than fix the code, and a separate commit makes that change visible</button>
+      <button class="qopt" type="button">B · Because git cannot store tests and code in one commit</button>
+      <button class="qopt" type="button">C · To make the ledger longer</button>
+      <button class="qopt" type="button">D · So the shadow trial can skip the tests</button>
+      <p class="qwhy">The tests are the judge. If the agent can quietly rewrite the judge in the same diff as the change being judged, a green run means nothing.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Evals from the owner's own labels, 50 notes read first; keep rate as the main number</span><span class="note">The mentor-review change table, case TRD v0.1 to v0.2, and the case TRD v0.2, section 13; nothing labelled yet</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Autonomy L0 propose, L1 own folders, L2 the Related block; 80 percent over 2 weeks and 30+ items; 4 weeks clean</span><span class="note">The case TRD v0.2, section 5.5, and ADR 009; a real build, anonymised; no job promoted yet</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Golden questions 17 of 20 plus 3 of 3 "not in the brain"; keep rate 80 percent+ above L0; owner time under 15 minutes a week</span><span class="note">The case TRD v0.2, section 13; targets, not results</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Writer rule: the agent never edits your sentences; upgrade loop as stage F, quarterly first</span><span class="note">The case TRD v0.2 and its build order; a real build, anonymised</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Grounding invariant: every number, date and quote in an agent page appears verbatim in its source</span><span class="note">Reported: the karpathy-llm-wiki skill (MIT), GitHub API, 2026-12-13; pattern borrowed, not adopted</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Judge agreement of 85 percent on 50 held-out notes, one-week shadow trial, one candidate a month, separate test commits</span><span class="note">The case TRD v0.2: judge agreement and separate test commits in section 13, the one-week dry run in section 5.2, one candidate a month in section 11; working rules, none run yet</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The label sheet, the example rows, the promotion-rule example and the taxonomy prompt</span><span class="note">Constructed for teaching from the case plan</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Leader session 6 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Read before you measure</b><span>Label the first 50 notes: keep, fix or reject, plus one word why.</span></div>
+      <div class="cheat-item"><b>Failure to check</b><span>Each common failure gets the cheapest check: code first, a model eval only where code cannot judge.</span></div>
+      <div class="cheat-item"><b>Keep rate</b><span>Kept divided by rated. One tap a day on the morning report feeds it.</span></div>
+      <div class="cheat-item"><b>Earned autonomy</b><span>L0 propose, L1 own folders, L2 the Related block. Per job. Any rollback drops it to L0.</span></div>
+      <div class="cheat-item"><b>The upgrade gate</b><span>One candidate, a week on a shadow copy, golden score and keep rate not down, and your yes.</span></div>
+      <div class="cheat-item"><b>Pin and record</b><span>Lock file, ledger of before and after, tests in their own commit, "done for today" folds the lesson in.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>That completes the leader track: an itch, a PRD, a tech spec, a reviewed design, a plan and a loop that keeps it improving. To build it with your own hands, start the builder track at <a href="b1-pi-5-headless-setup.html">builder session 1, A Pi 5 with no screen</a>. To put a number on how locked in you are today first, go straight to the bench in <a href="b7-the-lock-in-meter.html">builder session 7, The lock-in meter</a>.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Leader session 6 of 6 · learn-raspberry-pi-5-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a5-make-it-happen.html">← Prev: Make it happen</a> &nbsp;·&nbsp; <a href="../index.html">Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
