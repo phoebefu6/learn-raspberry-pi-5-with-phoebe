@@ -56,7 +56,7 @@ paragraph, or drop a component to fit.
   numbers will differ", never invented outputs as if run.
 - Contested or missing evidence: teach the disagreement; never resolve what the literature has not (Pi model speed is contested: 3 to 10 tokens per second, measure your own).
 - Citations in the exact form of the map's appendix; anything marked R is "reported".
-- NEVER "draw" or "draws".
+- Describe chance in plain words.
 - Default to the English word; no Chinese terms.
 - Titles, widget ids and class names must not collide with siblings: "Obsidian & Linked Notes", "PKM", "Notion Mastery", "Your Own Skills Library", "Requirements & Specs", "AI Agents".
 - COURSE-SPECIFIC:
